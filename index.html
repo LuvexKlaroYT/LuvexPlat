@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuvexPlat — by LuvexDEVELOPMENTs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 for 3D Realistic Raft Survival -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Inter & Rajdhani for Gaming Aesthetic -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            steam: {
+              darkest: '#12151a',
+              header: '#171a21',
+              bg: '#1b2838',
+              card: '#16202d',
+              hover: '#2a475e',
+              accent: '#66c0f4',
+              green: '#5c7e10',
+              greenHover: '#75a014',
+              text: '#c7d5e0',
+              muted: '#8f98a0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar im Steam-Stil */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #12151a; }
+    ::-webkit-scrollbar-thumb { background: #2a475e; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #66c0f4; }
+
+    body {
+      background: radial-gradient(circle at top center, #1f3349 0%, #1b2838 45%, #12151a 100%);
+      color: #c7d5e0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .glass-panel {
+      background: rgba(22, 32, 45, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(102, 192, 244, 0.15);
+    }
+
+    .play-btn-glow {
+      background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+      box-shadow: 0 0 20px rgba(117, 176, 34, 0.4);
+      transition: all 0.2s ease;
+    }
+    .play-btn-glow:hover {
+      background: linear-gradient(90deg, #8ed629 0%, #6aa621 100%);
+      box-shadow: 0 0 28px rgba(142, 214, 41, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .nav-active {
+      color: #66c0f4;
+      border-bottom: 3px solid #66c0f4;
+      text-shadow: 0 0 12px rgba(102, 192, 244, 0.5);
+    }
+
+    @keyframes pulseToast {
+      0% { transform: translateX(120%); opacity: 0; }
+      15% { transform: translateX(0); opacity: 1; }
+      85% { transform: translateX(0); opacity: 1; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+    .achievement-toast {
+      animation: pulseToast 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #game-canvas-container canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 0. START-SCREEN: SPRACHE, LOGIN, REGISTRIERUNG, CAPTCHA & ADMIN-LOGIN -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#0e1217] via-[#1b2838] to-[#12151a] p-4 overflow-y-auto">
+    <!-- Subtle Background Glow -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-32 -left-32 w-96 h-96 bg-steam-accent/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md space-y-5 my-auto">
+      <!-- Top Language Selector Bar -->
+      <div class="flex items-center justify-between bg-steam-header/90 px-4 py-2.5 rounded-xl border border-white/10 shadow-lg">
+        <span class="text-xs text-steam-muted font-medium flex items-center gap-1.5">
+          <span>🌐</span> <span data-i18n="selectLang">Sprache wählen:</span>
+        </span>
+        <select id="language-select" onchange="changeLanguage(this.value)" class="bg-steam-darkest text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-steam-accent/30 focus:outline-none focus:border-steam-accent cursor-pointer">
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="fr">🇫🇷 Français</option>
+        </select>
+      </div>
+
+      <!-- Main Auth Card -->
+      <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl border border-steam-accent/25 space-y-6">
+        <!-- Brand Header -->
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#66c0f4] via-[#2a475e] to-[#171a21] p-0.5 shadow-lg shadow-[#66c0f4]/25">
+            <div class="w-full h-full bg-steam-darkest rounded-[14px] flex items-center justify-center">
+              <svg class="w-8 h-8 text-steam-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+              </svg>
+            </div>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl tracking-wider text-white">LUVEX<span class="text-steam-accent">PLAT</span></h1>
+          <p class="text-xs text-steam-muted">Made by <span class="text-white font-semibold">LuvexDEVELOPMENTs</span></p>
+        </div>
+
+        <!-- Mode Switcher Tabs: Login / Register / Admin Zugang -->
+        <div class="grid grid-cols-3 gap-1.5 bg-steam-darkest p-1 rounded-xl border border-white/10">
+          <button type="button" id="auth-tab-login" onclick="setAuthMode('login')" data-i18n="tabLogin" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-steam-hover text-white transition cursor-pointer">
+            Anmelden
+          </button>
+          <button type="button" id="auth-tab-register" onclick="setAuthMode('register')" data-i18n="tabRegister" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-steam-muted hover:text-white transition cursor-pointer">
+            Registrieren
+          </button>
+          <button type="button" id="auth-tab-admin" onclick="setAuthMode('admin')" data-i18n="tabAdmin" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-amber-400/80 hover:text-amber-300 transition cursor-pointer flex items-center justify-center gap-1">
+            <span>🛡️</span> Admin
+          </button>
+        </div>
+
+        <!-- Admin Mode Info Banner -->
+        <div id="admin-hint-banner" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-200 space-y-1">
+          <div class="font-bold flex items-center gap-1.5"><span>🔐</span> <span data-i18n="adminBannerTitle">LuvexDEVELOPMENTs Admin-Zugang</span></div>
+          <p class="text-[11px] text-amber-200/80" data-i18n="adminBannerDesc">Melde dich mit deinem Studio-Entwicklerkonto an, um die Dev-Konsole freizuschalten.</p>
+        </div>
+
+        <!-- Auth Form -->
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div>
+            <label id="auth-user-label" data-i18n="labelUser" class="block text-[11px] uppercase tracking-wider font-bold text-steam-accent mb-1.5">Benutzername oder E-Mail</label>
+            <input id="auth-username" type="text" required placeholder="z.B. LuvexGamer" class="w-full bg-steam-darkest text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+          </div>
+
+          <div id="auth-email-group" class="hidden">
+            <label data-i18n="labelEmail" class="block text-[11px] uppercase tracking-wider font-bold text-steam-accent mb-1.5">E-Mail-Adresse</label>
+            <input id="auth-email" type="email" placeholder="spieler@luvexplat.de" class="w-full bg-steam-darkest text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+          </div>
+
+          <div>
+            <label data-i18n="labelPass" class="block text-[11px] uppercase tracking-wider font-bold text-steam-accent mb-1.5">Passwort</label>
+            <input id="auth-password" type="password" required placeholder="••••••••••••" class="w-full bg-steam-darkest text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+          </div>
+
+          <!-- Interactive Security Captcha -->
+          <div class="bg-steam-darkest/95 p-3.5 rounded-xl border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wider font-bold text-steam-muted flex items-center gap-1.5">
+                <span>🤖</span> <span data-i18n="captchaTitle">Sicherheits-Captcha</span>
+              </span>
+              <button type="button" onclick="generateCaptcha()" class="text-[11px] text-steam-accent hover:underline cursor-pointer">↻ Neu laden</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="captcha-challenge" class="px-3.5 py-2 rounded-lg bg-[#1b2838] border border-steam-accent/30 font-mono font-bold text-sm text-white tracking-widest select-none shrink-0">
+                7 + 5 = ?
+              </div>
+              <input id="captcha-input" type="text" required placeholder="Lösung" class="w-full bg-[#12151a] text-sm text-white px-3 py-2 rounded-lg border border-white/15 focus:outline-none focus:border-steam-accent" />
+            </div>
+          </div>
+
+          <!-- Error / Status Feedback -->
+          <div id="auth-error" class="hidden text-xs text-rose-400 bg-rose-500/15 border border-rose-500/30 px-3.5 py-2 rounded-xl font-medium"></div>
+
+          <button type="submit" id="auth-submit-btn" data-i18n="btnLogin" class="w-full py-3 rounded-xl play-btn-glow text-white font-display font-bold text-lg tracking-wider uppercase cursor-pointer">
+            ANMELDEN
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LUVEXPLAT LAUNCHER OVERLAY & NAVIGATION                            -->
+  <!-- ===================================================================== -->
+  <div id="launcher-shell" class="hidden flex-col min-h-screen transition-opacity duration-500">
+    
+    <!-- Global System Announcement Banner (Managed by Admin Dev Konsole) -->
+    <div id="global-announcement-bar" class="hidden bg-gradient-to-r from-amber-600/90 via-amber-500/90 to-amber-600/90 text-slate-950 px-4 py-1.5 text-xs font-bold text-center shadow-md">
+      <span id="global-announcement-text"></span>
+    </div>
+
+    <!-- Top Header Bar (Steam-inspiriert) -->
+    <header class="bg-steam-header border-b border-white/10 sticky top-0 z-40 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        
+        <!-- Brand Logo & Studio Badge -->
+        <div class="flex items-center gap-4">
+          <div onclick="switchTab('store')" class="flex items-center gap-3 cursor-pointer group">
+            <!-- Custom SVG Logo für LuvexPlat -->
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#66c0f4] via-[#2a475e] to-[#171a21] p-0.5 shadow-lg shadow-[#66c0f4]/20 group-hover:scale-105 transition">
+              <div class="w-full h-full bg-steam-darkest rounded-[10px] flex items-center justify-center">
+                <svg class="w-6 h-6 text-steam-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                  <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                  <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-2xl tracking-wider text-white">LUVEX<span class="text-steam-accent">PLAT</span></span>
+                <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-steam-accent/15 text-steam-accent border border-steam-accent/30 font-semibold">v3.0</span>
+              </div>
+              <p class="text-[11px] text-steam-muted tracking-wide">Made by <span class="text-white font-medium">LuvexDEVELOPMENTs</span></p>
+            </div>
+          </div>
+
+          <!-- Primary Navigation Tabs -->
+          <nav class="hidden md:flex items-center gap-5 ml-6 h-20">
+            <button onclick="switchTab('store')" id="nav-store" data-i18n="navStore" class="nav-btn nav-active h-full px-2 font-display font-bold text-lg tracking-wider uppercase transition hover:text-white">SHOP</button>
+            <button onclick="switchTab('library')" id="nav-library" class="nav-btn h-full px-2 font-display font-bold text-lg tracking-wider uppercase text-steam-muted transition hover:text-white flex items-center gap-1.5">
+              <span data-i18n="navLibrary">BIBLIOTHEK</span>
+              <span id="lib-badge" class="text-xs bg-steam-hover text-steam-accent px-1.5 py-0.5 rounded-md font-sans">2</span>
+            </button>
+            <button onclick="switchTab('community')" id="nav-community" data-i18n="navCommunity" class="nav-btn h-full px-2 font-display font-bold text-lg tracking-wider uppercase text-steam-muted transition hover:text-white">COMMUNITY</button>
+            <button onclick="switchTab('profile')" id="nav-profile" data-i18n="navProfile" class="nav-btn h-full px-2 font-display font-bold text-lg tracking-wider uppercase text-steam-muted transition hover:text-white">PROFIL</button>
+            <!-- Admin Exclusive Tab: DEV KONSOLE -->
+            <button onclick="switchTab('devconsole')" id="nav-devconsole" class="nav-btn hidden h-full px-2.5 font-display font-bold text-lg tracking-wider uppercase text-amber-400 transition hover:text-amber-300 items-center gap-1.5">
+              <span>🛡️ DEV KONSOLE</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- User Profile & Logout Widget -->
+        <div class="flex items-center gap-2.5">
+          <!-- Quick Language Switcher in Launcher -->
+          <select id="launcher-lang-select" onchange="changeLanguage(this.value)" class="hidden sm:block bg-steam-darkest text-xs text-steam-text px-2.5 py-2 rounded-lg border border-white/10 cursor-pointer">
+            <option value="de">DE</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+          </select>
+
+          <div onclick="switchTab('profile')" class="flex items-center gap-3 bg-steam-darkest/80 hover:bg-steam-card px-3 py-1.5 rounded-xl border border-white/10 cursor-pointer transition">
+            <div class="text-right hidden sm:block">
+              <div class="text-xs font-bold text-white flex items-center justify-end gap-1.5">
+                <span id="header-username">LuvexFounder</span>
+                <span id="header-admin-badge" class="hidden text-[9px] px-1.5 py-0.2 rounded bg-amber-500 text-slate-950 font-extrabold uppercase">ADMIN</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+              <div id="header-user-role" class="text-[11px] text-steam-accent">Level 42 • Online</div>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 p-0.5">
+              <div id="header-avatar-initials" class="w-full h-full bg-steam-header rounded-[6px] flex items-center justify-center font-display font-bold text-white text-sm">
+                LD
+              </div>
+            </div>
+          </div>
+
+          <button onclick="logoutUser()" title="Abmelden" class="p-2.5 rounded-xl bg-steam-darkest hover:bg-rose-600/80 text-steam-muted hover:text-white border border-white/10 transition cursor-pointer text-xs font-bold">
+            ⏻
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <div class="flex md:hidden border-t border-white/5 bg-steam-darkest px-3 justify-around overflow-x-auto">
+        <button onclick="switchTab('store')" class="py-2.5 text-xs font-bold tracking-wider text-steam-accent">SHOP</button>
+        <button onclick="switchTab('library')" class="py-2.5 text-xs font-bold tracking-wider text-steam-muted">BIBLIOTHEK</button>
+        <button onclick="switchTab('community')" class="py-2.5 text-xs font-bold tracking-wider text-steam-muted">COMMUNITY</button>
+        <button onclick="switchTab('profile')" class="py-2.5 text-xs font-bold tracking-wider text-steam-muted">PROFIL</button>
+        <button id="mobile-nav-dev" onclick="switchTab('devconsole')" class="hidden py-2.5 text-xs font-bold tracking-wider text-amber-400">DEV KONSOLE</button>
+      </div>
+    </header>
+
+    <!-- Main Content Views Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+      <!-- ==================== TAB 1: SHOP / STORE ==================== -->
+      <section id="view-store" class="space-y-10">
+        <!-- Search & Category Sub-bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-gradient-to-r from-[#2a475e]/80 to-[#1b2838]/90 p-2.5 rounded-xl border border-steam-accent/20 shadow-lg">
+          <div class="flex items-center gap-2 px-2 text-xs font-semibold text-white/90 overflow-x-auto">
+            <span class="px-3 py-1.5 rounded-lg bg-steam-accent text-steam-darkest font-bold cursor-pointer">Empfohlen</span>
+            <span class="px-3 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer transition">3D Block & Sandbox</span>
+            <span class="px-3 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer transition">Survival & Open-World</span>
+            <span class="px-3 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer transition">Luvex Exclusives</span>
+          </div>
+          <div class="relative">
+            <input id="store-search" oninput="renderStoreGrid()" type="text" placeholder="LuvexPlat durchsuchen..." class="w-full sm:w-64 bg-steam-darkest/90 text-sm text-white placeholder-steam-muted px-3.5 py-1.5 rounded-lg border border-white/10 focus:outline-none focus:border-steam-accent" />
+          </div>
+        </div>
+
+        <!-- Featured Dual Highlight Banner (RAFT & ROBLOX) -->
+        <div>
+          <h2 class="font-display text-sm font-bold uppercase tracking-widest text-steam-accent mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 bg-steam-accent rounded-full"></span> Flaggschiff-Titel • Sofort Spielbar in 3D
+          </h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Card 1: RAFT -->
+            <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between border border-steam-accent/25 group">
+              <div class="relative h-64 bg-gradient-to-br from-sky-900 via-cyan-950 to-slate-950 overflow-hidden">
+                <svg class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-700" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#bae6fd"/>
+                    </linearGradient>
+                    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#082f49"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="240" fill="url(#skyGrad)"/>
+                  <circle cx="620" cy="110" r="46" fill="#fef08a" opacity="0.9"/>
+                  <rect y="235" width="800" height="215" fill="url(#seaGrad)"/>
+                  <g transform="translate(260, 285)">
+                    <polygon points="40,20 240,20 270,65 10,65" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+                    <rect x="136" y="-75" width="8" height="105" fill="#92400e"/>
+                    <path d="M144,-70 Q215,-40 144,-5 Z" fill="#f8fafc"/>
+                  </g>
+                </svg>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#16202d] via-transparent to-black/30"></div>
+                <div class="absolute top-3 left-3 flex gap-2">
+                  <span class="bg-emerald-500 text-slate-950 font-extrabold text-[11px] px-2.5 py-1 rounded-full uppercase">Ultra-Realistic 3D</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display font-extrabold text-3xl text-white">RAFT: OCEAN SURVIVAL</h3>
+                  <p class="text-sky-200 text-xs mt-1">Überlebe auf dem offenen Ozean, fische Treibgut und wehre Haie ab.</p>
+                </div>
+              </div>
+              <div class="p-4 bg-steam-card/95 flex items-center justify-between gap-3">
+                <div class="text-xs text-steam-muted">von <strong class="text-white">LuvexDEVELOPMENTs</strong></div>
+                <button onclick="launchGame('raft')" class="px-6 py-2.5 rounded-xl play-btn-glow text-white font-display font-bold text-base tracking-wider uppercase flex items-center gap-2 cursor-pointer">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  SPIELEN
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: ROBLOX (LuvexBlox Studio) -->
+            <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between border border-rose-500/30 group">
+              <div class="relative h-64 bg-gradient-to-br from-rose-900 via-slate-900 to-indigo-950 overflow-hidden">
+                <!-- Procedural SVG Roblox Block World Art -->
+                <svg class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-700" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="rbxSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#93c5fd"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="800" height="450" fill="url(#rbxSky)"/>
+                  <!-- Floating Obby Platforms -->
+                  <rect x="80" y="310" width="160" height="32" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+                  <rect x="290" y="255" width="130" height="28" rx="6" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>
+                  <rect x="470" y="200" width="130" height="28" rx="6" fill="#eab308" stroke="#a16207" stroke-width="3"/>
+                  <rect x="640" y="150" width="120" height="28" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+                  <!-- Blocky Roblox Avatar -->
+                  <g transform="translate(135, 215)">
+                    <rect x="10" y="0" width="30" height="28" rx="5" fill="#facc15"/>
+                    <rect x="5" y="30" width="40" height="38" rx="4" fill="#2563eb"/>
+                    <rect x="-6" y="30" width="10" height="34" rx="3" fill="#facc15"/>
+                    <rect x="46" y="30" width="10" height="34" rx="3" fill="#facc15"/>
+                    <rect x="7" y="70" width="16" height="25" rx="3" fill="#16a34a"/>
+                    <rect x="27" y="70" width="16" height="25" rx="3" fill="#16a34a"/>
+                  </g>
+                </svg>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#16202d] via-transparent to-black/30"></div>
+                <div class="absolute top-3 left-3 flex gap-2">
+                  <span class="bg-rose-500 text-white font-extrabold text-[11px] px-2.5 py-1 rounded-full uppercase shadow">NEU • 3D Obby & Studio</span>
+                </div>
+                <div class="absolute bottom-4 left-5 right-5">
+                  <h3 class="font-display font-extrabold text-3xl text-white">ROBLOX: LUVEXBLOX 3D</h3>
+                  <p class="text-rose-200 text-xs mt-1">Ultra-realistischer 3D-Obby-Parkour, Checkpoints, Robux-Coins & Live-Bau-Modus!</p>
+                </div>
+              </div>
+              <div class="p-4 bg-steam-card/95 flex items-center justify-between gap-3">
+                <div class="text-xs text-steam-muted">von <strong class="text-white">LuvexDEVELOPMENTs</strong></div>
+                <button onclick="launchGame('roblox')" class="px-6 py-2.5 rounded-xl play-btn-glow text-white font-display font-bold text-base tracking-wider uppercase flex items-center gap-2 cursor-pointer">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  SPIELEN
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Games Catalog Grid (Dynamically Rendered from GAMES Registry) -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-xl font-bold uppercase tracking-wider text-white">LuvexDEVELOPMENTs Katalog</h2>
+            <span class="text-xs text-steam-muted">Alle Spiele auf LuvexPlat</span>
+          </div>
+          <div id="store-games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: BIBLIOTHEK (LIBRARY) ==================== -->
+      <section id="view-library" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[620px]">
+          <!-- Left Sidebar: Installed Games List -->
+          <div class="lg:col-span-3 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <span class="font-display font-bold uppercase tracking-wider text-sm text-steam-accent">Meine Spiele</span>
+                <span id="sidebar-game-count" class="text-xs bg-steam-darkest px-2 py-0.5 rounded text-steam-muted">2</span>
+              </div>
+              <div id="library-sidebar-list" class="space-y-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="mt-6 p-3 rounded-xl bg-steam-darkest/80 border border-white/5 text-xs text-steam-muted">
+              <p class="font-semibold text-white mb-1">LuvexCloud Sync:</p>
+              <p>Alle Spielstände, Robux-Coins und Errungenschaften werden automatisch gespeichert.</p>
+            </div>
+          </div>
+
+          <!-- Right Main Game Details View -->
+          <div id="library-main-pane" class="lg:col-span-9 glass-panel rounded-2xl overflow-hidden flex flex-col">
+            <!-- Populated dynamically for selected library game -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: COMMUNITY ==================== -->
+      <section id="view-community" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-white tracking-wide">LUVEXPLAT COMMUNITY HUB</h2>
+              <p class="text-steam-muted text-sm mt-1">Offizielle Neuigkeiten, Patch-Notes und Studio-Updates von <span class="text-steam-accent">LuvexDEVELOPMENTs</span>.</p>
+            </div>
+            <span class="px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold">● 2.894 Spieler gerade online</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div class="bg-steam-darkest/90 p-5 rounded-xl border border-white/10 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="bg-rose-500/20 text-rose-300 px-2.5 py-0.5 rounded font-bold">NEUER RELEASE v3.0</span>
+                <span class="text-steam-muted">Gerade eben</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">ROBLOX: LuvexBlox 3D Obby & Studio hinzugefügt!</h3>
+              <p class="text-sm text-steam-text leading-relaxed">Ab sofort könnt ihr Roblox in ultra-realistischer 3D-Grafik direkt auf LuvexPlat spielen! Meistert den schwebenden Obby-Parkour, sammelt Robux-Coins und baut eigene Blöcke im Studio-Modus.</p>
+            </div>
+
+            <div class="bg-steam-darkest/90 p-5 rounded-xl border border-white/10 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="bg-steam-accent/20 text-steam-accent px-2.5 py-0.5 rounded font-bold">PLATTFORM UPDATE</span>
+                <span class="text-steam-muted">LuvexDEVELOPMENTs</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white">Mehrsprachiger Login, Captcha & Admin Dev-Konsole</h3>
+              <p class="text-sm text-steam-text leading-relaxed">LuvexPlat unterstützt jetzt Deutsch, Englisch, Spanisch und Französisch sowie ein neues Sicherheits-Captcha und die exklusive LuvexDEVELOPMENTs Admin-Konsole.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PROFIL ==================== -->
+      <section id="view-profile" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-steam-accent to-blue-700 p-1 shadow-xl">
+              <div id="profile-avatar-box" class="w-full h-full bg-steam-darkest rounded-xl flex items-center justify-center font-display font-extrabold text-3xl text-white">
+                LD
+              </div>
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <h2 id="profile-username" class="font-display text-3xl font-bold text-white">LuvexFounder</h2>
+                <span id="profile-role-badge" class="inline-block px-3 py-0.5 rounded-full bg-steam-accent/20 text-steam-accent text-xs font-bold border border-steam-accent/30">LuvexPlat Mitglied</span>
+              </div>
+              <p class="text-steam-muted text-sm mt-1">Mitglied seit 2026 • LuvexPlat Cloud Account</p>
+              <div class="grid grid-cols-3 gap-4 max-w-md mt-4">
+                <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/5 text-center">
+                  <div id="profile-playtime" class="font-display text-xl font-bold text-white">0.0 Std.</div>
+                  <div class="text-[11px] text-steam-muted">Spielzeit gesamt</div>
+                </div>
+                <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/5 text-center">
+                  <div id="profile-achievements-count" class="font-display text-xl font-bold text-steam-accent">0 / 6</div>
+                  <div class="text-[11px] text-steam-muted">Errungenschaften</div>
+                </div>
+                <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/5 text-center">
+                  <div id="profile-robux-count" class="font-display text-xl font-bold text-emerald-400">0 R$</div>
+                  <div class="text-[11px] text-steam-muted">LuvexRobux</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ADMIN DEV KONSOLE (NUR ADMIN) ==================== -->
+      <section id="view-devconsole" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-amber-500/35 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 font-extrabold text-xs uppercase">ADMIN KONSOLE</span>
+                <span class="text-xs text-amber-300 font-mono">Root: LuvexDEVELOPMENTs</span>
+              </div>
+              <h2 class="font-display text-3xl font-bold text-white mt-1">LUVEXPLAT DEVELOPER CONTROL CENTER</h2>
+              <p class="text-xs text-steam-muted">Verwalte Spiele im Shop, veröffentliche System-Ankündigungen und überwache registrierte Nutzer.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Add New Game Live to LuvexPlat -->
+            <div class="lg:col-span-6 bg-steam-darkest/90 p-5 rounded-2xl border border-white/10 space-y-4">
+              <h3 class="font-display text-xl font-bold text-steam-accent flex items-center gap-2">
+                <span>🎮</span> Neues Spiel live zur Plattform hinzufügen
+              </h3>
+              <form onsubmit="adminAddNewGame(event)" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Spieltitel</label>
+                  <input id="dev-game-title" type="text" required placeholder="z.B. Minecraft: LuvexCraft 3D" class="w-full bg-[#12151a] text-sm text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Genre</label>
+                    <input id="dev-game-genre" type="text" required placeholder="Sandbox • Survival" class="w-full bg-[#12151a] text-sm text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Icon (Emoji)</label>
+                    <input id="dev-game-icon" type="text" required value="🕹️" maxlength="4" class="w-full bg-[#12151a] text-sm text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Status</label>
+                  <select id="dev-game-status" class="w-full bg-[#12151a] text-sm text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent">
+                    <option value="installed">Sofort Spielbar (Sandbox Engine)</option>
+                    <option value="coming_soon">Bald verfügbar (Shop Vorschau)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Beschreibung</label>
+                  <textarea id="dev-game-desc" rows="2" required placeholder="Beschreibe dein neues LuvexDEVELOPMENTs Spiel..." class="w-full bg-[#12151a] text-sm text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl play-btn-glow text-white font-display font-bold text-base tracking-wider uppercase cursor-pointer">
+                  + SPIEL VERÖFFENTLICHEN
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Global Announcement & User Management -->
+            <div class="lg:col-span-6 space-y-6">
+              <!-- Global Announcement Control -->
+              <div class="bg-steam-darkest/90 p-5 rounded-2xl border border-white/10 space-y-3">
+                <h3 class="font-display text-xl font-bold text-amber-400 flex items-center gap-2">
+                  <span>📢</span> Globale System-Ankündigung schalten
+                </h3>
+                <div class="flex gap-2">
+                  <input id="dev-announcement-input" type="text" placeholder="z.B. Wartungsarbeiten heute um 20:00 Uhr..." class="flex-1 bg-[#12151a] text-sm text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-amber-400" />
+                  <button onclick="adminSetAnnouncement()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase cursor-pointer">Senden</button>
+                  <button onclick="adminClearAnnouncement()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer">✕</button>
+                </div>
+              </div>
+
+              <!-- Registered Users Overview -->
+              <div class="bg-steam-darkest/90 p-5 rounded-2xl border border-white/10 space-y-3">
+                <h3 class="font-display text-xl font-bold text-emerald-400 flex items-center gap-2">
+                  <span>👥</span> Registrierte LuvexPlat Nutzer
+                </h3>
+                <div id="dev-users-list" class="space-y-2 max-h-48 overflow-y-auto text-xs">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-steam-header border-t border-white/10 py-6 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-steam-muted">
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-white text-base">LUVEX<span class="text-steam-accent">PLAT</span></span>
+          <span>© 2026 LuvexDEVELOPMENTs. Alle Rechte vorbehalten.</span>
+        </div>
+        <div class="flex gap-4">
+          <span>Datenschutz</span>
+          <span>Nutzungsbedingungen</span>
+          <span>Support</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MODALS FÜR LAUNCHER (DEV INFO / SYSTEM MESSAGE)                    -->
+  <!-- ===================================================================== -->
+  <div id="launcher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-panel max-w-lg w-full rounded-2xl p-6 border border-steam-accent/30 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-display text-2xl font-bold text-white">LuvexPlat Info</h3>
+        <button onclick="closeLauncherModal()" class="text-steam-muted hover:text-white text-xl font-bold px-2">✕</button>
+      </div>
+      <div id="modal-body" class="text-sm text-steam-text space-y-3 leading-relaxed"></div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeLauncherModal()" class="px-5 py-2 rounded-xl bg-steam-accent text-steam-darkest font-bold text-sm hover:brightness-110 transition">Verstanden</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Notification Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FULLSCREEN 3D RAFT SURVIVAL GAME VIEW                              -->
+  <!-- ===================================================================== -->
+  <div id="game-view" class="fixed inset-0 z-50 hidden bg-black select-none">
+    <!-- Three.js WebGL Canvas Container -->
+    <div id="game-canvas-container" class="w-full h-full"></div>
+
+    <!-- Top-Left Survival Status Bars (Leben, Hunger, Durst) -->
+    <div class="fixed top-4 left-4 z-10 flex flex-col gap-2 bg-slate-950/75 backdrop-blur-md p-3.5 rounded-2xl border border-white/15 w-56 shadow-xl pointer-events-none">
+      <div class="flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-sky-300 border-b border-white/10 pb-1.5 mb-0.5">
+        <span>RAFT SURVIVAL</span>
+        <span id="hud-day">Tag 1 • 12:00</span>
+      </div>
+
+      <!-- Health -->
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-rose-400 font-semibold flex items-center gap-1">❤️ Leben</span>
+          <span id="stat-health-text" class="text-white font-bold">100%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="stat-health-bar" class="h-full bg-gradient-to-r from-rose-600 to-rose-400 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Hunger -->
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-amber-400 font-semibold flex items-center gap-1">🍖 Hunger</span>
+          <span id="stat-hunger-text" class="text-white font-bold">85%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="stat-hunger-bar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-300" style="width: 85%"></div>
+        </div>
+      </div>
+
+      <!-- Thirst -->
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-sky-400 font-semibold flex items-center gap-1">💧 Durst</span>
+          <span id="stat-thirst-text" class="text-white font-bold">80%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="stat-thirst-bar" class="h-full bg-gradient-to-r from-sky-600 to-cyan-400 transition-all duration-300" style="width: 80%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top-Right Action Controls (Inventar & Zurück zu LuvexPlat) -->
+    <div class="fixed top-4 right-4 z-10 flex items-center gap-2.5">
+      <button onclick="toggleInventoryModal()" class="px-4 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-white text-xs font-bold border border-white/15 backdrop-blur-md shadow-lg flex items-center gap-2 transition cursor-pointer">
+        <span>🎒 Inventar & Crafting</span>
+        <span class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-sky-300">TAB</span>
+      </button>
+      <button onclick="exitGameToLauncher()" class="px-4 py-2.5 rounded-xl bg-steam-header/95 hover:bg-rose-600 text-white text-xs font-bold border border-steam-accent/30 backdrop-blur-md shadow-lg flex items-center gap-2 transition cursor-pointer">
+        <span>⬅ Zurück zu LuvexPlat</span>
+      </button>
+    </div>
+
+    <!-- Shark Attack Warning Banner -->
+    <div id="shark-warning" class="fixed top-20 left-1/2 -translate-x-1/2 z-10 hidden bg-rose-600/90 text-white px-5 py-2 rounded-full font-display font-bold tracking-wider uppercase text-sm shadow-2xl border border-rose-300 animate-bounce">
+      ⚠️ ACHTUNG! DER HAI GREIFT DEIN FLOSS AN! (Speer [3] ausrüsten & zuschlagen!)
+    </div>
+
+    <!-- Center Crosshair & Context Prompt -->
+    <div class="fixed inset-0 pointer-events-none flex flex-col items-center justify-center z-10">
+      <div id="crosshair" class="w-4 h-4 rounded-full border-2 border-white/80 flex items-center justify-center transition-transform duration-150">
+        <div class="w-1 h-1 bg-sky-400 rounded-full"></div>
+      </div>
+      <div id="hud-prompt" class="mt-4 px-3.5 py-1 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-sm border border-white/10 opacity-0 transition-opacity">
+        Linksklick: Haken werfen
+      </div>
+    </div>
+
+    <!-- PointerLock / Start Click Helper Overlay -->
+    <div id="pointer-lock-banner" onclick="requestGamePointerLock()" class="fixed inset-0 z-20 bg-black/55 backdrop-blur-xs flex items-center justify-center cursor-pointer">
+      <div class="glass-panel max-w-md w-full mx-4 p-6 rounded-2xl text-center space-y-4 border border-steam-accent/40 shadow-2xl">
+        <div class="w-14 h-14 rounded-2xl bg-steam-accent/20 text-steam-accent mx-auto flex items-center justify-center text-2xl">🌊</div>
+        <h2 class="font-display text-3xl font-bold text-white">RAFT: OCEAN SURVIVAL</h2>
+        <p class="text-sm text-steam-text">Klicke hier, um die 3D-Steuerung zu aktivieren.</p>
+        <div class="grid grid-cols-2 gap-2 text-left text-xs bg-steam-darkest/90 p-3.5 rounded-xl border border-white/10">
+          <div><span class="text-steam-accent font-bold">WASD:</span> Bewegen</div>
+          <div><span class="text-steam-accent font-bold">Maus:</span> Umsehen</div>
+          <div><span class="text-steam-accent font-bold">Linksklick:</span> Haken / Bauen / Speer</div>
+          <div><span class="text-steam-accent font-bold">TAB / I:</span> Inventar & Crafting</div>
+          <div><span class="text-steam-accent font-bold">1 - 6:</span> Hotbar wählen</div>
+          <div><span class="text-steam-accent font-bold">Leertaste:</span> Springen</div>
+        </div>
+        <button class="w-full py-3 rounded-xl play-btn-glow text-white font-display font-bold text-lg tracking-wider uppercase">
+          INS SPIEL EINTAUCHEN
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Hotbar (Slots 1 to 6) -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 bg-slate-950/85 backdrop-blur-md p-2 rounded-2xl border border-white/15 shadow-2xl">
+      <div id="hotbar-slots" class="flex items-center gap-2">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. IN-GAME INVENTORY & CRAFTING MODAL (TAB / I)                       -->
+    <!-- ===================================================================== -->
+    <div id="inventory-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+      <div class="glass-panel max-w-4xl w-full rounded-2xl border border-steam-accent/30 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+        <!-- Modal Header -->
+        <div class="bg-steam-header px-6 py-4 border-b border-white/10 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🎒</span>
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white tracking-wide">INVENTAR & WERKSTATT</h3>
+              <p class="text-xs text-steam-muted">Sammle Treibgut mit dem Haken [1] und stelle überlebenswichtige Ausrüstung her.</p>
+            </div>
+          </div>
+          <button onclick="toggleInventoryModal()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">Schließen [TAB]</button>
+        </div>
+
+        <!-- Modal Body: Resources & Crafting -->
+        <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- Left: Collected Resources & Consumables -->
+          <div class="md:col-span-5 space-y-4">
+            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-steam-accent">Gesammelte Ressourcen</h4>
+            <div id="inventory-resources-grid" class="grid grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-emerald-400 pt-2">Proviant & Verbrauch</h4>
+            <div id="inventory-consumables-grid" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Crafting Recipes -->
+          <div class="md:col-span-7 space-y-4">
+            <h4 class="font-display text-sm font-bold uppercase tracking-wider text-amber-400">Crafting-Rezepte</h4>
+            <div id="crafting-recipes-list" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3B. FULLSCREEN 3D ROBLOX (LUVEXBLOX STUDIO & OBBY WORLD)              -->
+  <!-- ===================================================================== -->
+  <div id="roblox-game-view" class="fixed inset-0 z-50 hidden bg-black select-none">
+    <!-- Three.js WebGL Canvas Container -->
+    <div id="roblox-canvas-container" class="w-full h-full"></div>
+
+    <!-- Top-Left Roblox HUD (Coins, Checkpoint & Mode) -->
+    <div class="fixed top-4 left-4 z-10 flex flex-col gap-2 bg-slate-950/80 backdrop-blur-md p-3.5 rounded-2xl border border-white/15 w-60 shadow-xl pointer-events-none">
+      <div class="flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-rose-400 border-b border-white/10 pb-1.5">
+        <span>LUVEXBLOX 3D</span>
+        <span class="text-emerald-400">● 60 FPS PBR</span>
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-steam-muted font-medium">💰 LuvexRobux:</span>
+        <span id="rbx-hud-coins" class="font-display font-bold text-lg text-amber-400">0 R$</span>
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-steam-muted font-medium">🚩 Checkpoint:</span>
+        <span id="rbx-hud-checkpoint" class="font-display font-bold text-base text-sky-400">Stage 1 / 6</span>
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-steam-muted font-medium">🧱 Platzierte Blöcke:</span>
+        <span id="rbx-hud-blocks" class="font-display font-bold text-sm text-white">0</span>
+      </div>
+    </div>
+
+    <!-- Top-Right Roblox Controls -->
+    <div class="fixed top-4 right-4 z-10 flex items-center gap-2.5">
+      <button onclick="robloxEngine && robloxEngine.respawnAtCheckpoint()" class="px-4 py-2.5 rounded-xl bg-slate-900/85 hover:bg-slate-800 text-white text-xs font-bold border border-white/15 backdrop-blur-md shadow-lg transition cursor-pointer">
+        ↻ Checkpoint [R]
+      </button>
+      <button onclick="exitRobloxToLauncher()" class="px-4 py-2.5 rounded-xl bg-steam-header/95 hover:bg-rose-600 text-white text-xs font-bold border border-steam-accent/30 backdrop-blur-md shadow-lg flex items-center gap-2 transition cursor-pointer">
+        <span>⬅ Zurück zu LuvexPlat</span>
+      </button>
+    </div>
+
+    <!-- Center Toast Prompt for Roblox -->
+    <div id="rbx-prompt" class="fixed top-20 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-full bg-black/75 text-white text-xs font-bold border border-white/15 opacity-0 transition-opacity pointer-events-none">
+      Checkpoint erreicht!
+    </div>
+
+    <!-- Bottom Studio Build Hotbar (1-6) -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+      <div class="text-[11px] bg-black/70 text-steam-text px-3 py-1 rounded-full border border-white/10 backdrop-blur-sm">
+        <strong class="text-white">WASD</strong> Laufen • <strong class="text-white">SPACE</strong> Springen • <strong class="text-white">Maus ziehen</strong> Kamera • <strong class="text-amber-300">Linksklick</strong> Block bauen (Slots 2-6)
+      </div>
+      <div id="rbx-hotbar-slots" class="flex items-center gap-2 bg-slate-950/85 backdrop-blur-md p-2 rounded-2xl border border-white/15 shadow-2xl">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. JAVASCRIPT: AUTH, I18N, ADMIN KONSOLE, RAFT 3D & ROBLOX 3D         -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * MEHRSPRACHIGKEIT (I18N: DE, EN, ES, FR)
+     * =========================================================================
+     */
+    const TRANSLATIONS = {
+      de: {
+        selectLang: 'Sprache wählen:',
+        tabLogin: 'Anmelden',
+        tabRegister: 'Registrieren',
+        tabAdmin: 'Admin',
+        adminBannerTitle: 'LuvexDEVELOPMENTs Admin-Zugang',
+        adminBannerDesc: 'Melde dich mit deinem Studio-Entwicklerkonto an, um die Dev-Konsole freizuschalten.',
+        labelUser: 'Benutzername oder E-Mail',
+        labelEmail: 'E-Mail-Adresse',
+        labelPass: 'Passwort',
+        captchaTitle: 'Sicherheits-Captcha',
+        btnLogin: 'ANMELDEN',
+        btnRegister: 'KONTO ERSTELLEN',
+        btnAdminLogin: 'ADMIN LOGIN STARTEN',
+        navStore: 'SHOP',
+        navLibrary: 'BIBLIOTHEK',
+        navCommunity: 'COMMUNITY',
+        navProfile: 'PROFIL'
+      },
+      en: {
+        selectLang: 'Select Language:',
+        tabLogin: 'Sign In',
+        tabRegister: 'Register',
+        tabAdmin: 'Admin',
+        adminBannerTitle: 'LuvexDEVELOPMENTs Admin Access',
+        adminBannerDesc: 'Sign in with your studio developer credentials to unlock the Dev Console.',
+        labelUser: 'Username or Email',
+        labelEmail: 'Email Address',
+        labelPass: 'Password',
+        captchaTitle: 'Security Captcha',
+        btnLogin: 'SIGN IN',
+        btnRegister: 'CREATE ACCOUNT',
+        btnAdminLogin: 'ADMIN LOGIN',
+        navStore: 'STORE',
+        navLibrary: 'LIBRARY',
+        navCommunity: 'COMMUNITY',
+        navProfile: 'PROFILE'
+      },
+      es: {
+        selectLang: 'Elegir idioma:',
+        tabLogin: 'Iniciar sesión',
+        tabRegister: 'Registrarse',
+        tabAdmin: 'Admin',
+        adminBannerTitle: 'Acceso Admin LuvexDEVELOPMENTs',
+        adminBannerDesc: 'Inicia sesión con tu cuenta de desarrollador para abrir la Consola Dev.',
+        labelUser: 'Usuario o Correo',
+        labelEmail: 'Correo electrónico',
+        labelPass: 'Contraseña',
+        captchaTitle: 'Captcha de seguridad',
+        btnLogin: 'INICIAR SESIÓN',
+        btnRegister: 'CREAR CUENTA',
+        btnAdminLogin: 'ACCESO ADMIN',
+        navStore: 'TIENDA',
+        navLibrary: 'BIBLIOTECA',
+        navCommunity: 'COMUNIDAD',
+        navProfile: 'PERFIL'
+      },
+      fr: {
+        selectLang: 'Choisir la langue :',
+        tabLogin: 'Connexion',
+        tabRegister: 'Inscription',
+        tabAdmin: 'Admin',
+        adminBannerTitle: 'Accès Admin LuvexDEVELOPMENTs',
+        adminBannerDesc: 'Connectez-vous avec votre compte studio pour débloquer la Console Dev.',
+        labelUser: 'Nom d’utilisateur ou E-mail',
+        labelEmail: 'Adresse e-mail',
+        labelPass: 'Mot de passe',
+        captchaTitle: 'Captcha de sécurité',
+        btnLogin: 'SE CONNECTER',
+        btnRegister: 'CRÉER UN COMPTE',
+        btnAdminLogin: 'CONNEXION ADMIN',
+        navStore: 'MAGASIN',
+        navLibrary: 'BIBLIOTHÈQUE',
+        navCommunity: 'COMMUNAUTÉ',
+        navProfile: 'PROFIL'
+      }
+    };
+
+    let currentLang = 'de';
+    let currentAuthMode = 'login'; // 'login' | 'register' | 'admin'
+    let captchaExpectedAnswer = '';
+
+    // Registrierte Nutzer (inklusive Admin-Account)
+    const REGISTERED_USERS = [
+      { username: 'LuvexDEVELOPMENTs', email: 'admin@luvexdevelopments.de', role: 'Studio Admin' },
+      { username: 'LuvexFounder', email: 'founder@luvexplat.de', role: 'VIP Spieler' }
+    ];
+
+    let activeSessionUser = {
+      username: 'LuvexFounder',
+      isAdmin: false,
+      robux: 0
+    };
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.de;
+
+      document.getElementById('language-select').value = lang;
+      const launcherSelect = document.getElementById('launcher-lang-select');
+      if (launcherSelect) launcherSelect.value = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      setAuthMode(currentAuthMode);
+    }
+
+    function setAuthMode(mode) {
+      currentAuthMode = mode;
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.de;
+
+      const tabs = {
+        login: document.getElementById('auth-tab-login'),
+        register: document.getElementById('auth-tab-register'),
+        admin: document.getElementById('auth-tab-admin')
+      };
+
+      Object.entries(tabs).forEach(([k, btn]) => {
+        if (!btn) return;
+        if (k === mode) {
+          btn.className = k === 'admin'
+            ? 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500 text-slate-950 transition cursor-pointer flex items-center justify-center gap-1'
+            : 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-steam-hover text-white transition cursor-pointer';
+        } else {
+          btn.className = k === 'admin'
+            ? 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-amber-400/80 hover:text-amber-300 transition cursor-pointer flex items-center justify-center gap-1'
+            : 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-steam-muted hover:text-white transition cursor-pointer';
+        }
+      });
+
+      const emailGroup = document.getElementById('auth-email-group');
+      const adminBanner = document.getElementById('admin-hint-banner');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const userInput = document.getElementById('auth-username');
+
+      emailGroup.classList.toggle('hidden', mode !== 'register');
+      adminBanner.classList.toggle('hidden', mode !== 'admin');
+
+      if (mode === 'login') {
+        submitBtn.textContent = dict.btnLogin;
+        userInput.placeholder = 'z.B. LuvexGamer';
+      } else if (mode === 'register') {
+        submitBtn.textContent = dict.btnRegister;
+        userInput.placeholder = 'Neuer Benutzername';
+      } else if (mode === 'admin') {
+        submitBtn.textContent = dict.btnAdminLogin;
+        userInput.placeholder = 'LuvexDEVELOPMENTs';
+      }
+      document.getElementById('auth-error').classList.add('hidden');
+    }
+
+    function generateCaptcha() {
+      const challengeEl = document.getElementById('captcha-challenge');
+      const inputEl = document.getElementById('captcha-input');
+      inputEl.value = '';
+
+      if (Math.random() < 0.5) {
+        const a = Math.floor(Math.random() * 9) + 2;
+        const b = Math.floor(Math.random() * 9) + 1;
+        captchaExpectedAnswer = String(a + b);
+        challengeEl.textContent = `${a} + ${b} = ?`;
+      } else {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 4; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        captchaExpectedAnswer = code;
+        challengeEl.textContent = code;
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('auth-username').value.trim();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const captchaVal = document.getElementById('captcha-input').value.trim().toUpperCase();
+      const errorBox = document.getElementById('auth-error');
+
+      // 1. Captcha-Prüfung
+      if (captchaVal !== captchaExpectedAnswer) {
+        errorBox.textContent = '❌ Captcha-Lösung ist falsch! Bitte versuche es erneut.';
+        errorBox.classList.remove('hidden');
+        generateCaptcha();
+        return;
+      }
+
+      // 2. Admin-Zugang Prüfung (Exakt: LuvexDEVELOPMENTs / Luvex.Konsole)
+      const isAdminCredentials = (username === 'LuvexDEVELOPMENTs' && password === 'Luvex.Konsole');
+
+      if (currentAuthMode === 'admin' && !isAdminCredentials) {
+        errorBox.textContent = '⛔ Zugriff verweigert! Ungültige Admin-Zugangsdaten für LuvexDEVELOPMENTs.';
+        errorBox.classList.remove('hidden');
+        generateCaptcha();
+        return;
+      }
+
+      if (username === 'LuvexDEVELOPMENTs' && password !== 'Luvex.Konsole') {
+        errorBox.textContent = '⛔ Falsches Passwort für den Admin-Account LuvexDEVELOPMENTs!';
+        errorBox.classList.remove('hidden');
+        generateCaptcha();
+        return;
+      }
+
+      if (currentAuthMode === 'register') {
+        if (username.length < 3) {
+          errorBox.textContent = 'Bitte wähle einen Benutzernamen mit mindestens 3 Zeichen.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (!REGISTERED_USERS.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+          REGISTERED_USERS.push({
+            username,
+            email: email || `${username.toLowerCase()}@luvexplat.de`,
+            role: 'Mitglied'
+          });
+        }
+      }
+
+      // Login erfolgreich!
+      errorBox.classList.add('hidden');
+      activeSessionUser = {
+        username: isAdminCredentials ? 'LuvexDEVELOPMENTs' : username,
+        isAdmin: isAdminCredentials,
+        robux: activeSessionUser.robux || 0
+      };
+
+      applyUserSessionToLauncher();
+      SoundFX.craftChime();
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('launcher-shell').classList.remove('hidden');
+      document.getElementById('launcher-shell').classList.add('flex');
+    }
+
+    function applyUserSessionToLauncher() {
+      const { username, isAdmin } = activeSessionUser;
+      document.getElementById('header-username').textContent = username;
+      document.getElementById('profile-username').textContent = username;
+
+      const initials = username.slice(0, 2).toUpperCase();
+      document.getElementById('header-avatar-initials').textContent = initials;
+      document.getElementById('profile-avatar-box').textContent = initials;
+
+      const adminBadge = document.getElementById('header-admin-badge');
+      const roleText = document.getElementById('header-user-role');
+      const profileBadge = document.getElementById('profile-role-badge');
+      const devNavBtn = document.getElementById('nav-devconsole');
+      const mobileDevNav = document.getElementById('mobile-nav-dev');
+
+      if (isAdmin) {
+        adminBadge.classList.remove('hidden');
+        roleText.textContent = 'Studio Root Admin • Online';
+        roleText.className = 'text-[11px] text-amber-400 font-semibold';
+        profileBadge.textContent = '🛡️ LuvexDEVELOPMENTs Studio Admin';
+        profileBadge.className = 'inline-block px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40';
+        devNavBtn.classList.remove('hidden');
+        devNavBtn.classList.add('flex');
+        mobileDevNav.classList.remove('hidden');
+        renderDevConsoleUsers();
+      } else {
+        adminBadge.classList.add('hidden');
+        roleText.textContent = 'Level 42 • Online';
+        roleText.className = 'text-[11px] text-steam-accent';
+        profileBadge.textContent = 'LuvexPlat Spieler';
+        profileBadge.className = 'inline-block px-3 py-0.5 rounded-full bg-steam-accent/20 text-steam-accent text-xs font-bold border border-steam-accent/30';
+        devNavBtn.classList.add('hidden');
+        devNavBtn.classList.remove('flex');
+        mobileDevNav.classList.add('hidden');
+      }
+    }
+
+    function logoutUser() {
+      if (raftEngine) raftEngine.pause();
+      if (robloxEngine) robloxEngine.pause();
+      document.getElementById('launcher-shell').classList.add('hidden');
+      document.getElementById('launcher-shell').classList.remove('flex');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('auth-password').value = '';
+      generateCaptcha();
+      switchTab('store');
+    }
+
+    // =========================================================================
+    // ADMIN DEV KONSOLE FUNKTIONEN
+    // =========================================================================
+    function adminAddNewGame(e) {
+      e.preventDefault();
+      if (!activeSessionUser.isAdmin) return;
+
+      const title = document.getElementById('dev-game-title').value.trim();
+      const genre = document.getElementById('dev-game-genre').value.trim();
+      const icon = document.getElementById('dev-game-icon').value.trim() || '🎮';
+      const status = document.getElementById('dev-game-status').value;
+      const desc = document.getElementById('dev-game-desc').value.trim();
+
+      const newId = 'custom-' + Date.now();
+      GAMES.push({
+        id: newId,
+        title,
+        developer: 'LuvexDEVELOPMENTs',
+        genre,
+        status,
+        releaseDate: status === 'installed' ? 'Neu • Spielbar' : 'Bald auf LuvexPlat',
+        rating: 'Studio Release',
+        playtimeMinutes: 0,
+        bannerGradient: 'from-indigo-700 via-blue-900 to-slate-950',
+        icon,
+        description: desc,
+        launchHandler: status === 'installed' ? () => startRoblox3DGame() : null
+      });
+
+      document.getElementById('dev-game-title').value = '';
+      document.getElementById('dev-game-genre').value = '';
+      document.getElementById('dev-game-desc').value = '';
+
+      updateLibraryBadgeCount();
+      renderStoreGrid();
+      renderLibrary();
+      SoundFX.craftChime();
+
+      document.getElementById('modal-title').textContent = '✅ Spiel veröffentlicht!';
+      document.getElementById('modal-body').innerHTML = `<p>Das Spiel <strong>${title}</strong> wurde erfolgreich von <strong>LuvexDEVELOPMENTs</strong> zum LuvexPlat-Shop und zur Bibliothek hinzugefügt.</p>`;
+      document.getElementById('launcher-modal').classList.remove('hidden');
+      document.getElementById('launcher-modal').classList.add('flex');
+    }
+
+    function adminSetAnnouncement() {
+      if (!activeSessionUser.isAdmin) return;
+      const text = document.getElementById('dev-announcement-input').value.trim();
+      if (!text) return;
+      document.getElementById('global-announcement-text').textContent = `📢 LuvexDEVELOPMENTs Ankündigung: ${text}`;
+      document.getElementById('global-announcement-bar').classList.remove('hidden');
+      SoundFX.collect();
+    }
+
+    function adminClearAnnouncement() {
+      document.getElementById('global-announcement-bar').classList.add('hidden');
+      document.getElementById('dev-announcement-input').value = '';
+    }
+
+    function renderDevConsoleUsers() {
+      const list = document.getElementById('dev-users-list');
+      if (!list) return;
+      list.innerHTML = REGISTERED_USERS.map(u => `
+        <div class="flex items-center justify-between bg-[#12151a] px-3 py-2 rounded-lg border border-white/5">
+          <div>
+            <span class="font-bold text-white">${u.username}</span>
+            <span class="text-steam-muted ml-2">${u.email}</span>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold ${u.role === 'Studio Admin' ? 'bg-amber-500/20 text-amber-300' : 'bg-steam-accent/20 text-steam-accent'}">${u.role}</span>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * =========================================================================
+     * MODULARE SPIELE-REGISTRY (LuvexDEVELOPMENTs)
+     * =========================================================================
+     */
+    const GAMES = [
+      {
+        id: 'raft',
+        title: 'RAFT: Ocean Survival',
+        developer: 'LuvexDEVELOPMENTs',
+        genre: 'Open-World • Survival • 3D',
+        status: 'installed',
+        releaseDate: 'Verfügbar (v1.0)',
+        rating: '98% Positiv',
+        playtimeMinutes: 0,
+        bannerGradient: 'from-sky-600 via-cyan-800 to-slate-900',
+        icon: '🛶',
+        description: 'Starte auf einem kleinen 2x2 Holzfloß im endlosen Ozean. Nutze deinen Wurf-Haken, um Treibgut einzusammeln, erweitere dein Floß mit dem Bauhammer, reinige Meerwasser und verteidige dein Zuhause gegen hungrige Haie!',
+        launchHandler: () => startRaft3DGame()
+      },
+      {
+        id: 'roblox',
+        title: 'ROBLOX: LuvexBlox 3D',
+        developer: 'LuvexDEVELOPMENTs',
+        genre: '3D Obby • Sandbox • Studio',
+        status: 'installed',
+        releaseDate: 'Neu (v3.0)',
+        rating: '99% Positiv',
+        playtimeMinutes: 0,
+        bannerGradient: 'from-rose-600 via-indigo-900 to-slate-950',
+        icon: '🧱',
+        description: 'Erlebe Roblox in ultra-realistischer 3D-PBR-Grafik! Steuere deinen animierten Block-Avatar in der 3rd-Person-Perspektive durch einen schwebenden Obby-Parkour, sammle LuvexRobux-Coins, erreiche Checkpoints und baue eigene Blöcke im Studio-Modus.',
+        launchHandler: () => startRoblox3DGame()
+      },
+      {
+        id: 'cyber-drift',
+        title: 'Cyber Drift: Neo-Berlin',
+        developer: 'LuvexDEVELOPMENTs',
+        genre: 'Arcade Racing • Cyberpunk',
+        status: 'coming_soon',
+        releaseDate: 'Q4 2026 • In Entwicklung',
+        rating: 'Wunschliste',
+        playtimeMinutes: 0,
+        bannerGradient: 'from-fuchsia-700 via-purple-900 to-slate-950',
+        icon: '🏎️',
+        description: 'Rase mit futuristischen Anti-Gravitations-Boliden durch das nächtliche Neo-Berlin. Tune deinen Antrieb und dominiere die Bestenlisten von LuvexPlat.',
+        launchHandler: null
+      }
+    ];
+
+    /**
+     * Errungenschaften (Achievements) für RAFT & ROBLOX
+     */
+    const ACHIEVEMENTS = [
+      { id: 'first_hook', title: 'Meeresfischer (RAFT)', desc: 'Ziehe dein erstes Treibgut mit dem Haken an Bord.', icon: '🪝', unlocked: false },
+      { id: 'expand_raft', title: 'Schiffsbauer (RAFT)', desc: 'Erweitere dein Floß um ein neues Holz-Fundament.', icon: '🔨', unlocked: false },
+      { id: 'master_crafter', title: 'Überlebenskünstler (RAFT)', desc: 'Stelle einen Gegenstand im Crafting-Menü her.', icon: '⚒️', unlocked: false },
+      { id: 'shark_defender', title: 'Hai-Abwehr (RAFT)', desc: 'Vertreibe den Hai mit deinem Holzspeer.', icon: '🔱', unlocked: false },
+      { id: 'rbx_builder', title: 'LuvexBlox Architekt (ROBLOX)', desc: 'Platziere deinen ersten 3D-Block im Roblox Studio-Modus.', icon: '🧱', unlocked: false },
+      { id: 'rbx_obby_master', title: 'Obby Champion (ROBLOX)', desc: 'Erreiche das Ziel des 3D-Obby-Parkours.', icon: '🏆', unlocked: false }
+    ];
+
+    let selectedLibraryGameId = 'raft';
+    let wishlistIds = new Set(['cyber-drift']);
+
+    // =========================================================================
+    // WEB AUDIO API SOUND ENGINE
+    // =========================================================================
+    const SoundFX = {
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playTone(freq, type, duration, vol = 0.15, slideTo = null) {
+        try {
+          this.init();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + duration);
+          }
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      },
+      hookThrow() { this.playTone(420, 'triangle', 0.22, 0.15, 160); },
+      splash() { this.playTone(180, 'sine', 0.28, 0.18, 70); },
+      collect() { this.playTone(520, 'sine', 0.12, 0.14, 780); },
+      buildWood() { this.playTone(140, 'square', 0.14, 0.16, 65); },
+      jump() { this.playTone(260, 'sine', 0.16, 0.14, 520); },
+      craftChime() {
+        this.playTone(587.33, 'triangle', 0.15, 0.15);
+        setTimeout(() => this.playTone(880, 'triangle', 0.25, 0.15), 110);
+      },
+      achievement() {
+        this.playTone(523.25, 'sine', 0.18, 0.18);
+        setTimeout(() => this.playTone(659.25, 'sine', 0.18, 0.18), 120);
+        setTimeout(() => this.playTone(783.99, 'sine', 0.35, 0.2), 240);
+      }
+    };
+
+    // =========================================================================
+    // LAUNCHER UI LOGIK & NAVIGATION
+    // =========================================================================
+    function updateLibraryBadgeCount() {
+      const installedCount = GAMES.filter(g => g.status === 'installed').length;
+      const badge = document.getElementById('lib-badge');
+      const sideCount = document.getElementById('sidebar-game-count');
+      if (badge) badge.textContent = installedCount;
+      if (sideCount) sideCount.textContent = `${installedCount} / ${GAMES.length}`;
+    }
+
+    function switchTab(tabName) {
+      ['store', 'library', 'community', 'profile', 'devconsole'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        if (view) view.classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (navBtn) {
+          navBtn.classList.remove('nav-active', 'text-white');
+          if (t !== 'devconsole') navBtn.classList.add('text-steam-muted');
+        }
+      });
+
+      const targetView = document.getElementById(`view-${tabName}`);
+      if (targetView) targetView.classList.remove('hidden');
+
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('nav-active');
+        activeBtn.classList.remove('text-steam-muted');
+      }
+
+      if (tabName === 'library') renderLibrary();
+      if (tabName === 'profile') updateProfileStats();
+      if (tabName === 'devconsole') renderDevConsoleUsers();
+    }
+
+    function renderStoreGrid() {
+      const grid = document.getElementById('store-games-grid');
+      const query = (document.getElementById('store-search')?.value || '').toLowerCase();
+      grid.innerHTML = '';
+
+      GAMES.filter(g => g.title.toLowerCase().includes(query) || g.genre.toLowerCase().includes(query)).forEach(game => {
+        const isInstalled = game.status === 'installed';
+        const isWishlisted = wishlistIds.has(game.id);
+
+        const card = document.createElement('div');
+        card.className = 'glass-panel rounded-2xl overflow-hidden flex flex-col justify-between border border-white/10 hover:border-steam-accent/50 transition group shadow-lg';
+        card.innerHTML = `
+          <div>
+            <div class="h-40 bg-gradient-to-br ${game.bannerGradient} relative p-5 flex flex-col justify-between overflow-hidden">
+              <div class="flex justify-between items-start z-10">
+                <span class="text-3xl bg-black/35 backdrop-blur-md w-12 h-12 rounded-xl flex items-center justify-center border border-white/15">${game.icon}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${isInstalled ? 'bg-emerald-500 text-slate-950' : 'bg-black/60 text-steam-accent border border-steam-accent/30'}">
+                  ${game.releaseDate}
+                </span>
+              </div>
+              <div class="z-10">
+                <div class="text-[11px] text-white/75 font-medium">${game.genre}</div>
+                <h3 class="font-display font-bold text-2xl text-white tracking-wide group-hover:text-steam-accent transition">${game.title}</h3>
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="text-xs text-steam-text leading-relaxed line-clamp-3">${game.description}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3 border-t border-white/5">
+            <span class="text-[11px] text-steam-muted">von <strong class="text-white">${game.developer}</strong></span>
+            ${
+              isInstalled
+                ? `<button onclick="launchGame('${game.id}')" class="px-4 py-2 rounded-xl play-btn-glow text-white font-display font-bold text-sm tracking-wider uppercase cursor-pointer">Spielen</button>`
+                : `<button onclick="toggleWishlist('${game.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${isWishlisted ? 'bg-steam-accent/20 text-steam-accent border-steam-accent/40' : 'bg-steam-darkest text-steam-text border-white/15 hover:border-steam-accent'}">
+                    ${isWishlisted ? '✓ Auf Wunschliste' : '+ Wunschliste'}
+                   </button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleWishlist(gameId) {
+      if (wishlistIds.has(gameId)) {
+        wishlistIds.delete(gameId);
+      } else {
+        wishlistIds.add(gameId);
+        SoundFX.collect();
+      }
+      renderStoreGrid();
+    }
+
+    function renderLibrary() {
+      const sidebar = document.getElementById('library-sidebar-list');
+      sidebar.innerHTML = '';
+
+      GAMES.forEach(game => {
+        const isSelected = game.id === selectedLibraryGameId;
+        const isInstalled = game.status === 'installed';
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          selectedLibraryGameId = game.id;
+          renderLibrary();
+        };
+        btn.className = `w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition cursor-pointer ${
+          isSelected ? 'bg-steam-hover text-white border border-steam-accent/40' : 'hover:bg-white/5 text-steam-muted'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5 truncate">
+            <span class="text-lg">${game.icon}</span>
+            <span class="text-xs font-semibold truncate ${isInstalled ? 'text-white' : 'text-steam-muted'}">${game.title}</span>
+          </div>
+          ${isInstalled ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>' : '<span class="text-[10px] opacity-60">Bald</span>'}
+        `;
+        sidebar.appendChild(btn);
+      });
+
+      const current = GAMES.find(g => g.id === selectedLibraryGameId) || GAMES[0];
+      const mainPane = document.getElementById('library-main-pane');
+      const hours = (current.playtimeMinutes / 60).toFixed(1);
+      const unlockedCount = ACHIEVEMENTS.filter(a => a.unlocked).length;
+
+      mainPane.innerHTML = `
+        <div class="h-56 bg-gradient-to-r ${current.bannerGradient} relative p-6 sm:p-8 flex flex-col justify-end">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#16202d] via-transparent to-black/20"></div>
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-steam-accent font-bold">${current.developer}</span>
+              <h2 class="font-display font-extrabold text-4xl text-white tracking-wide">${current.title}</h2>
+            </div>
+            ${
+              current.status === 'installed'
+                ? `<button onclick="launchGame('${current.id}')" class="px-8 py-3.5 rounded-xl play-btn-glow text-white font-display font-bold text-xl tracking-wider uppercase flex items-center gap-2 cursor-pointer">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    SPIELEN
+                   </button>`
+                : `<span class="px-5 py-2.5 rounded-xl bg-black/60 text-steam-muted text-xs font-bold border border-white/10">Noch nicht veröffentlicht (${current.releaseDate})</span>`
+            }
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6 flex-1">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-steam-darkest/90 p-4 rounded-xl border border-white/5">
+            <div>
+              <div class="text-[11px] uppercase text-steam-muted">Spielzeit</div>
+              <div class="font-display text-xl font-bold text-white">${hours} Std.</div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase text-steam-muted">Status</div>
+              <div class="font-display text-xl font-bold ${current.status === 'installed' ? 'text-emerald-400' : 'text-amber-400'}">
+                ${current.status === 'installed' ? 'Bereit zum Start' : 'In Entwicklung'}
+              </div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase text-steam-muted">Errungenschaften</div>
+              <div class="font-display text-xl font-bold text-steam-accent">${unlockedCount} / ${ACHIEVEMENTS.length}</div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase text-steam-muted">Cloud-Speicher</div>
+              <div class="font-display text-xl font-bold text-white">Synchronisiert</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-steam-text leading-relaxed">${current.description}</p>
+
+          <div>
+            <h3 class="font-display text-lg font-bold uppercase tracking-wider text-white mb-3">Plattform-Errungenschaften (${unlockedCount}/${ACHIEVEMENTS.length})</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${ACHIEVEMENTS.map(ach => `
+                <div class="flex items-center gap-3 p-3.5 rounded-xl border ${ach.unlocked ? 'bg-steam-hover/40 border-steam-accent/40' : 'bg-steam-darkest/60 border-white/5 opacity-60'}">
+                  <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl ${ach.unlocked ? 'bg-steam-accent/20' : 'bg-black/40 grayscale'}">${ach.icon}</div>
+                  <div>
+                    <div class="text-sm font-bold ${ach.unlocked ? 'text-white' : 'text-steam-muted'}">${ach.title}</div>
+                    <div class="text-xs text-steam-muted">${ach.desc}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateProfileStats() {
+      const totalMins = GAMES.reduce((acc, g) => acc + (g.playtimeMinutes || 0), 0);
+      const hours = (totalMins / 60).toFixed(1);
+      const unlockedCount = ACHIEVEMENTS.filter(a => a.unlocked).length;
+      document.getElementById('profile-playtime').textContent = `${hours} Std.`;
+      document.getElementById('profile-achievements-count').textContent = `${unlockedCount} / ${ACHIEVEMENTS.length}`;
+      document.getElementById('profile-robux-count').textContent = `${activeSessionUser.robux} R$`;
+    }
+
+    function unlockAchievement(id) {
+      const ach = ACHIEVEMENTS.find(a => a.id === id);
+      if (!ach || ach.unlocked) return;
+      ach.unlocked = true;
+      SoundFX.achievement();
+
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'achievement-toast glass-panel p-4 rounded-2xl border border-steam-accent shadow-2xl flex items-center gap-3.5 w-80';
+      toast.innerHTML = `
+        <div class="w-12 h-12 rounded-xl bg-steam-accent/20 flex items-center justify-center text-2xl shrink-0">${ach.icon}</div>
+        <div>
+          <div class="text-[10px] uppercase tracking-widest text-steam-accent font-bold">Errungenschaft freigeschaltet!</div>
+          <div class="text-sm font-bold text-white">${ach.title}</div>
+          <div class="text-xs text-steam-muted">${ach.desc}</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 4600);
+    }
+
+    function closeLauncherModal() {
+      document.getElementById('launcher-modal').classList.add('hidden');
+      document.getElementById('launcher-modal').classList.remove('flex');
+    }
+
+    function launchGame(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (game && typeof game.launchHandler === 'function') {
+        SoundFX.init();
+        game.launchHandler();
+      }
+    }
+
+    // =========================================================================
+    // 3D RAFT SURVIVAL ENGINE (VOLLSTÄNDIG ERHALTEN)
+    // =========================================================================
+    let raftEngine = null;
+
+    function startRaft3DGame() {
+      document.getElementById('launcher-shell').classList.add('hidden');
+      document.getElementById('game-view').classList.remove('hidden');
+
+      if (!raftEngine) {
+        raftEngine = new RaftSurvivalGame();
+      }
+      raftEngine.resume();
+    }
+
+    function exitGameToLauncher() {
+      if (raftEngine) {
+        raftEngine.pause();
+      }
+      if (document.pointerLockElement) {
+        document.exitPointerLock();
+      }
+      document.getElementById('game-view').classList.add('hidden');
+      document.getElementById('launcher-shell').classList.remove('hidden');
+      renderLibrary();
+      updateProfileStats();
+    }
+
+    function requestGamePointerLock() {
+      const canvas = document.querySelector('#game-canvas-container canvas');
+      if (canvas && canvas.requestPointerLock) {
+        try {
+          canvas.requestPointerLock();
+        } catch (e) {}
+      }
+      document.getElementById('pointer-lock-banner').classList.add('hidden');
+      SoundFX.init();
+    }
+
+    function toggleInventoryModal() {
+      if (!raftEngine) return;
+      raftEngine.toggleInventory();
+    }
+
+    class RaftSurvivalGame {
+      constructor() {
+        this.active = false;
+        this.inventoryOpen = false;
+        this.sessionStartTime = Date.now();
+
+        // Survival Stats
+        this.health = 100;
+        this.hunger = 85;
+        this.thirst = 80;
+        this.gameTimeHours = 12.0;
+
+        // Inventory Resources & Items
+        this.inventory = {
+          wood: 6,
+          plastic: 5,
+          leaves: 4,
+          scrap: 2,
+          rope: 1,
+          water: 1,
+          cookedFish: 1
+        };
+
+        // Hotbar Items (Slots 0-5 -> Keys 1-6)
+        this.hotbar = [
+          { id: 'hook', name: 'Plastik-Haken', icon: '🪝', desc: 'Linksklick: Treibgut angeln' },
+          { id: 'hammer', name: 'Bauhammer', icon: '🔨', desc: 'Linksklick: Floß-Fundament bauen' },
+          { id: 'spear', name: 'Holzspeer', icon: '🔱', desc: 'Linksklick: Hai abwehren & fischen' },
+          { id: 'purifier', name: 'Wasserreiniger', icon: '⚗️', desc: 'Platziert Frischwasser-Destille' },
+          { id: 'water', name: 'Frischwasser', icon: '🥤', desc: 'Linksklick: Trinken (+35 Durst)' },
+          { id: 'cookedFish', name: 'Gebratener Fisch', icon: '🐟', desc: 'Linksklick: Essen (+35 Hunger)' }
+        ];
+        this.selectedSlot = 0;
+
+        // Crafting Recipes
+        this.recipes = [
+          {
+            id: 'rope',
+            name: 'Seil (2x)',
+            icon: '🪢',
+            desc: 'Wird für Werkzeuge und Ausbauten benötigt.',
+            cost: { leaves: 2 },
+            output: { rope: 2 }
+          },
+          {
+            id: 'foundation',
+            name: 'Floß-Fundament (im Bauhammer)',
+            icon: '🪵',
+            desc: 'Direkt mit dem Bauhammer [2] auf grünen Feldern platzierbar.',
+            cost: { wood: 2, plastic: 2 },
+            isDirectHint: true
+          },
+          {
+            id: 'spear',
+            name: 'Verstärkter Holzspeer',
+            icon: '🔱',
+            desc: 'Verbessert deine Reichweite gegen den Hai.',
+            cost: { wood: 4, rope: 2, scrap: 1 },
+            output: { spearUpgrade: 1 }
+          },
+          {
+            id: 'water',
+            name: 'Gereinigtes Trinkwasser',
+            icon: '🥤',
+            desc: 'Frisches Wasser gegen den Durst.',
+            cost: { plastic: 2, leaves: 1 },
+            output: { water: 1 }
+          },
+          {
+            id: 'cookedFish',
+            name: 'Gegrillter Ozeanfisch',
+            icon: '🐟',
+            desc: 'Nahrhafte Mahlzeit für unterwegs.',
+            cost: { wood: 2, leaves: 1 },
+            output: { cookedFish: 1 }
+          }
+        ];
+
+        // 3D Scene Setup
+        this.container = document.getElementById('game-canvas-container');
+        this.scene = new THREE.Scene();
+        this.scene.fog = new THREE.FogExp2(0x8ecae6, 0.0085);
+
+        this.camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 450);
+        this.playerPos = new THREE.Vector3(0, 1.85, 0);
+        this.playerVel = new THREE.Vector3(0, 0, 0);
+        this.yaw = 0;
+        this.pitch = -0.12;
+        this.onGround = true;
+
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.15;
+        this.container.appendChild(this.renderer.domElement);
+
+        // Textures & World Objects
+        this.woodTexture = this.createProceduralWoodTexture();
+        this.raftTiles = new Map(); // key: "gx,gz" -> mesh
+        this.buildGhosts = [];
+        this.debrisList = [];
+        this.purifiers = [];
+
+        // Hook Physics State
+        this.hookState = {
+          active: false,
+          returning: false,
+          pos: new THREE.Vector3(),
+          vel: new THREE.Vector3(),
+          caughtDebris: null
+        };
+
+        // Shark AI State
+        this.shark = {
+          angle: 0,
+          radius: 14,
+          attacking: false,
+          attackTimer: 18, // seconds until first shark attack
+          targetTileKey: null,
+          biteProgress: 0
+        };
+
+        this.keys = {};
+        this.isMouseDragging = false;
+        this.lastMouse = { x: 0, y: 0 };
+        this.clock = new THREE.Clock();
+
+        this.initEnvironment();
+        this.initRaft();
+        this.initFirstPersonHand();
+        this.initHookAndShark();
+        this.spawnInitialDebris();
+        this.bindEvents();
+        this.renderHotbar();
+        this.renderInventoryUI();
+
+        this.animate = this.animate.bind(this);
+        requestAnimationFrame(this.animate);
+      }
+
+      // Prozedurale Holz-Textur für ultra-realistische Planken
+      createProceduralWoodTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#8b5a2b';
+        ctx.fillRect(0, 0, 256, 256);
+
+        // Holzmaserung & Plankenlinien
+        for (let i = 0; i < 4; i++) {
+          const y = i * 64;
+          ctx.fillStyle = i % 2 === 0 ? '#7c4d23' : '#946233';
+          ctx.fillRect(0, y, 256, 62);
+
+          // Maserung
+          ctx.strokeStyle = 'rgba(45, 22, 6, 0.28)';
+          ctx.lineWidth = 2;
+          for (let j = 0; j < 14; j++) {
+            ctx.beginPath();
+            const lineY = y + Math.random() * 60;
+            ctx.moveTo(0, lineY);
+            ctx.bezierCurveTo(85, lineY + (Math.random() * 8 - 4), 170, lineY + (Math.random() * 8 - 4), 256, lineY);
+            ctx.stroke();
+          }
+
+          // Spalt zwischen den Planken
+          ctx.fillStyle = '#3b1e08';
+          ctx.fillRect(0, y + 62, 256, 2);
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      initEnvironment() {
+        // Realistisches Sonnenlicht & Himmel-Hemisphäre
+        const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0284c7, 0.95);
+        this.scene.add(hemiLight);
+
+        this.sunLight = new THREE.DirectionalLight(0xfffbeb, 1.6);
+        this.sunLight.position.set(60, 85, -70);
+        this.sunLight.castShadow = true;
+        this.sunLight.shadow.mapSize.width = 2048;
+        this.sunLight.shadow.mapSize.height = 2048;
+        this.scene.add(this.sunLight);
+
+        // Sky Dome Shader (Realistischer Horizont & Sonnenreflexion)
+        const skyGeo = new THREE.SphereGeometry(380, 32, 24);
+        const skyMat = new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          uniforms: {
+            topColor: { value: new THREE.Color(0x0284c7) },
+            bottomColor: { value: new THREE.Color(0xbae6fd) },
+            sunColor: { value: new THREE.Color(0xfef08a) },
+            sunDir: { value: new THREE.Vector3(60, 85, -70).normalize() }
+          },
+          vertexShader: `
+            varying vec3 vWorldPosition;
+            void main() {
+              vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+              vWorldPosition = worldPosition.xyz;
+              gl_Position = projectionMatrix * viewMatrix * worldPosition;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 topColor;
+            uniform vec3 bottomColor;
+            uniform vec3 sunColor;
+            uniform vec3 sunDir;
+            varying vec3 vWorldPosition;
+            void main() {
+              vec3 dir = normalize(vWorldPosition);
+              float h = clamp(dir.y, 0.0, 1.0);
+              vec3 sky = mix(bottomColor, topColor, pow(h, 0.55));
+              float sunAmt = max(dot(dir, sunDir), 0.0);
+              sky += sunColor * pow(sunAmt, 64.0) * 1.4;
+              sky += sunColor * pow(sunAmt, 8.0) * 0.22;
+              gl_FragColor = vec4(sky, 1.0);
+            }
+          `
+        });
+        this.scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+        // Dynamisches 3D-Ozean-Mesh mit Wellen-Vertex-Animation
+        const oceanGeo = new THREE.PlaneGeometry(420, 420, 96, 96);
+        oceanGeo.rotateX(-Math.PI / 2);
+        this.oceanBasePositions = Float32Array.from(oceanGeo.attributes.position.array);
+
+        const oceanMat = new THREE.MeshStandardMaterial({
+          color: 0x0369a1,
+          emissive: 0x082f49,
+          emissiveIntensity: 0.35,
+          roughness: 0.14,
+          metalness: 0.65,
+          flatShading: false
+        });
+        this.oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+        this.oceanMesh.receiveShadow = true;
+        this.scene.add(this.oceanMesh);
+      }
+
+      initRaft() {
+        this.raftGroup = new THREE.Group();
+        this.scene.add(this.raftGroup);
+
+        // Start-Floß: 2x2 Planken (2.4m x 2.4m pro Kachel)
+        const initialCoords = [
+          [0, 0], [1, 0],
+          [0, 1], [1, 1]
+        ];
+        initialCoords.forEach(([gx, gz]) => this.addRaftTile(gx, gz, true));
+
+        // Dekoratives Segel / Mast auf (0,0) für Atmosphäre
+        const mastGeo = new THREE.CylinderGeometry(0.08, 0.1, 2.8, 10);
+        const mastMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 });
+        const mast = new THREE.Mesh(mastGeo, mastMat);
+        mast.position.set(-0.8, 1.4, -0.8);
+        mast.castShadow = true;
+        this.raftGroup.add(mast);
+
+        const sailGeo = new THREE.PlaneGeometry(1.5, 1.7, 6, 6);
+        const sailMat = new THREE.MeshStandardMaterial({
+          color: 0xf8fafc,
+          side: THREE.DoubleSide,
+          roughness: 0.85
+        });
+        this.sailMesh = new THREE.Mesh(sailGeo, sailMat);
+        this.sailMesh.position.set(-0.05, 1.75, -0.8);
+        this.raftGroup.add(this.sailMesh);
+
+        this.updateBuildGhosts();
+      }
+
+      addRaftTile(gx, gz, silent = false) {
+        const key = `${gx},${gz}`;
+        if (this.raftTiles.has(key)) return false;
+
+        const tileSize = 2.2;
+        const geo = new THREE.BoxGeometry(tileSize - 0.06, 0.22, tileSize - 0.06);
+        const mat = new THREE.MeshStandardMaterial({
+          map: this.woodTexture,
+          roughness: 0.78,
+          metalness: 0.05
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(gx * tileSize, 0.08, gz * tileSize);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData = { gx, gz, key };
+
+        this.raftGroup.add(mesh);
+        this.raftTiles.set(key, mesh);
+
+        if (!silent) {
+          SoundFX.buildWood();
+          unlockAchievement('expand_raft');
+        }
+        this.updateBuildGhosts();
+        return true;
+      }
+
+      updateBuildGhosts() {
+        // Alte Vorschau-Kacheln entfernen
+        this.buildGhosts.forEach(g => this.raftGroup.remove(g));
+        this.buildGhosts = [];
+
+        const neighbors = new Set();
+        this.raftTiles.forEach((_, key) => {
+          const [gx, gz] = key.split(',').map(Number);
+          [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dz]) => {
+            const nKey = `${gx + dx},${gz + dz}`;
+            if (!this.raftTiles.has(nKey)) {
+              neighbors.add(nKey);
+            }
+          });
+        });
+
+        const tileSize = 2.2;
+        neighbors.forEach(nKey => {
+          const [gx, gz] = nKey.split(',').map(Number);
+          const ghostGeo = new THREE.BoxGeometry(tileSize - 0.12, 0.14, tileSize - 0.12);
+          const ghostMat = new THREE.MeshBasicMaterial({
+            color: 0x34d399,
+            transparent: true,
+            opacity: 0.35
+          });
+          const ghost = new THREE.Mesh(ghostGeo, ghostMat);
+          ghost.position.set(gx * tileSize, 0.08, gz * tileSize);
+          ghost.userData = { gx, gz, isBuildGhost: true };
+          ghost.visible = false; // Nur sichtbar wenn Bauhammer [2] aktiv
+          this.raftGroup.add(ghost);
+          this.buildGhosts.push(ghost);
+        });
+      }
+
+      initFirstPersonHand() {
+        // Werkzeug in der rechten Ego-Perspektive
+        this.handGroup = new THREE.Group();
+        this.camera.add(this.handGroup);
+        this.scene.add(this.camera);
+
+        const handleGeo = new THREE.CylinderGeometry(0.03, 0.035, 0.65, 8);
+        const handleMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+        this.toolMesh = new THREE.Mesh(handleGeo, handleMat);
+        this.toolMesh.position.set(0.42, -0.35, -0.65);
+        this.toolMesh.rotation.set(0.45, -0.2, 0.25);
+        this.handGroup.add(this.toolMesh);
+      }
+
+      initHookAndShark() {
+        // Wurf-Haken Mesh & Seil-Linie
+        const hookGeo = new THREE.TorusGeometry(0.16, 0.04, 8, 16, Math.PI * 1.4);
+        const hookMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 });
+        this.hookMesh = new THREE.Mesh(hookGeo, hookMat);
+        this.hookMesh.visible = false;
+        this.scene.add(this.hookMesh);
+
+        const ropeGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        const ropeMat = new THREE.LineBasicMaterial({ color: 0xfef3c7, linewidth: 2 });
+        this.ropeLine = new THREE.Line(ropeGeo, ropeMat);
+        this.ropeLine.visible = false;
+        this.scene.add(this.ropeLine);
+
+        // Hai-Flosse & Körper
+        this.sharkGroup = new THREE.Group();
+        const finGeo = new THREE.ConeGeometry(0.42, 1.05, 4);
+        finGeo.scale(0.35, 1, 1);
+        const sharkMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.2 });
+        const fin = new THREE.Mesh(finGeo, sharkMat);
+        fin.position.y = 0.35;
+        this.sharkGroup.add(fin);
+
+        const bodyGeo = new THREE.ConeGeometry(0.45, 2.8, 10);
+        bodyGeo.rotateX(Math.PI / 2);
+        const body = new THREE.Mesh(bodyGeo, sharkMat);
+        body.position.y = -0.15;
+        this.sharkGroup.add(body);
+
+        this.scene.add(this.sharkGroup);
+      }
+
+      spawnInitialDebris() {
+        for (let i = 0; i < 28; i++) {
+          this.spawnDebrisItem(Math.random() * 50 - 25);
+        }
+      }
+
+      spawnDebrisItem(zOffset = -32) {
+        const types = [
+          { type: 'wood', color: 0x92400e, geo: new THREE.BoxGeometry(1.1, 0.14, 0.35) },
+          { type: 'plastic', color: 0x38bdf8, geo: new THREE.DodecahedronGeometry(0.32, 0) },
+          { type: 'leaves', color: 0x16a34a, geo: new THREE.ConeGeometry(0.45, 0.2, 5) },
+          { type: 'barrel', color: 0xd97706, geo: new THREE.CylinderGeometry(0.38, 0.38, 0.85, 10) }
+        ];
+        const chosen = types[Math.floor(Math.random() * types.length)];
+        const mat = new THREE.MeshStandardMaterial({ color: chosen.color, roughness: 0.65 });
+        const mesh = new THREE.Mesh(chosen.geo, mat);
+
+        mesh.position.set(
+          (Math.random() - 0.5) * 34,
+          0.05,
+          zOffset - Math.random() * 12
+        );
+        mesh.rotation.y = Math.random() * Math.PI * 2;
+        if (chosen.type === 'barrel') mesh.rotation.z = Math.PI / 2;
+
+        mesh.userData = { debrisType: chosen.type };
+        this.scene.add(mesh);
+        this.debrisList.push(mesh);
+      }
+
+      // =======================================================================
+      // SPIELER-AKTIONEN (HAKEN, BAUEN, SPEER, ESSEN/TRINKEN)
+      // =======================================================================
+      performPrimaryAction() {
+        if (this.inventoryOpen) return;
+        const currentItem = this.hotbar[this.selectedSlot];
+        if (!currentItem) return;
+
+        // Schwung-Animation der Hand
+        this.handSwingTimer = 0.25;
+
+        if (currentItem.id === 'hook') {
+          this.useHook();
+        } else if (currentItem.id === 'hammer') {
+          this.useBuildHammer();
+        } else if (currentItem.id === 'spear') {
+          this.useSpear();
+        } else if (currentItem.id === 'purifier') {
+          this.placePurifier();
+        } else if (currentItem.id === 'water') {
+          this.consumeItem('water');
+        } else if (currentItem.id === 'cookedFish') {
+          this.consumeItem('cookedFish');
+        }
+      }
+
+      useHook() {
+        if (!this.hookState.active) {
+          // Haken auswerfen
+          const dir = new THREE.Vector3();
+          this.camera.getWorldDirection(dir);
+          this.hookState.active = true;
+          this.hookState.returning = false;
+          this.hookState.caughtDebris = null;
+          this.hookState.pos.copy(this.camera.position).addScaledVector(dir, 0.8);
+          this.hookState.vel.copy(dir).multiplyScalar(24);
+          this.hookState.vel.y += 4.5;
+
+          this.hookMesh.visible = true;
+          this.ropeLine.visible = true;
+          SoundFX.hookThrow();
+        } else if (!this.hookState.returning) {
+          // Haken einholen
+          this.hookState.returning = true;
+        }
+      }
+
+      useBuildHammer() {
+        if (this.inventory.wood < 2 || this.inventory.plastic < 2) {
+          this.showPrompt('Nicht genug Ressourcen! (Benötigt: 2 Holz, 2 Plastik)');
+          return;
+        }
+
+        const raycaster = new THREE.Raycaster();
+        raycaster.setFromCamera(new THREE.Vector2(0, 0), this.camera);
+        const hits = raycaster.intersectObjects(this.buildGhosts);
+        if (hits.length > 0) {
+          const { gx, gz } = hits[0].object.userData;
+          if (this.addRaftTile(gx, gz)) {
+            this.inventory.wood -= 2;
+            this.inventory.plastic -= 2;
+            this.renderInventoryUI();
+            this.showPrompt('Neues Floß-Fundament gebaut!');
+          }
+        } else {
+          this.showPrompt('Ziele auf ein grünes Feld neben deinem Floß!');
+        }
+      }
+
+      useSpear() {
+        SoundFX.hookThrow();
+        // Prüfe ob der Hai in Reichweite ist
+        const distToShark = this.camera.position.distanceTo(this.sharkGroup.position);
+        if (distToShark < 6.5) {
+          this.shark.attacking = false;
+          this.shark.attackTimer = 28;
+          this.shark.radius = 16;
+          document.getElementById('shark-warning').classList.add('hidden');
+          SoundFX.buildWood();
+          unlockAchievement('shark_defender');
+          this.showPrompt('Treffer! Du hast den Hai erfolgreich vertrieben!');
+        } else {
+          // Kleine Chance auf Fischfang im Wasser
+          if (Math.random() < 0.25) {
+            this.inventory.cookedFish += 1;
+            this.renderInventoryUI();
+            SoundFX.collect();
+            this.showPrompt('Du hast einen Fisch mit dem Speer gefangen!');
+          }
+        }
+      }
+
+      placePurifier() {
+        if (this.inventory.plastic < 3 || this.inventory.leaves < 2) {
+          this.showPrompt('Benötigt: 3 Plastik & 2 Palmblätter für Wasserreiniger');
+          return;
+        }
+        this.inventory.plastic -= 3;
+        this.inventory.leaves -= 2;
+
+        const group = new THREE.Group();
+        const base = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.45, 0.5, 0.6, 12),
+          new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+        );
+        base.position.y = 0.45;
+        group.add(base);
+
+        group.position.set(this.playerPos.x + 0.8, 0, this.playerPos.z - 0.8);
+        this.raftGroup.add(group);
+        this.purifiers.push(group);
+
+        this.inventory.water += 2;
+        this.renderInventoryUI();
+        SoundFX.craftChime();
+        this.showPrompt('Wasserreiniger gebaut! (+2 Frischwasser erhalten)');
+      }
+
+      consumeItem(type) {
+        if (type === 'water' && this.inventory.water > 0) {
+          this.inventory.water--;
+          this.thirst = Math.min(100, this.thirst + 35);
+          SoundFX.collect();
+          this.showPrompt('Frischwasser getrunken (+35% Durst)');
+        } else if (type === 'cookedFish' && this.inventory.cookedFish > 0) {
+          this.inventory.cookedFish--;
+          this.hunger = Math.min(100, this.hunger + 35);
+          this.health = Math.min(100, this.health + 10);
+          SoundFX.collect();
+          this.showPrompt('Gebratenen Fisch gegessen (+35% Hunger, +10% Leben)');
+        } else {
+          this.showPrompt('Keine Vorräte mehr! Stelle neue im Inventar [TAB] her.');
+        }
+        this.renderHotbar();
+        this.renderInventoryUI();
+      }
+
+      craftRecipe(recipeId) {
+        const recipe = this.recipes.find(r => r.id === recipeId);
+        if (!recipe || recipe.isDirectHint) return;
+
+        // Kosten prüfen
+        for (const [res, amt] of Object.entries(recipe.cost)) {
+          if ((this.inventory[res] || 0) < amt) {
+            this.showPrompt('Nicht genügend Materialien zum Herstellen!');
+            return;
+          }
+        }
+
+        // Ressourcen abziehen
+        for (const [res, amt] of Object.entries(recipe.cost)) {
+          this.inventory[res] -= amt;
+        }
+
+        // Output gutschreiben
+        for (const [outKey, outAmt] of Object.entries(recipe.output)) {
+          this.inventory[outKey] = (this.inventory[outKey] || 0) + outAmt;
+        }
+
+        SoundFX.craftChime();
+        unlockAchievement('master_crafter');
+        this.renderHotbar();
+        this.renderInventoryUI();
+      }
+
+      // =======================================================================
+      // UPDATE LOOP (PHYSIK, WELLEN, TREIBGUT, HAI, SURVIVAL)
+      // =======================================================================
+      animate() {
+        requestAnimationFrame(this.animate);
+        if (!this.active) return;
+
+        const dt = Math.min(this.clock.getDelta(), 0.05);
+        const elapsed = this.clock.getElapsedTime();
+
+        // 1. Ozeanwellen animieren
+        const posAttr = this.oceanMesh.geometry.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+          const x = this.oceanBasePositions[i * 3];
+          const z = this.oceanBasePositions[i * 3 + 2];
+          const waveY = Math.sin(x * 0.28 + elapsed * 1.9) * 0.16 + Math.cos(z * 0.24 + elapsed * 1.5) * 0.14;
+          posAttr.setY(i, waveY);
+        }
+        posAttr.needsUpdate = true;
+        this.oceanMesh.geometry.computeVertexNormals();
+
+        // Floß sanft auf den Wellen wiegen
+        this.raftGroup.position.y = Math.sin(elapsed * 1.8) * 0.05;
+        this.raftGroup.rotation.z = Math.sin(elapsed * 1.3) * 0.015;
+        this.raftGroup.rotation.x = Math.cos(elapsed * 1.5) * 0.015;
+
+        // 2. Spielerbewegung (WASD + Springen)
+        this.updatePlayerMovement(dt);
+
+        // 3. Treibgut-Bewegung & Spawn
+        for (let i = this.debrisList.length - 1; i >= 0; i--) {
+          const item = this.debrisList[i];
+          item.position.z += 2.3 * dt;
+          item.position.y = Math.sin(elapsed * 2.5 + i) * 0.07 + 0.04;
+          item.rotation.y += 0.35 * dt;
+
+          if (item.position.z > 28) {
+            this.scene.remove(item);
+            this.debrisList.splice(i, 1);
+            this.spawnDebrisItem(-32);
+          }
+        }
+
+        // 4. Haken-Physik & Einsammeln
+        this.updateHookPhysics(dt);
+
+        // 5. Hai-KI & Floß-Angriff
+        this.updateSharkAI(dt, elapsed);
+
+        // 6. Survival-Werte & Spielzeit aktualisieren
+        this.updateSurvivalStats(dt);
+
+        // Bau-Vorschau nur bei aktivem Hammer anzeigen
+        const isHammerSelected = this.hotbar[this.selectedSlot]?.id === 'hammer';
+        this.buildGhosts.forEach(g => (g.visible = isHammerSelected));
+
+        // Hand-Animation
+        if (this.handSwingTimer > 0) {
+          this.handSwingTimer -= dt;
+          this.toolMesh.rotation.x = 0.45 + Math.sin(this.handSwingTimer * 25) * 0.65;
+        } else {
+          this.toolMesh.rotation.x = 0.45 + Math.sin(elapsed * 3) * 0.03;
+        }
+
+        this.renderer.render(this.scene, this.camera);
+      }
+
+      updatePlayerMovement(dt) {
+        if (this.inventoryOpen) return;
+
+        const speed = 5.4;
+        const forward = new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
+        const right = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
+
+        const moveDir = new THREE.Vector3();
+        if (this.keys['KeyW'] || this.keys['ArrowUp']) moveDir.add(forward);
+        if (this.keys['KeyS'] || this.keys['ArrowDown']) moveDir.sub(forward);
+        if (this.keys['KeyD'] || this.keys['ArrowRight']) moveDir.add(right);
+        if (this.keys['KeyA'] || this.keys['ArrowLeft']) moveDir.sub(right);
+
+        if (moveDir.lengthSq() > 0) {
+          moveDir.normalize();
+          this.playerPos.addScaledVector(moveDir, speed * dt);
+        }
+
+        // Sprung & Schwerkraft
+        if (this.keys['Space'] && this.onGround) {
+          this.playerVel.y = 6.2;
+          this.onGround = false;
+        }
+        this.playerVel.y -= 16.5 * dt;
+        this.playerPos.y += this.playerVel.y * dt;
+
+        // Prüfe ob Spieler über dem Floß oder im Wasser ist
+        const tileSize = 2.2;
+        const gx = Math.round(this.playerPos.x / tileSize);
+        const gz = Math.round(this.playerPos.z / tileSize);
+        const isOnRaft = this.raftTiles.has(`${gx},${gz}`);
+        const floorHeight = isOnRaft ? 1.82 : 1.15; // Im Wasser etwas tiefer (Schwimmen)
+
+        if (this.playerPos.y <= floorHeight) {
+          this.playerPos.y = floorHeight;
+          this.playerVel.y = 0;
+          this.onGround = true;
+        }
+
+        // Begrenzung der Welt
+        this.playerPos.x = Math.max(-22, Math.min(22, this.playerPos.x));
+        this.playerPos.z = Math.max(-22, Math.min(22, this.playerPos.z));
+
+        this.camera.position.copy(this.playerPos);
+        const euler = new THREE.Euler(this.pitch, this.yaw, 0, 'YXZ');
+        this.camera.quaternion.setFromEuler(euler);
+      }
+
+      updateHookPhysics(dt) {
+        if (!this.hookState.active) return;
+
+        if (!this.hookState.returning) {
+          this.hookState.vel.y -= 14.5 * dt;
+          this.hookState.pos.addScaledVector(this.hookState.vel, dt);
+
+          // Wasseroberfläche berührt -> treibt mit oder kann eingeholt werden
+          if (this.hookState.pos.y <= 0.1) {
+            if (this.hookState.vel.y < -1) SoundFX.splash();
+            this.hookState.pos.y = 0.1;
+            this.hookState.vel.multiplyScalar(0.85);
+            this.hookState.vel.y = 0;
+          }
+
+          // Kollision mit Treibgut prüfen
+          for (let i = 0; i < this.debrisList.length; i++) {
+            const debris = this.debrisList[i];
+            if (this.hookState.pos.distanceTo(debris.position) < 1.35) {
+              this.hookState.caughtDebris = debris;
+              this.hookState.returning = true;
+              SoundFX.collect();
+              break;
+            }
+          }
+        } else {
+          // Zurück zum Spieler ziehen
+          const target = this.camera.position.clone().add(new THREE.Vector3(0, -0.35, 0));
+          const pullDir = target.clone().sub(this.hookState.pos);
+          const dist = pullDir.length();
+          pullDir.normalize();
+          this.hookState.pos.addScaledVector(pullDir, 18 * dt);
+
+          if (this.hookState.caughtDebris) {
+            this.hookState.caughtDebris.position.copy(this.hookState.pos);
+          }
+
+          if (dist < 1.3) {
+            // Haken wieder an Bord!
+            if (this.hookState.caughtDebris) {
+              const type = this.hookState.caughtDebris.userData.debrisType;
+              this.collectDebrisResource(type);
+              this.scene.remove(this.hookState.caughtDebris);
+              this.debrisList = this.debrisList.filter(d => d !== this.hookState.caughtDebris);
+              this.spawnDebrisItem(-32);
+            }
+            this.hookState.active = false;
+            this.hookMesh.visible = false;
+            this.ropeLine.visible = false;
+          }
+        }
+
+        // Haken & Seil-Geometrie aktualisieren
+        this.hookMesh.position.copy(this.hookState.pos);
+        const handWorldPos = new THREE.Vector3(0.35, -0.3, -0.6).applyMatrix4(this.camera.matrixWorld);
+        this.ropeLine.geometry.setFromPoints([handWorldPos, this.hookState.pos]);
+      }
+
+      collectDebrisResource(type) {
+        unlockAchievement('first_hook');
+        SoundFX.collect();
+
+        if (type === 'wood') {
+          this.inventory.wood += 2;
+          this.showPrompt('+2 Holz eingesammelt!');
+        } else if (type === 'plastic') {
+          this.inventory.plastic += 2;
+          this.showPrompt('+2 Plastik eingesammelt!');
+        } else if (type === 'leaves') {
+          this.inventory.leaves += 2;
+          this.showPrompt('+2 Palmblätter eingesammelt!');
+        } else if (type === 'barrel') {
+          this.inventory.wood += 2;
+          this.inventory.plastic += 2;
+          this.inventory.scrap += 1;
+          this.showPrompt('Fass geplündert: +2 Holz, +2 Plastik, +1 Schrott!');
+        }
+        this.renderInventoryUI();
+      }
+
+      updateSharkAI(dt, elapsed) {
+        if (!this.shark.attacking) {
+          this.shark.angle += 0.42 * dt;
+          this.sharkGroup.position.set(
+            Math.cos(this.shark.angle) * this.shark.radius,
+            Math.sin(elapsed * 3) * 0.06,
+            Math.sin(this.shark.angle) * this.shark.radius
+          );
+          this.sharkGroup.rotation.y = -this.shark.angle;
+
+          this.shark.attackTimer -= dt;
+          if (this.shark.attackTimer <= 0 && this.raftTiles.size > 1) {
+            // Hai greift eine äußere Planke an!
+            const keys = Array.from(this.raftTiles.keys());
+            this.shark.targetTileKey = keys[keys.length - 1];
+            this.shark.attacking = true;
+            this.shark.biteProgress = 0;
+            document.getElementById('shark-warning').classList.remove('hidden');
+          }
+        } else {
+          const targetMesh = this.raftTiles.get(this.shark.targetTileKey);
+          if (!targetMesh) {
+            this.shark.attacking = false;
+            this.shark.attackTimer = 25;
+            document.getElementById('shark-warning').classList.add('hidden');
+            return;
+          }
+
+          const targetWorld = new THREE.Vector3();
+          targetMesh.getWorldPosition(targetWorld);
+          this.sharkGroup.position.lerp(targetWorld, 2.5 * dt);
+          this.sharkGroup.lookAt(targetWorld);
+
+          this.shark.biteProgress += dt;
+          if (this.shark.biteProgress >= 9.0) {
+            // Planke zerstört falls nicht rechtzeitig mit Speer abgewehrt
+            this.raftGroup.remove(targetMesh);
+            this.raftTiles.delete(this.shark.targetTileKey);
+            this.updateBuildGhosts();
+            SoundFX.buildWood();
+            this.showPrompt('Der Hai hat eine Floß-Planke abgebissen!');
+            this.shark.attacking = false;
+            this.shark.attackTimer = 26;
+            document.getElementById('shark-warning').classList.add('hidden');
+          }
+        }
+      }
+
+      updateSurvivalStats(dt) {
+        this.hunger = Math.max(0, this.hunger - 0.35 * dt);
+        this.thirst = Math.max(0, this.thirst - 0.5 * dt);
+
+        if (this.hunger === 0 || this.thirst === 0) {
+          this.health = Math.max(10, this.health - 1.2 * dt);
+        }
+
+        this.gameTimeHours = (this.gameTimeHours + dt * 0.08) % 24;
+        const hrs = String(Math.floor(this.gameTimeHours)).padStart(2, '0');
+        const mins = String(Math.floor((this.gameTimeHours % 1) * 60)).padStart(2, '0');
+        document.getElementById('hud-day').textContent = `Tag 1 • ${hrs}:${mins}`;
+
+        document.getElementById('stat-health-text').textContent = `${Math.round(this.health)}%`;
+        document.getElementById('stat-health-bar').style.width = `${this.health}%`;
+
+        document.getElementById('stat-hunger-text').textContent = `${Math.round(this.hunger)}%`;
+        document.getElementById('stat-hunger-bar').style.width = `${this.hunger}%`;
+
+        document.getElementById('stat-thirst-text').textContent = `${Math.round(this.thirst)}%`;
+        document.getElementById('stat-thirst-bar').style.width = `${this.thirst}%`;
+      }
+
+      // =======================================================================
+      // HUD, HOTBAR & INVENTAR UI RENDERING
+      // =======================================================================
+      renderHotbar() {
+        const container = document.getElementById('hotbar-slots');
+        container.innerHTML = '';
+
+        this.hotbar.forEach((slot, idx) => {
+          const isSelected = idx === this.selectedSlot;
+          let countBadge = '';
+          if (slot.id === 'water') countBadge = `<span class="text-[10px] font-bold text-sky-300">${this.inventory.water}x</span>`;
+          if (slot.id === 'cookedFish') countBadge = `<span class="text-[10px] font-bold text-amber-300">${this.inventory.cookedFish}x</span>`;
+
+          const el = document.createElement('button');
+          el.onclick = () => {
+            this.selectedSlot = idx;
+            this.renderHotbar();
+          };
+          el.className = `w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex flex-col items-center justify-center relative transition cursor-pointer ${
+            isSelected
+              ? 'bg-steam-hover border-2 border-steam-accent scale-105 shadow-lg shadow-steam-accent/30'
+              : 'bg-slate-900/90 border border-white/10 hover:border-white/30'
+          }`;
+          el.innerHTML = `
+            <span class="absolute top-1 left-1.5 text-[10px] font-bold text-steam-muted">${idx + 1}</span>
+            <span class="text-2xl">${slot.icon}</span>
+            ${countBadge}
+          `;
+          container.appendChild(el);
+        });
+      }
+
+      renderInventoryUI() {
+        const resGrid = document.getElementById('inventory-resources-grid');
+        const resources = [
+          { key: 'wood', name: 'Holzplanken', icon: '🪵' },
+          { key: 'plastic', name: 'Plastik', icon: '🧴' },
+          { key: 'leaves', name: 'Palmblätter', icon: '🌿' },
+          { key: 'scrap', name: 'Metallschrott', icon: '⚙️' },
+          { key: 'rope', name: 'Seile', icon: '🪢' }
+        ];
+        resGrid.innerHTML = resources.map(r => `
+          <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${r.icon}</span>
+              <span class="text-xs font-medium text-steam-text">${r.name}</span>
+            </div>
+            <span class="font-display font-bold text-lg text-white">${this.inventory[r.key] || 0}</span>
+          </div>
+        `).join('');
+
+        const consGrid = document.getElementById('inventory-consumables-grid');
+        consGrid.innerHTML = `
+          <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🥤</span>
+              <div>
+                <div class="text-xs font-bold text-white">Frischwasser (${this.inventory.water}x)</div>
+                <div class="text-[11px] text-sky-400">+35% Durst</div>
+              </div>
+            </div>
+            <button onclick="raftEngine.consumeItem('water')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">Trinken</button>
+          </div>
+          <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🐟</span>
+              <div>
+                <div class="text-xs font-bold text-white">Gebratener Fisch (${this.inventory.cookedFish}x)</div>
+                <div class="text-[11px] text-amber-400">+35% Hunger</div>
+              </div>
+            </div>
+            <button onclick="raftEngine.consumeItem('cookedFish')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer">Essen</button>
+          </div>
+        `;
+
+        const recipesList = document.getElementById('crafting-recipes-list');
+        const labels = { wood: 'Holz', plastic: 'Plastik', leaves: 'Blätter', scrap: 'Schrott', rope: 'Seil' };
+        recipesList.innerHTML = this.recipes.map(rec => {
+          const costStr = Object.entries(rec.cost)
+            .map(([k, v]) => `${v}x ${labels[k] || k}`)
+            .join(' • ');
+          const canCraft = Object.entries(rec.cost).every(([k, v]) => (this.inventory[k] || 0) >= v);
+
+          return `
+            <div class="bg-steam-darkest/90 p-3.5 rounded-xl border border-white/10 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl bg-white/5 w-11 h-11 rounded-xl flex items-center justify-center">${rec.icon}</span>
+                <div>
+                  <div class="text-sm font-bold text-white">${rec.name}</div>
+                  <div class="text-[11px] text-steam-muted">${rec.desc}</div>
+                  <div class="text-[11px] text-steam-accent font-semibold mt-0.5">Kosten: ${costStr}</div>
+                </div>
+              </div>
+              ${
+                rec.isDirectHint
+                  ? `<span class="text-[11px] text-emerald-400 font-bold shrink-0">Taste [2]</span>`
+                  : `<button onclick="raftEngine.craftRecipe('${rec.id}')" class="px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition cursor-pointer ${
+                      canCraft ? 'play-btn-glow text-white' : 'bg-white/5 text-steam-muted cursor-not-allowed'
+                    }">Herstellen</button>`
+              }
+            </div>
+          `;
+        }).join('');
+      }
+
+      showPrompt(text) {
+        const el = document.getElementById('hud-prompt');
+        el.textContent = text;
+        el.style.opacity = '1';
+        clearTimeout(this.promptTimer);
+        this.promptTimer = setTimeout(() => {
+          el.style.opacity = '0';
+        }, 2800);
+      }
+
+      toggleInventory() {
+        this.inventoryOpen = !this.inventoryOpen;
+        const modal = document.getElementById('inventory-modal');
+        if (this.inventoryOpen) {
+          if (document.pointerLockElement) document.exitPointerLock();
+          this.renderInventoryUI();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          requestGamePointerLock();
+        }
+      }
+
+      resume() {
+        this.active = true;
+        this.sessionStartTime = Date.now();
+        this.clock.getDelta();
+        document.getElementById('pointer-lock-banner').classList.remove('hidden');
+      }
+
+      pause() {
+        if (this.active) {
+          const elapsedMins = (Date.now() - this.sessionStartTime) / 60000;
+          const raftGame = GAMES.find(g => g.id === 'raft');
+          if (raftGame) {
+            raftGame.playtimeMinutes += Math.max(0.1, elapsedMins);
+          }
+        }
+        this.active = false;
+      }
+
+      bindEvents() {
+        window.addEventListener('resize', () => {
+          this.camera.aspect = window.innerWidth / window.innerHeight;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        window.addEventListener('keydown', e => {
+          if (!this.active) return;
+          this.keys[e.code] = true;
+
+          if (e.code === 'Tab' || e.code === 'KeyI') {
+            e.preventDefault();
+            this.toggleInventory();
+          }
+          if (e.code.startsWith('Digit')) {
+            const num = parseInt(e.code.replace('Digit', ''), 10);
+            if (num >= 1 && num <= 6) {
+              this.selectedSlot = num - 1;
+              this.renderHotbar();
+            }
+          }
+        });
+
+        window.addEventListener('keyup', e => {
+          this.keys[e.code] = false;
+        });
+
+        // Mausbewegung (PointerLock + Fallback Drag-Look für iFrames)
+        window.addEventListener('mousemove', e => {
+          if (!this.active || this.inventoryOpen) return;
+          if (document.pointerLockElement === this.renderer.domElement) {
+            this.yaw -= e.movementX * 0.0022;
+            this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch - e.movementY * 0.0022));
+          } else if (this.isMouseDragging) {
+            const dx = e.clientX - this.lastMouse.x;
+            const dy = e.clientY - this.lastMouse.y;
+            this.yaw -= dx * 0.004;
+            this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch - dy * 0.004));
+          }
+          this.lastMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        this.renderer.domElement.addEventListener('mousedown', e => {
+          if (!this.active || this.inventoryOpen) return;
+          this.isMouseDragging = true;
+          this.lastMouse = { x: e.clientX, y: e.clientY };
+          if (e.button === 0) {
+            this.performPrimaryAction();
+          }
+        });
+
+        window.addEventListener('mouseup', () => {
+          this.isMouseDragging = false;
+        });
+
+        window.addEventListener('wheel', e => {
+          if (!this.active || this.inventoryOpen) return;
+          if (e.deltaY > 0) {
+            this.selectedSlot = (this.selectedSlot + 1) % 6;
+          } else {
+            this.selectedSlot = (this.selectedSlot + 5) % 6;
+          }
+          this.renderHotbar();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 3D ROBLOX (LUVEXBLOX STUDIO & OBBY WORLD) ENGINE
+    // =========================================================================
+    let robloxEngine = null;
+
+    function startRoblox3DGame() {
+      document.getElementById('launcher-shell').classList.add('hidden');
+      document.getElementById('roblox-game-view').classList.remove('hidden');
+
+      if (!robloxEngine) {
+        robloxEngine = new RobloxLuvexBloxGame();
+      }
+      robloxEngine.resume();
+    }
+
+    function exitRobloxToLauncher() {
+      if (robloxEngine) {
+        robloxEngine.pause();
+      }
+      document.getElementById('roblox-game-view').classList.add('hidden');
+      document.getElementById('launcher-shell').classList.remove('hidden');
+      renderLibrary();
+      updateProfileStats();
+    }
+
+    class RobloxLuvexBloxGame {
+      constructor() {
+        this.active = false;
+        this.sessionStartTime = Date.now();
+        this.coins = activeSessionUser.robux || 0;
+        this.checkpointIndex = 0;
+        this.placedBlocksCount = 0;
+
+        // Studio Build Hotbar (Slot 0 = Parkour Hand, Slots 1-5 = Blöcke bauen)
+        this.hotbar = [
+          { id: 'hand', name: 'Parkour Modus', icon: '🏃', color: null },
+          { id: 'grass', name: 'Gras-Block', icon: '🟩', color: 0x22c55e, rough: 0.7, metal: 0.1 },
+          { id: 'neon', name: 'Neon-Cyan', icon: '🟦', color: 0x38bdf8, rough: 0.2, metal: 0.3, emissive: 0x0284c7 },
+          { id: 'gold', name: 'Gold-Metall', icon: '🟨', color: 0xfacc15, rough: 0.2, metal: 0.85 },
+          { id: 'lava', name: 'Magma-Neon', icon: '🟥', color: 0xef4444, rough: 0.3, metal: 0.2, emissive: 0x991b1b },
+          { id: 'stone', name: 'Marmor-Stein', icon: '⬜', color: 0xe2e8f0, rough: 0.45, metal: 0.15 }
+        ];
+        this.selectedSlot = 0;
+
+        // Three.js Setup
+        this.container = document.getElementById('roblox-canvas-container');
+        this.scene = new THREE.Scene();
+        this.scene.fog = new THREE.FogExp2(0x93c5fd, 0.0055);
+
+        this.camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 500);
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.15;
+        this.container.appendChild(this.renderer.domElement);
+
+        // Physics & 3rd Person Camera
+        this.playerPos = new THREE.Vector3(0, 2.5, 0);
+        this.playerVel = new THREE.Vector3(0, 0, 0);
+        this.playerYaw = 0;
+        this.camYaw = 0;
+        this.camPitch = 0.35;
+        this.onGround = false;
+
+        this.platforms = [];
+        this.movingSpinners = [];
+        this.coinMeshes = [];
+        this.checkpoints = [];
+        this.keys = {};
+        this.isDragging = false;
+        this.lastMouse = { x: 0, y: 0 };
+        this.clock = new THREE.Clock();
+
+        this.initLightingAndSky();
+        this.initStudTextures();
+        this.buildObbyWorld();
+        this.buildBlockAvatar();
+        this.bindEvents();
+        this.renderHotbar();
+        this.updateHUD();
+
+        this.animate = this.animate.bind(this);
+        requestAnimationFrame(this.animate);
+      }
+
+      initStudTextures() {
+        // Klassische Roblox Noppen-Textur (Studs) prozedural generiert
+        const canvas = document.createElement('canvas');
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(2, 2, 124, 124);
+
+        // 2x2 Noppen
+        [32, 96].forEach(x => {
+          [32, 96].forEach(y => {
+            ctx.beginPath();
+            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(0,0,0,0.09)';
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(x - 2, y - 2, 16, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.35)';
+            ctx.fill();
+          });
+        });
+
+        this.studTexture = new THREE.CanvasTexture(canvas);
+        this.studTexture.wrapS = THREE.RepeatWrapping;
+        this.studTexture.wrapT = THREE.RepeatWrapping;
+      }
+
+      initLightingAndSky() {
+        const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x1e3a8a, 0.9);
+        this.scene.add(hemi);
+
+        const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+        sun.position.set(45, 80, 40);
+        sun.castShadow = true;
+        sun.shadow.mapSize.width = 2048;
+        sun.shadow.mapSize.height = 2048;
+        sun.shadow.camera.near = 1;
+        sun.shadow.camera.far = 220;
+        const d = 65;
+        sun.shadow.camera.left = -d;
+        sun.shadow.camera.right = d;
+        sun.shadow.camera.top = d;
+        sun.shadow.camera.bottom = -d;
+        this.scene.add(sun);
+
+        // Sky Dome
+        const skyGeo = new THREE.SphereGeometry(400, 32, 24);
+        const skyMat = new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          uniforms: {
+            topColor: { value: new THREE.Color(0x1d4ed8) },
+            bottomColor: { value: new THREE.Color(0xbfdbfe) }
+          },
+          vertexShader: `
+            varying vec3 vWorldPos;
+            void main() {
+              vec4 wp = modelMatrix * vec4(position, 1.0);
+              vWorldPos = wp.xyz;
+              gl_Position = projectionMatrix * viewMatrix * wp;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 topColor;
+            uniform vec3 bottomColor;
+            varying vec3 vWorldPos;
+            void main() {
+              float h = clamp(normalize(vWorldPos).y, 0.0, 1.0);
+              gl_FragColor = vec4(mix(bottomColor, topColor, pow(h, 0.6)), 1.0);
+            }
+          `
+        });
+        this.scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+        // Reflektierendes Wasser tief unter dem Obby-Parkour
+        const waterGeo = new THREE.PlaneGeometry(600, 600);
+        waterGeo.rotateX(-Math.PI / 2);
+        const waterMat = new THREE.MeshStandardMaterial({
+          color: 0x0284c7,
+          roughness: 0.12,
+          metalness: 0.75
+        });
+        const water = new THREE.Mesh(waterGeo, waterMat);
+        water.position.y = -18;
+        this.scene.add(water);
+      }
+
+      addPlatformBox(x, y, z, w, h, d, color, options = {}) {
+        const tex = this.studTexture.clone();
+        tex.repeat.set(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(d / 2)));
+        tex.needsUpdate = true;
+
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const mat = new THREE.MeshStandardMaterial({
+          color,
+          map: tex,
+          roughness: options.rough ?? 0.55,
+          metalness: options.metal ?? 0.15,
+          emissive: options.emissive ?? 0x000000,
+          emissiveIntensity: options.emissive ? 0.45 : 0
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData = {
+          w, h, d,
+          isJumpPad: !!options.isJumpPad,
+          isGoal: !!options.isGoal,
+          checkpointIdx: options.checkpointIdx ?? null
+        };
+        this.scene.add(mesh);
+        this.platforms.push(mesh);
+        return mesh;
+      }
+
+      buildObbyWorld() {
+        // Start-Insel (Spawn Baseplate)
+        this.addPlatformBox(0, 0, 0, 12, 1.5, 12, 0x22c55e, { checkpointIdx: 0 });
+        this.checkpoints.push(new THREE.Vector3(0, 2.5, 0));
+
+        // Obby Stage 1: Rote & Blaue Sprungblöcke
+        this.addPlatformBox(0, 0.5, -10, 4.5, 1, 4.5, 0xef4444);
+        this.addPlatformBox(0, 1.2, -17.5, 4.5, 1, 4.5, 0x3b82f6);
+        this.addPlatformBox(0, 2.0, -25, 4.5, 1, 4.5, 0xeab308);
+
+        // Checkpoint 2 Platform
+        this.addPlatformBox(0, 2.5, -34, 8, 1.2, 8, 0x10b981, { checkpointIdx: 1 });
+        this.checkpoints.push(new THREE.Vector3(0, 4.8, -34));
+
+        // Stage 2: Rotierender Hindernis-Balken auf breiter Brücke
+        this.addPlatformBox(0, 2.5, -48, 7, 1, 16, 0x64748b, { metal: 0.6, rough: 0.3 });
+        const spinnerGeo = new THREE.BoxGeometry(6.6, 0.7, 0.7);
+        const spinnerMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.5 });
+        const spinner = new THREE.Mesh(spinnerGeo, spinnerMat);
+        spinner.position.set(0, 3.6, -48);
+        spinner.castShadow = true;
+        this.scene.add(spinner);
+        this.movingSpinners.push(spinner);
+
+        // Checkpoint 3 + Jump Pad
+        this.addPlatformBox(0, 2.5, -62, 8, 1.2, 8, 0x10b981, { checkpointIdx: 2 });
+        this.checkpoints.push(new THREE.Vector3(0, 4.8, -62));
+
+        // Neon Jump Pad (katapultiert Spieler nach oben!)
+        this.addPlatformBox(0, 3.2, -64, 3, 0.4, 3, 0x06b6d4, { isJumpPad: true, emissive: 0x0891b2 });
+
+        // High Sky Platforms
+        this.addPlatformBox(0, 9.5, -75, 6, 1, 6, 0xa855f7, { emissive: 0x6b21a8 });
+        this.addPlatformBox(7, 10.5, -83, 5, 1, 5, 0xec4899);
+        this.addPlatformBox(0, 11.5, -91, 5, 1, 5, 0x38bdf8);
+
+        // Final Trophy Island (Checkpoint 4 / Ziel)
+        this.addPlatformBox(0, 12.0, -102, 12, 1.5, 12, 0xfacc15, { metal: 0.7, rough: 0.2, isGoal: true, checkpointIdx: 3 });
+        this.checkpoints.push(new THREE.Vector3(0, 14.5, -102));
+
+        // Sammelbare LuvexRobux Coins entlang des Parkours
+        const coinLocations = [
+          [0, 2.2, -10], [0, 3.0, -17.5], [0, 3.8, -25],
+          [-2, 4.2, -45], [2, 4.2, -51],
+          [0, 11.2, -75], [7, 12.2, -83], [0, 13.2, -91],
+          [-2, 14.0, -102], [0, 14.0, -104], [2, 14.0, -102]
+        ];
+        coinLocations.forEach(([cx, cy, cz]) => this.spawnRobuxCoin(cx, cy, cz));
+      }
+
+      spawnRobuxCoin(x, y, z) {
+        const geo = new THREE.CylinderGeometry(0.65, 0.65, 0.18, 6);
+        geo.rotateX(Math.PI / 2);
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0xfacc15,
+          emissive: 0xca8a04,
+          emissiveIntensity: 0.4,
+          metalness: 0.85,
+          roughness: 0.15
+        });
+        const coin = new THREE.Mesh(geo, mat);
+        coin.position.set(x, y, z);
+        coin.castShadow = true;
+        this.scene.add(coin);
+        this.coinMeshes.push(coin);
+      }
+
+      buildBlockAvatar() {
+        this.avatarGroup = new THREE.Group();
+
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 });
+        const torsoMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.5 });
+        const legMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 });
+
+        // Kopf
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.75, 0.75), skinMat);
+        head.position.y = 1.65;
+        head.castShadow = true;
+        this.avatarGroup.add(head);
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.05, 0.55), torsoMat);
+        torso.position.y = 0.75;
+        torso.castShadow = true;
+        this.avatarGroup.add(torso);
+
+        // Linker & Rechter Arm
+        this.leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.95, 0.45), skinMat);
+        this.leftArm.position.set(-0.76, 0.78, 0);
+        this.leftArm.castShadow = true;
+        this.avatarGroup.add(this.leftArm);
+
+        this.rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.95, 0.45), skinMat);
+        this.rightArm.position.set(0.76, 0.78, 0);
+        this.rightArm.castShadow = true;
+        this.avatarGroup.add(this.rightArm);
+
+        // Linkes & Rechtes Bein
+        this.leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.48), legMat);
+        this.leftLeg.position.set(-0.26, -0.25, 0);
+        this.leftLeg.castShadow = true;
+        this.avatarGroup.add(this.leftLeg);
+
+        this.rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.95, 0.48), legMat);
+        this.rightLeg.position.set(0.26, -0.25, 0);
+        this.rightLeg.castShadow = true;
+        this.avatarGroup.add(this.rightLeg);
+
+        this.scene.add(this.avatarGroup);
+      }
+
+      placeStudioBlock() {
+        const slot = this.hotbar[this.selectedSlot];
+        if (!slot || !slot.color) return;
+
+        // Platziere einen 2x2x2 Studio-Block direkt vor dem Avatar
+        const forward = new THREE.Vector3(-Math.sin(this.playerYaw), 0, -Math.cos(this.playerYaw));
+        const bx = Math.round((this.playerPos.x + forward.x * 2.6) / 2) * 2;
+        const by = Math.round((this.playerPos.y - 0.5) / 2) * 2;
+        const bz = Math.round((this.playerPos.z + forward.z * 2.6) / 2) * 2;
+
+        this.addPlatformBox(bx, by, bz, 2.2, 2.2, 2.2, slot.color, {
+          rough: slot.rough,
+          metal: slot.metal,
+          emissive: slot.emissive || 0x000000
+        });
+
+        this.placedBlocksCount++;
+        this.updateHUD();
+        SoundFX.buildWood();
+        unlockAchievement('rbx_builder');
+        this.showPrompt(`${slot.name} im Studio platziert!`);
+      }
+
+      respawnAtCheckpoint() {
+        const cp = this.checkpoints[this.checkpointIndex] || new THREE.Vector3(0, 2.5, 0);
+        this.playerPos.copy(cp);
+        this.playerVel.set(0, 0, 0);
+        this.showPrompt(`Respawn bei Checkpoint ${this.checkpointIndex + 1}`);
+      }
+
+      animate() {
+        requestAnimationFrame(this.animate);
+        if (!this.active) return;
+
+        const dt = Math.min(this.clock.getDelta(), 0.05);
+        const elapsed = this.clock.getElapsedTime();
+
+        // 1. Rotierende Hindernisse
+        this.movingSpinners.forEach(sp => {
+          sp.rotation.y += 2.2 * dt;
+          // Rückstoß wenn Spinner den Spieler trifft
+          const dx = this.playerPos.x - sp.position.x;
+          const dz = this.playerPos.z - sp.position.z;
+          if (Math.abs(this.playerPos.y - sp.position.y) < 1.2 && Math.hypot(dx, dz) < 3.2) {
+            const localX = dx * Math.cos(-sp.rotation.y) - dz * Math.sin(-sp.rotation.y);
+            const localZ = dx * Math.sin(-sp.rotation.y) + dz * Math.cos(-sp.rotation.y);
+            if (Math.abs(localX) < 3.3 && Math.abs(localZ) < 0.65) {
+              this.playerVel.y = 8;
+              this.playerVel.x = (dx >= 0 ? 1 : -1) * 10;
+              SoundFX.buildWood();
+            }
+          }
+        });
+
+        // 2. Spieler-Bewegung relativ zur Kamera
+        const moveInput = new THREE.Vector3();
+        if (this.keys['KeyW'] || this.keys['ArrowUp']) moveInput.z -= 1;
+        if (this.keys['KeyS'] || this.keys['ArrowDown']) moveInput.z += 1;
+        if (this.keys['KeyA'] || this.keys['ArrowLeft']) moveInput.x -= 1;
+        if (this.keys['KeyD'] || this.keys['ArrowRight']) moveInput.x += 1;
+
+        const isMoving = moveInput.lengthSq() > 0;
+        if (isMoving) {
+          moveInput.normalize();
+          const worldMove = moveInput.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.camYaw);
+          this.playerPos.x += worldMove.x * 8.2 * dt;
+          this.playerPos.z += worldMove.z * 8.2 * dt;
+          this.playerYaw = Math.atan2(-worldMove.x, -worldMove.z);
+        }
+
+        // Sprung & Gravitation
+        if (this.keys['Space'] && this.onGround) {
+          this.playerVel.y = 10.8;
+          this.onGround = false;
+          SoundFX.jump();
+        }
+        this.playerVel.y -= 24.0 * dt;
+        this.playerPos.addScaledVector(this.playerVel, dt);
+        this.playerVel.x *= 0.88;
+        this.playerVel.z *= 0.88;
+
+        // 3. Kollision mit Plattformen
+        this.onGround = false;
+        const footY = this.playerPos.y - 0.72;
+
+        for (const plat of this.platforms) {
+          const { w, h, d, isJumpPad, isGoal, checkpointIdx } = plat.userData;
+          const topY = plat.position.y + h / 2;
+          const withinX = Math.abs(this.playerPos.x - plat.position.x) <= w / 2 + 0.35;
+          const withinZ = Math.abs(this.playerPos.z - plat.position.z) <= d / 2 + 0.35;
+
+          if (withinX && withinZ && this.playerVel.y <= 0 && footY <= topY + 0.15 && footY >= topY - 0.85) {
+            this.playerPos.y = topY + 0.72;
+            this.playerVel.y = 0;
+            this.onGround = true;
+
+            if (isJumpPad) {
+              this.playerVel.y = 19.5;
+              this.onGround = false;
+              SoundFX.jump();
+              this.showPrompt('🚀 Neon Jump-Pad Boost!');
+            }
+            if (checkpointIdx !== null && checkpointIdx > this.checkpointIndex) {
+              this.checkpointIndex = checkpointIdx;
+              this.updateHUD();
+              SoundFX.craftChime();
+              this.showPrompt(`🚩 Checkpoint ${checkpointIdx + 1} erreicht!`);
+            }
+            if (isGoal) {
+              unlockAchievement('rbx_obby_master');
+            }
+          }
+        }
+
+        // Fall ins Wasser -> Respawn beim letzten Checkpoint
+        if (this.playerPos.y < -16) {
+          SoundFX.splash();
+          this.respawnAtCheckpoint();
+        }
+
+        // 4. Avatar-Position & Lauf-/Sprung-Animation
+        this.avatarGroup.position.copy(this.playerPos);
+        this.avatarGroup.rotation.y = this.playerYaw;
+
+        if (!this.onGround) {
+          this.leftArm.rotation.x = Math.PI * 0.75;
+          this.rightArm.rotation.x = Math.PI * 0.75;
+        } else if (isMoving) {
+          const swing = Math.sin(elapsed * 12) * 0.65;
+          this.leftLeg.rotation.x = swing;
+          this.rightLeg.rotation.x = -swing;
+          this.leftArm.rotation.x = -swing * 0.8;
+          this.rightArm.rotation.x = swing * 0.8;
+        } else {
+          this.leftLeg.rotation.x = 0;
+          this.rightLeg.rotation.x = 0;
+          this.leftArm.rotation.x = Math.sin(elapsed * 2.5) * 0.06;
+          this.rightArm.rotation.x = -Math.sin(elapsed * 2.5) * 0.06;
+        }
+
+        // 5. Robux Coins rotieren & einsammeln
+        for (let i = this.coinMeshes.length - 1; i >= 0; i--) {
+          const c = this.coinMeshes[i];
+          c.rotation.y += 2.8 * dt;
+          if (this.playerPos.distanceTo(c.position) < 1.55) {
+            this.scene.remove(c);
+            this.coinMeshes.splice(i, 1);
+            this.coins += 25;
+            activeSessionUser.robux = this.coins;
+            this.updateHUD();
+            SoundFX.collect();
+            this.showPrompt('+25 LuvexRobux eingesammelt!');
+          }
+        }
+
+        // 6. 3rd-Person Orbit Kamera positionieren
+        const camDist = 7.8;
+        const camOffset = new THREE.Vector3(
+          Math.sin(this.camYaw) * Math.cos(this.camPitch) * camDist,
+          Math.sin(this.camPitch) * camDist + 1.5,
+          Math.cos(this.camYaw) * Math.cos(this.camPitch) * camDist
+        );
+        this.camera.position.copy(this.playerPos).add(camOffset);
+        this.camera.lookAt(this.playerPos.x, this.playerPos.y + 1.1, this.playerPos.z);
+
+        this.renderer.render(this.scene, this.camera);
+      }
+
+      renderHotbar() {
+        const container = document.getElementById('rbx-hotbar-slots');
+        container.innerHTML = '';
+        this.hotbar.forEach((slot, idx) => {
+          const isSelected = idx === this.selectedSlot;
+          const btn = document.createElement('button');
+          btn.onclick = () => {
+            this.selectedSlot = idx;
+            this.renderHotbar();
+          };
+          btn.className = `px-3 py-2 rounded-xl flex flex-col items-center justify-center transition cursor-pointer min-w-[64px] ${
+            isSelected
+              ? 'bg-steam-hover border-2 border-steam-accent scale-105 shadow-lg'
+              : 'bg-slate-900/90 border border-white/10 hover:border-white/30'
+          }`;
+          btn.innerHTML = `
+            <span class="text-[10px] font-bold text-steam-muted">[${idx + 1}]</span>
+            <span class="text-xl my-0.5">${slot.icon}</span>
+            <span class="text-[10px] font-semibold text-white truncate max-w-[70px]">${slot.name}</span>
+          `;
+          container.appendChild(btn);
+        });
+      }
+
+      updateHUD() {
+        document.getElementById('rbx-hud-coins').textContent = `${this.coins} R$`;
+        document.getElementById('rbx-hud-checkpoint').textContent = `Stage ${this.checkpointIndex + 1} / ${this.checkpoints.length}`;
+        document.getElementById('rbx-hud-blocks').textContent = this.placedBlocksCount;
+      }
+
+      showPrompt(msg) {
+        const el = document.getElementById('rbx-prompt');
+        el.textContent = msg;
+        el.style.opacity = '1';
+        clearTimeout(this.promptTimer);
+        this.promptTimer = setTimeout(() => { el.style.opacity = '0'; }, 2500);
+      }
+
+      resume() {
+        this.active = true;
+        this.sessionStartTime = Date.now();
+        this.clock.getDelta();
+      }
+
+      pause() {
+        if (this.active) {
+          const elapsedMins = (Date.now() - this.sessionStartTime) / 60000;
+          const rbxGame = GAMES.find(g => g.id === 'roblox');
+          if (rbxGame) rbxGame.playtimeMinutes += Math.max(0.1, elapsedMins);
+        }
+        this.active = false;
+      }
+
+      bindEvents() {
+        window.addEventListener('resize', () => {
+          this.camera.aspect = window.innerWidth / window.innerHeight;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        window.addEventListener('keydown', e => {
+          if (!this.active) return;
+          this.keys[e.code] = true;
+          if (e.code === 'KeyR') this.respawnAtCheckpoint();
+          if (e.code.startsWith('Digit')) {
+            const num = parseInt(e.code.replace('Digit', ''), 10);
+            if (num >= 1 && num <= 6) {
+              this.selectedSlot = num - 1;
+              this.renderHotbar();
+            }
+          }
+        });
+
+        window.addEventListener('keyup', e => {
+          this.keys[e.code] = false;
+        });
+
+        this.renderer.domElement.addEventListener('mousedown', e => {
+          if (!this.active) return;
+          this.isDragging = true;
+          this.lastMouse = { x: e.clientX, y: e.clientY };
+          if (e.button === 0 && this.selectedSlot > 0) {
+            this.placeStudioBlock();
+          }
+        });
+
+        window.addEventListener('mousemove', e => {
+          if (!this.active || !this.isDragging) return;
+          const dx = e.clientX - this.lastMouse.x;
+          const dy = e.clientY - this.lastMouse.y;
+          this.camYaw -= dx * 0.006;
+          this.camPitch = Math.max(0.05, Math.min(1.2, this.camPitch + dy * 0.005));
+          this.lastMouse = { x: e.clientX, y: e.clientY };
+        });
+
+        window.addEventListener('mouseup', () => {
+          this.isDragging = false;
+        });
+      }
+    }
+
+    // Initiales Rendering beim Laden der Plattform
+    window.addEventListener('DOMContentLoaded', () => {
+      generateCaptcha();
+      updateLibraryBadgeCount();
+      renderStoreGrid();
+      renderLibrary();
+    });
+  </script>
+</body>
+</html>
