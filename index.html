@@ -1,0 +1,3912 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary SEO Meta Tags für Google & GitHub Pages -->
+  <title>LuvexPlat Join now</title>
+  <meta name="title" content="LuvexPlat Join now" />
+  <meta name="description" content="Spiele RAFT 3D Survival, OBBY Parkour und weitere Games auf LuvexPlat by LuvexDEVELOPMENTs" />
+  <meta name="keywords" content="LuvexPlat, LuvexPlat Join now, LuvexDEVELOPMENTs, RAFT 3D Survival, OBBY Parkour, Gaming Launcher, WebGL Spiele" />
+  <meta name="author" content="LuvexDEVELOPMENTs" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Discord / WhatsApp / Facebook Link-Vorschau -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LuvexPlat by LuvexDEVELOPMENTs" />
+  <meta property="og:title" content="LuvexPlat Join now" />
+  <meta property="og:description" content="Spiele RAFT 3D Survival, OBBY Parkour und weitere Games auf LuvexPlat by LuvexDEVELOPMENTs" />
+  <meta property="og:image" content="https://placehold.co/1200x630/171a21/66c0f4?text=LuvexPlat+Join+now" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LuvexPlat Join now" />
+  <meta name="twitter:description" content="Spiele RAFT 3D Survival, OBBY Parkour und weitere Games auf LuvexPlat by LuvexDEVELOPMENTs" />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/171a21/66c0f4?text=LuvexPlat+Join+now" />
+
+  <!-- Strukturierte Daten (JSON-LD) für Google-Suchergebnisse -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LuvexPlat",
+    "alternateName": "LuvexPlat Join now",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Spiele RAFT 3D Survival, OBBY Parkour und weitere Games auf LuvexPlat by LuvexDEVELOPMENTs",
+    "author": {
+      "@type": "Organization",
+      "name": "LuvexDEVELOPMENTs"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+          },
+          colors: {
+            steam: {
+              darkest: '#171a21',
+              dark: '#1b2838',
+              panel: '#222b35',
+              card: '#2a475e',
+              accent: '#66c0f4',
+              blue: '#1a9fff',
+              green: '#5c7e10',
+              greenHover: '#75a014',
+              text: '#c7d5e0',
+              muted: '#8f98a0'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    input, textarea, select { user-select: text; }
+    body {
+      background-color: #171a21;
+      color: #c7d5e0;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #171a21; }
+    ::-webkit-scrollbar-thumb { background: #2a475e; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #66c0f4; }
+
+    .steam-glow {
+      box-shadow: 0 0 25px rgba(102, 192, 244, 0.18);
+    }
+    .play-btn-glow {
+      background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+      box-shadow: 0 4px 18px rgba(117, 176, 34, 0.35);
+      transition: all 0.2s ease;
+    }
+    .play-btn-glow:hover {
+      background: linear-gradient(90deg, #8ed629 0%, #6aa621 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(142, 214, 41, 0.5);
+    }
+    .glass-panel {
+      background: rgba(23, 26, 33, 0.90);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(102, 192, 244, 0.18);
+    }
+    #game-canvas-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    @keyframes pulseWarning {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .shark-warning-pulse {
+      animation: pulseWarning 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-[#1b2838] via-[#171a21] to-[#12151a]">
+
+  <!-- ==================== GLOBAL SYSTEM BANNER ==================== -->
+  <div id="global-announcement-bar" class="hidden bg-gradient-to-r from-amber-600/90 via-orange-600/90 to-amber-600/90 text-white text-xs font-semibold px-4 py-1.5 text-center border-b border-amber-300/30 z-50">
+    <span id="global-announcement-text"></span>
+  </div>
+
+  <!-- ==================== AUTH & START SCREEN OVERLAY ==================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,#1f344d_0%,#12151a_75%)] overflow-y-auto">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 glass-panel rounded-3xl overflow-hidden shadow-2xl border border-steam-accent/25 my-auto">
+      
+      <!-- Left Studio Branding & Language Switcher -->
+      <div class="lg:col-span-5 bg-gradient-to-b from-[#1e2d40] to-[#141920] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-steam-accent to-blue-600 flex items-center justify-center shadow-lg">
+              <svg class="w-7 h-7 text-steam-darkest" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm0 3.5l-8-4v6l8 4 8-4v-6l-8 4z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-display font-bold text-3xl tracking-wider text-white leading-none">
+                LUVEX<span class="text-steam-accent">PLAT</span>
+              </h1>
+              <span class="text-[11px] uppercase tracking-widest text-steam-muted">Made by LuvexDEVELOPMENTs</span>
+            </div>
+          </div>
+
+          <h2 id="auth-hero-title" class="font-display text-2xl font-bold text-white mb-2" data-i18n="welcomeTitle">
+            LuvexPlat — Join Now
+          </h2>
+          <p id="auth-hero-desc" class="text-xs text-steam-text/80 leading-relaxed mb-6" data-i18n="welcomeDesc">
+            Deine Next-Gen Gaming-Plattform für ultra-realistische 3D-Welten. Melde dich an, erstelle ein Spielerkonto oder nutze den offiziellen LuvexDEVELOPMENTs Studio-Zugang.
+          </p>
+
+          <!-- Language Selector -->
+          <div class="bg-steam-darkest/80 p-3.5 rounded-2xl border border-white/10 mb-5">
+            <label class="block text-[11px] uppercase tracking-wider text-steam-muted font-bold mb-2">
+              🌐 <span data-i18n="selectLang">Sprache wählen</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setLanguage('de')" id="lang-btn-de" class="lang-btn px-3 py-2 rounded-xl text-xs font-bold bg-steam-accent text-steam-darkest transition cursor-pointer">🇩🇪 Deutsch</button>
+              <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn px-3 py-2 rounded-xl text-xs font-bold bg-steam-panel text-steam-text hover:text-white transition cursor-pointer">🇬🇧 English</button>
+              <button type="button" onclick="setLanguage('es')" id="lang-btn-es" class="lang-btn px-3 py-2 rounded-xl text-xs font-bold bg-steam-panel text-steam-text hover:text-white transition cursor-pointer">🇪🇸 Español</button>
+              <button type="button" onclick="setLanguage('fr')" id="lang-btn-fr" class="lang-btn px-3 py-2 rounded-xl text-xs font-bold bg-steam-panel text-steam-text hover:text-white transition cursor-pointer">🇫🇷 Français</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-[11px] text-steam-muted border-t border-white/10 pt-4">
+          <div class="flex items-center justify-between">
+            <span>LuvexEngine WebGL</span>
+            <span class="text-emerald-400 font-semibold">● Online v4.6</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Verfügbare 3D-Titel</span>
+            <span class="text-white font-semibold">RAFT (1st-Person) &amp; OBBY 3D</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login / Register / Admin Form -->
+      <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+        <!-- Auth Mode Tabs -->
+        <div class="flex bg-steam-darkest p-1 rounded-xl border border-white/10 mb-5">
+          <button type="button" onclick="switchAuthTab('login')" id="auth-tab-login" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-steam-card text-white transition cursor-pointer" data-i18n="tabLogin">
+            Anmelden
+          </button>
+          <button type="button" onclick="switchAuthTab('register')" id="auth-tab-register" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-steam-muted hover:text-white transition cursor-pointer" data-i18n="tabRegister">
+            Registrieren
+          </button>
+          <button type="button" onclick="switchAuthTab('admin')" id="auth-tab-admin" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-amber-400/80 hover:text-amber-300 transition cursor-pointer">
+            🛡️ Admin
+          </button>
+        </div>
+
+        <!-- Admin Mode Info Banner -->
+        <div id="admin-hint-box" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200">
+          <div class="font-bold flex items-center gap-1.5 mb-0.5">
+            <span>🛡️</span> <span>LuvexDEVELOPMENTs Studio- &amp; Team-Zugang</span>
+          </div>
+          <p class="text-[11px] text-amber-200/80">
+            Offizieller Login für Creator &amp; Owner (<span class="font-mono text-white">LuvexDEVELOPMENTs</span>) sowie vom Owner erstellte Team-Accounts (Moderator, Admin, Co-Owner).
+          </p>
+        </div>
+
+        <!-- Error / Info Box -->
+        <div id="auth-feedback" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-steam-muted font-bold mb-1.5" data-i18n="usernameLabel">
+              Benutzername
+            </label>
+            <input id="auth-username" type="text" required autocomplete="username" placeholder="z.B. LuvexGamer" class="w-full bg-steam-darkest text-sm text-white px-4 py-3 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+          </div>
+
+          <div id="auth-email-group" class="hidden">
+            <label class="block text-[11px] uppercase tracking-wider text-steam-muted font-bold mb-1.5">
+              E-Mail Adresse
+            </label>
+            <input id="auth-email" type="email" placeholder="spieler@luvexplat.gg" class="w-full bg-steam-darkest text-sm text-white px-4 py-3 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-steam-muted font-bold mb-1.5" data-i18n="passwordLabel">
+              Passwort
+            </label>
+            <input id="auth-password" type="password" required autocomplete="current-password" placeholder="••••••••••••" class="w-full bg-steam-darkest text-sm text-white px-4 py-3 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+          </div>
+
+          <!-- Security Captcha Box -->
+          <div class="bg-steam-darkest/90 p-3.5 rounded-2xl border border-steam-accent/25">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] uppercase tracking-wider text-steam-accent font-bold flex items-center gap-1.5">
+                <span>🤖</span> <span data-i18n="captchaTitle">Sicherheits-Captcha</span>
+              </span>
+              <button type="button" onclick="generateCaptcha()" class="text-[11px] text-steam-muted hover:text-white underline cursor-pointer" data-i18n="newCaptcha">
+                Neuer Code
+              </button>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="captcha-challenge" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#1f2c3d] to-[#28394f] border border-white/15 font-mono font-bold text-base tracking-widest text-white select-none shrink-0">
+                7 + 5 = ?
+              </div>
+              <input id="captcha-input" type="text" required placeholder="Antwort..." class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+            </div>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-xl play-btn-glow text-white font-display font-bold text-lg tracking-wider uppercase cursor-pointer" data-i18n="submitLogin">
+            JETZT EINLOGGEN
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LAUNCHER UI WRAPPER ==================== -->
+  <div id="launcher-ui" style="display: flex;" class="min-h-screen flex-col flex-1">
+    <!-- TOP LAUNCHER HEADER -->
+    <header id="launcher-header" class="sticky top-0 z-40 bg-steam-darkest/95 backdrop-blur-md border-b border-white/10 px-4 lg:px-8 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('store')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-steam-accent to-blue-600 flex items-center justify-center shadow-lg">
+            <svg class="w-6 h-6 text-steam-darkest" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.5 6 12 2.5 19.5 6 12 9.5zm0 3.5l-8-4v6l8 4 8-4v-6l-8 4z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-2xl tracking-wider text-white">LUVEX<span class="text-steam-accent">PLAT</span></span>
+              <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-steam-card text-steam-accent font-semibold">v4.6</span>
+            </div>
+            <p class="text-[11px] text-steam-muted -mt-1">Made by <span class="text-white font-medium">LuvexDEVELOPMENTs</span></p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex items-center gap-1 sm:gap-2 bg-steam-dark/80 p-1 rounded-xl border border-white/5 overflow-x-auto max-w-full">
+          <button onclick="switchView('store')" id="nav-store" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steam-card text-white shadow" data-i18n="navStore">
+            SHOP
+          </button>
+          <button onclick="switchView('library')" id="nav-library" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-steam-muted hover:text-white transition">
+            <span data-i18n="navLibrary">BIBLIOTHEK</span> <span id="lib-count" class="ml-1 text-xs bg-steam-accent/20 text-steam-accent px-1.5 py-0.5 rounded-full">2</span>
+          </button>
+          <button onclick="switchView('community')" id="nav-community" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-steam-muted hover:text-white transition" data-i18n="navCommunity">
+            COMMUNITY
+          </button>
+          <button onclick="switchView('download')" id="nav-download" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-steam-muted hover:text-white transition">
+            DOWNLOAD
+          </button>
+          <!-- Team GAMEKONSOLE Tab (Visible for Creator & Owner, Co-Owner, Admin, Moderator) -->
+          <button onclick="switchView('gameconsole')" id="nav-gameconsole" class="hidden nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-sky-300 bg-sky-500/15 border border-sky-400/30 hover:bg-sky-500/25 transition">
+            🖥️ GAMEKONSOLE
+          </button>
+          <button onclick="switchView('profile')" id="nav-profile" class="nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-steam-muted hover:text-white transition" data-i18n="navProfile">
+            PROFIL
+          </button>
+          <!-- Exclusive Creator & Owner DEV KONSOLE Tab -->
+          <button onclick="switchView('devconsole')" id="nav-devconsole" class="hidden nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 hover:bg-amber-500/25 transition">
+            🛡️ DEV KONSOLE
+          </button>
+        </nav>
+
+        <!-- User Status & Logout -->
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex flex-col items-end">
+            <div class="flex items-center gap-1.5">
+              <span id="header-role-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-steam-accent/20 text-steam-accent">SPIELER</span>
+              <span id="header-username" class="text-xs font-bold text-white">Gast</span>
+            </div>
+            <span class="text-[11px] text-emerald-400 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span> <span id="header-online-count">1</span> Online
+            </span>
+          </div>
+          <div id="header-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-steam-accent p-0.5 cursor-pointer" onclick="switchView('profile')">
+            <div class="w-full h-full bg-steam-darkest rounded-[10px] flex items-center justify-center font-bold text-xs text-steam-accent">
+              LD
+            </div>
+          </div>
+          <button onclick="logoutUser()" title="Abmelden" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-steam-muted hover:text-rose-300 text-xs font-semibold transition cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN LAUNCHER CONTENT -->
+    <main id="launcher-main" class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6">
+      
+      <!-- ==================== VIEW 1: STORE ==================== -->
+      <section id="view-store" class="space-y-8">
+        <!-- Featured Hero Banner: RAFT + OBBY 3D -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Main Featured Game: RAFT First-Person -->
+          <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-steam-accent/30 steam-glow bg-gradient-to-r from-[#0f2537] via-[#163850] to-[#1b2838] flex flex-col justify-between">
+            <div class="relative p-6 sm:p-8 z-10 flex flex-col justify-between h-full">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-steam-accent text-steam-darkest font-bold text-xs uppercase tracking-wider">
+                    FIRST-PERSON 3D SURVIVAL
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold text-xs">
+                    ● Spielbar
+                  </span>
+                  <span class="text-xs text-steam-accent font-semibold">LuvexDEVELOPMENTs Original</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight mb-2">
+                  RAFT: OCEAN SURVIVAL
+                </h1>
+                <p class="text-steam-text text-sm leading-relaxed max-w-xl mb-5">
+                  Überlebe in echter First-Person-Perspektive auf dem offenen Ozean! Fische Holz, Plastik, Palmblätter &amp; Fässer mit deinem Wurf-Haken, reinige Salzwasser im Wasserfilter, angle &amp; brate Fische auf dem Grill und baue dein Floß mit Hammer &amp; Axt aus.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="launchGame('raft')" class="play-btn-glow px-6 py-3 rounded-xl text-white font-display font-bold text-lg tracking-wider flex items-center gap-2 cursor-pointer">
+                  <span>▶</span> RAFT 3D STARTEN
+                </button>
+                <button onclick="switchView('library')" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition cursor-pointer">
+                  In Bibliothek
+                </button>
+              </div>
+            </div>
+            <svg class="absolute right-0 bottom-0 w-72 h-72 opacity-20 pointer-events-none" viewBox="0 0 200 200">
+              <circle cx="150" cy="50" r="35" fill="#66c0f4"/>
+              <path d="M0 140 Q 50 120, 100 140 T 200 140 L 200 200 L 0 200 Z" fill="#1a9fff"/>
+            </svg>
+          </div>
+
+          <!-- Secondary Featured Game: OBBY -->
+          <div class="lg:col-span-5 relative rounded-2xl overflow-hidden border border-rose-500/30 bg-gradient-to-br from-[#2a1936] via-[#1f2438] to-[#171a21] flex flex-col justify-between p-6 sm:p-7">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-rose-500 text-white font-bold text-xs uppercase tracking-wider">
+                  6 STAGES • 60 FPS OPTIMIZED
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold text-xs">
+                  ● Spielbar
+                </span>
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
+                OBBY: ULTRA 3D
+              </h2>
+              <p class="text-steam-text/90 text-xs sm:text-sm leading-relaxed mb-5">
+                Meistere 6 abwechslungsreiche, butterweich laufende 3D-Parkour-Welten – von der Sonnenküste über Himmels-Ruinen, Laser-Labor und Vulkan-Gipfel bis zum Arktis-Gletscher und der Luvex Cyber-Citadel!
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <span class="text-xs text-steam-muted">Checkpoints, Coins &amp; Jump-Pads</span>
+              <button onclick="launchGame('obby')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-display font-bold text-base tracking-wider shadow-lg transition cursor-pointer">
+                ▶ OBBY STARTEN
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store Catalog Header -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-white tracking-wide">
+                LUVEXPLAT KATALOG &amp; STUDIO-RELEASES
+              </h2>
+              <p class="text-xs text-steam-muted">Offizielle Veröffentlichungen von LuvexDEVELOPMENTs</p>
+            </div>
+            <div id="store-owner-shortcut" class="hidden">
+              <button onclick="switchView('devconsole')" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold transition cursor-pointer">
+                🛡️ Neues Spiel in DEV KONSOLE veröffentlichen
+              </button>
+            </div>
+          </div>
+
+          <div id="store-games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically from GAMES array -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: LIBRARY ==================== -->
+      <section id="view-library" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div>
+            <h2 class="font-display text-3xl font-bold text-white">MEINE SPIELEBIBLIOTHEK</h2>
+            <p class="text-xs text-steam-muted">Alle deine installierten und vorgemerkten LuvexPlat-Titel</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-3 py-1.5 rounded-xl bg-steam-panel text-steam-accent font-semibold">
+              LuvexCloud Spielstände synchronisiert ✓
+            </span>
+          </div>
+        </div>
+
+        <div id="library-games-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: COMMUNITY ==================== -->
+      <section id="view-community" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-white">LUVEXPLAT COMMUNITY HUB</h2>
+              <p class="text-xs text-steam-muted">Echte Live-Spielerstatistik • Beiträge für Spieler alle 6 Stunden möglich</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="community-online-badge" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="community-online-text">1 Online</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Cooldown Status Notice -->
+          <div id="community-cooldown-notice" class="hidden mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-xs text-amber-200 flex items-center justify-between">
+            <span>⏳ Du hast bereits gepostet. Nächster Beitrag möglich in: <strong id="community-cooldown-timer" class="font-mono text-white">06:00:00</strong></span>
+            <span class="text-[11px] text-amber-300/80">6h Post-Limit aktiv</span>
+          </div>
+
+          <!-- Post Input -->
+          <form onsubmit="addCommunityPost(event)" class="mb-6 flex flex-col sm:flex-row gap-3">
+            <input id="community-post-input" type="text" required placeholder="Teile deine Floß-Größe in RAFT oder deinen OBBY-Rekord..." class="flex-1 bg-steam-darkest text-sm text-white px-4 py-3 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+            <button id="community-post-btn" type="submit" class="px-6 py-3 rounded-xl bg-steam-blue hover:bg-steam-accent hover:text-steam-darkest text-white font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+              Posten
+            </button>
+          </form>
+
+          <div id="community-feed" class="space-y-3">
+            <!-- Community posts rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3B: DOWNLOAD DESKTOP CLIENT ==================== -->
+      <section id="view-download" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-steam-accent/30 steam-glow">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-steam-accent text-steam-darkest font-extrabold text-xs uppercase tracking-wider">
+                  DESKTOP LAUNCHER
+                </span>
+                <span id="download-version-badge" class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-mono">
+                  Version 4.6.0 • 64-Bit
+                </span>
+              </div>
+              <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                LuvexPlat Desktop Client herunterladen
+              </h2>
+              <p class="text-sm text-steam-text/90 leading-relaxed">
+                Hol dir die offizielle Desktop-Anwendung von <strong class="text-white">LuvexDEVELOPMENTs</strong> direkt auf deinen PC! Genieße schnellere Ladezeiten, volle Hardware-Beschleunigung für <span class="text-steam-accent font-semibold">RAFT 3D</span> und <span class="text-rose-400 font-semibold">OBBY 3D</span> sowie automatische Studio-Updates.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a id="desktop-download-anchor" href="#download-desktop-client" onclick="triggerDesktopClientDownload(event)" class="play-btn-glow px-7 py-3.5 rounded-xl text-white font-display font-bold text-lg tracking-wider flex items-center gap-2.5 cursor-pointer">
+                  <span>⬇️</span> <span>LUVEXPLAT DESKTOP HERUNTERLADEN</span>
+                </a>
+                <span class="text-xs text-steam-muted">Kostenlos • Verifiziert von LuvexDEVELOPMENTs</span>
+              </div>
+              <div id="download-feedback-msg" class="hidden p-3 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold"></div>
+            </div>
+
+            <div class="lg:col-span-5 bg-steam-darkest/90 p-5 rounded-2xl border border-white/10 space-y-3 text-xs">
+              <h3 class="font-display text-lg font-bold text-white uppercase tracking-wider border-b border-white/10 pb-2">
+                Systemanforderungen &amp; Details
+              </h3>
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-steam-muted">Betriebssystem</span>
+                <span class="text-white font-semibold">Windows 10 / 11 (64-Bit)</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-steam-muted">Prozessor</span>
+                <span class="text-white font-semibold">Intel Core i5 / AMD Ryzen 5+</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-steam-muted">Arbeitsspeicher</span>
+                <span class="text-white font-semibold">8 GB RAM (16 GB empfohlen)</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-white/5">
+                <span class="text-steam-muted">Grafik</span>
+                <span class="text-white font-semibold">DirectX 12 / WebGL 2.0 GPU</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-steam-muted">Herausgeber</span>
+                <span class="text-steam-accent font-bold">LuvexDEVELOPMENTs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3C: GAMEKONSOLE (MODERATOR, ADMIN, CO-OWNER, OWNER) ==================== -->
+      <section id="view-gameconsole" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 border border-sky-400/35">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 mb-6">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-3 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 font-bold text-xs uppercase tracking-wider">
+                  🖥️ TEAM &amp; MODERATION KONSOLE
+                </span>
+                <span id="gameconsole-role-label" class="text-xs text-steam-muted font-mono">Berechtigt</span>
+              </div>
+              <h2 class="font-display text-3xl font-bold text-white">LIVE MULTIPLAYER GAMEKONSOLE</h2>
+              <p class="text-xs text-steam-muted">Übersicht aller aktuell gehosteten RAFT-Multiplayer-Welten, Raum-Codes und aktiven Spieler.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3.5 py-1.5 rounded-xl bg-steam-darkest border border-white/10 text-xs font-bold text-white">
+                Aktive Welten: <span id="gameconsole-world-count" class="text-sky-400">0</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="gameconsole-worlds-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Hosted multiplayer worlds rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: PROFILE ==================== -->
+      <section id="view-profile" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-white/10">
+            <div class="flex items-center gap-4">
+              <div id="profile-avatar-large" class="w-20 h-20 rounded-2xl bg-gradient-to-br from-steam-accent to-blue-600 flex items-center justify-center font-display font-bold text-3xl text-steam-darkest shadow-xl">
+                LD
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h2 id="profile-display-name" class="font-display text-3xl font-bold text-white">Spieler</h2>
+                  <span id="profile-role-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-steam-accent/20 text-steam-accent">
+                    SPIELER
+                  </span>
+                </div>
+                <p class="text-xs text-steam-muted">Mitglied auf LuvexPlat • Made by LuvexDEVELOPMENTs</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 w-full sm:w-auto">
+              <div class="bg-steam-darkest/90 px-4 py-3 rounded-xl border border-white/10 text-center">
+                <div id="stat-playtime" class="font-display text-xl font-bold text-white">0 Min</div>
+                <div class="text-[10px] uppercase text-steam-muted">Spielzeit</div>
+              </div>
+              <div class="bg-steam-darkest/90 px-4 py-3 rounded-xl border border-white/10 text-center">
+                <div id="stat-obby-stage" class="font-display text-xl font-bold text-rose-400">Stage 1</div>
+                <div class="text-[10px] uppercase text-steam-muted">OBBY Rekord</div>
+              </div>
+              <div class="bg-steam-darkest/90 px-4 py-3 rounded-xl border border-white/10 text-center">
+                <div id="stat-raft-tiles" class="font-display text-xl font-bold text-steam-accent">4</div>
+                <div class="text-[10px] uppercase text-steam-muted">Floß-Felder</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <h3 class="font-display text-xl font-bold text-white mb-3">ERRUNGENSCHAFTEN</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-4 rounded-xl bg-steam-darkest/80 border border-white/10">
+                <div class="text-2xl mb-1">🪝</div>
+                <div class="font-bold text-sm text-white">Meeres-Sammler</div>
+                <div class="text-xs text-steam-muted">Ziehe Treibgut &amp; Fässer mit dem Haken an Bord.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-steam-darkest/80 border border-white/10">
+                <div class="text-2xl mb-1">💧</div>
+                <div class="font-bold text-sm text-white">Süßwasser-Meister</div>
+                <div class="text-xs text-steam-muted">Filtere Salzwasser zu trinkbarem Wasser.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-steam-darkest/80 border border-white/10">
+                <div class="text-2xl mb-1">🍖</div>
+                <div class="font-bold text-sm text-white">Hochsee-Koch</div>
+                <div class="text-xs text-steam-muted">Angle einen Fisch und brate ihn auf dem Grill.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-steam-darkest/80 border border-white/10">
+                <div class="text-2xl mb-1">🏆</div>
+                <div class="font-bold text-sm text-white">OBBY Bezwinger</div>
+                <div class="text-xs text-steam-muted">Meistere alle 6 Ultra-3D Parkour-Welten.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: EXCLUSIVE CREATOR/OWNER DEV KONSOLE ==================== -->
+      <section id="view-devconsole" class="hidden space-y-6">
+        <div class="glass-panel rounded-2xl p-6 border border-amber-400/35">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10 mb-6">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-steam-darkest font-extrabold text-xs uppercase tracking-wider">
+                  👑 CREATOR &amp; OWNER EXKLUSIV
+                </span>
+                <span class="text-xs text-amber-300 font-mono">Account: LuvexDEVELOPMENTs</span>
+              </div>
+              <h2 class="font-display text-3xl font-bold text-white">LUVEXDEVELOPMENTS STUDIO KONSOLE</h2>
+              <p class="text-xs text-steam-muted">Nur du als Creator &amp; Owner kannst hier neue Spiele veröffentlichen und Team-Ränge vergeben.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Column 1: Publish New Game (ONLY CREATOR & OWNER) -->
+            <div class="lg:col-span-6 bg-steam-darkest/90 p-5 rounded-2xl border border-white/10 space-y-4">
+              <h3 class="font-display text-xl font-bold text-steam-accent flex items-center gap-2">
+                <span>🎮</span> Neues Spiel zu LuvexPlat hinzufügen
+              </h3>
+              <form onsubmit="ownerAddNewGame(event)" class="space-y-3">
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Spieltitel</label>
+                  <input id="dev-game-title" type="text" required placeholder="z.B. LuvexCraft 3D oder CyberDrift" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Genre</label>
+                    <input id="dev-game-genre" type="text" required placeholder="Sandbox • Action" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Icon (Emoji)</label>
+                    <input id="dev-game-icon" type="text" required value="🚀" maxlength="4" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Verfügbarkeit</label>
+                  <select id="dev-game-status" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent">
+                    <option value="playable">Spielbar (Sofort startbar)</option>
+                    <option value="coming_soon">Demnächst (Bald verfügbar)</option>
+                    <option value="in_development">In Entwicklung (Studio Alpha)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Spielbeschreibung</label>
+                  <textarea id="dev-game-desc" rows="2" required placeholder="Offizielle Beschreibung von LuvexDEVELOPMENTs..." class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl play-btn-glow text-white font-display font-bold text-base tracking-wider uppercase cursor-pointer">
+                  + SPIEL VERÖFFENTLICHEN
+                </button>
+              </form>
+
+              <!-- Manage existing games status -->
+              <div class="pt-3 border-t border-white/10">
+                <h4 class="text-xs uppercase font-bold text-steam-muted mb-2">Veröffentlichte Spiele verwalten</h4>
+                <div id="dev-games-manage-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+
+            <!-- Column 2: Create Staff Accounts & Assign Roles (Moderator / Admin / Co-Owner) -->
+            <div class="lg:col-span-6 bg-steam-darkest/90 p-5 rounded-2xl border border-white/10 space-y-4">
+              <h3 class="font-display text-xl font-bold text-amber-300 flex items-center gap-2">
+                <span>👥</span> Team-Account erstellen &amp; Ränge vergeben
+              </h3>
+              <form onsubmit="ownerCreateStaffAccount(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Neuer Benutzername</label>
+                    <input id="staff-username" type="text" required placeholder="z.B. Max_Mod" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-amber-400" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Passwort festlegen</label>
+                    <input id="staff-password" type="text" required placeholder="Sicheres Passwort" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-amber-400" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">Rang / Rolle zuweisen</label>
+                  <select id="staff-role" class="w-full bg-[#12151a] text-sm text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-amber-400">
+                    <option value="Moderator">🛡️ Moderator</option>
+                    <option value="Admin">⚡ Admin</option>
+                    <option value="Co-Owner">💎 Co-Owner</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-steam-darkest font-display font-bold text-base tracking-wider uppercase cursor-pointer">
+                  + TEAM-ACCOUNT ERSTELLEN
+                </button>
+              </form>
+
+              <!-- Registered Accounts & Role Management List -->
+              <div class="pt-3 border-t border-white/10">
+                <h4 class="text-xs uppercase font-bold text-steam-muted mb-2">Alle Accounts &amp; Ränge</h4>
+                <div id="dev-accounts-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+              </div>
+
+              <!-- Global System Broadcast -->
+              <div class="pt-3 border-t border-white/10">
+                <label class="block text-[11px] uppercase text-steam-muted font-bold mb-1">📢 Globale Studio-Ankündigung</label>
+                <div class="flex gap-2">
+                  <input id="dev-announcement-input" type="text" placeholder="Nachricht für alle Spieler..." class="flex-1 bg-[#12151a] text-xs text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-amber-400" />
+                  <button type="button" onclick="setGlobalAnnouncement()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-steam-darkest font-bold text-xs cursor-pointer">Senden</button>
+                  <button type="button" onclick="clearGlobalAnnouncement()" class="px-2.5 py-2 rounded-xl bg-white/10 text-steam-muted hover:text-white text-xs cursor-pointer">Aus</button>
+                </div>
+              </div>
+
+              <!-- Desktop Client Download Link Settings -->
+              <div class="pt-3 border-t border-white/10 space-y-2">
+                <label class="block text-[11px] uppercase text-steam-muted font-bold">⬇️ Desktop Client Download-Link festlegen</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="dev-download-url-input" type="url" placeholder="https://github.com/LuvexDEVELOPMENTs/releases/latest" class="flex-1 bg-[#12151a] text-xs text-white px-3 py-2 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+                  <button type="button" onclick="ownerUpdateDownloadLink()" class="px-3.5 py-2 rounded-xl bg-steam-accent text-steam-darkest font-bold text-xs cursor-pointer">Speichern</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 10-SECOND LAUNCHING GAME SPLASH OVERLAY ==================== -->
+  <div id="launching-splash-overlay" class="hidden fixed inset-0 z-50 bg-[#0d1015]/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-7 border border-steam-accent/40 text-center space-y-5 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-steam-accent to-blue-600 flex items-center justify-center shadow-lg animate-pulse">
+        <span id="launching-game-icon" class="text-3xl">🎮</span>
+      </div>
+      <div>
+        <div class="text-[11px] uppercase tracking-widest text-steam-accent font-bold mb-1">LUVEXPLAT CLOUD ENGINE</div>
+        <h3 id="launching-game-heading" class="font-display text-2xl sm:text-3xl font-bold text-white">
+          Launching Game... (RAFT)
+        </h3>
+        <p id="launching-status-sub" class="text-xs text-steam-muted mt-1">
+          Initialisiere 3D-Shader, Physik &amp; LuvexCloud-Sitzung...
+        </p>
+      </div>
+
+      <!-- Progress Bar & Countdown -->
+      <div class="space-y-2">
+        <div class="w-full h-3 bg-steam-darkest rounded-full overflow-hidden border border-white/10 p-0.5">
+          <div id="launching-progress-bar" class="h-full bg-gradient-to-r from-steam-blue to-steam-accent rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-xs font-mono text-steam-muted">
+          <span id="launching-percent-text">0%</span>
+          <span>Start in <strong id="launching-countdown-text" class="text-white">10</strong>s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RAFT MODE SELECT MODAL (SINGLEPLAYER 3 SLOTS / MULTIPLAYER) ==================== -->
+  <div id="raft-mode-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl max-w-4xl w-full p-6 sm:p-8 border border-steam-accent/35 space-y-6 my-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-steam-accent font-bold">RAFT: OCEAN SURVIVAL</span>
+          <h2 class="font-display text-3xl font-bold text-white">SPIELMODUS &amp; WELT WÄHLEN</h2>
+        </div>
+        <button onclick="closeRaftModeModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-rose-500/25 text-white text-xs font-bold cursor-pointer">
+          ✕ Abbrechen
+        </button>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="grid grid-cols-2 gap-3 bg-steam-darkest p-1.5 rounded-2xl border border-white/10">
+        <button id="raft-tab-sp" onclick="switchRaftModeTab('singleplayer')" class="py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-steam-card text-white shadow transition cursor-pointer">
+          👤 SINGLEPLAYER (3 Speicherplätze)
+        </button>
+        <button id="raft-tab-mp" onclick="switchRaftModeTab('multiplayer')" class="py-3 rounded-xl font-display font-bold text-lg tracking-wider text-steam-muted hover:text-white transition cursor-pointer">
+          🌐 MULTIPLAYER (Host / Join)
+        </button>
+      </div>
+
+      <!-- SINGLEPLAYER: 3 SAVE SLOTS -->
+      <div id="raft-sp-panel" class="space-y-4">
+        <p class="text-xs text-steam-muted">Wähle einen deiner 3 lokalen Speicherplätze aus, um dein Abenteuer zu starten oder fortzusetzen:</p>
+        <div id="raft-save-slots-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- 3 Save Slots rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- MULTIPLAYER: HOST WORLD / JOIN WORLD -->
+      <div id="raft-mp-panel" class="hidden space-y-5">
+        <div id="raft-mp-choice-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Host World Card -->
+          <div class="bg-steam-darkest/90 p-5 rounded-2xl border border-steam-accent/30 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="text-2xl mb-2">📡</div>
+              <h3 class="font-display text-2xl font-bold text-white">HOST WORLD</h3>
+              <p class="text-xs text-steam-muted mt-1">
+                Erstelle eine neue Multiplayer-Welt mit eigenem Raum-Code. Teile den Code mit Freunden, damit sie beitreten können!
+              </p>
+            </div>
+            <button onclick="hostRaftWorld()" class="w-full py-3 rounded-xl play-btn-glow text-white font-display font-bold text-base tracking-wider uppercase cursor-pointer">
+              + NEUE WELT HOSTEN
+            </button>
+          </div>
+
+          <!-- Join World Card -->
+          <div class="bg-steam-darkest/90 p-5 rounded-2xl border border-white/15 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="text-2xl mb-2">🔗</div>
+              <h3 class="font-display text-2xl font-bold text-white">JOIN WORLD</h3>
+              <p class="text-xs text-steam-muted mt-1">
+                Gib den Raum-Code eines Hosts ein (z. B. <span class="font-mono text-steam-accent">LUVEX-4829</span>), um seiner Lobby beizutreten.
+              </p>
+              <input id="raft-join-code-input" type="text" placeholder="Raum-Code eingeben (z.B. LUVEX-1234)" class="mt-3 w-full bg-[#12151a] text-sm font-mono uppercase text-white px-4 py-2.5 rounded-xl border border-white/15 focus:outline-none focus:border-steam-accent" />
+              <div id="raft-join-error" class="hidden text-xs text-rose-400 font-semibold mt-2"></div>
+            </div>
+            <button onclick="joinRaftWorldByCode()" class="w-full py-3 rounded-xl bg-steam-blue hover:bg-steam-accent hover:text-steam-darkest text-white font-display font-bold text-base tracking-wider uppercase transition cursor-pointer">
+              WELT BEITRETEN
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Multiplayer Lobby View (Shown once hosting or joined) -->
+        <div id="raft-mp-lobby-box" class="hidden bg-steam-darkest/95 p-6 rounded-2xl border border-emerald-400/40 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+              <span class="text-[11px] uppercase font-bold text-emerald-400">● MULTIPLAYER LOBBY AKTIV</span>
+              <h3 id="raft-lobby-title" class="font-display text-2xl font-bold text-white">Welt von Host</h3>
+            </div>
+            <div class="flex items-center gap-2 bg-[#12151a] px-4 py-2 rounded-xl border border-steam-accent/40">
+              <span class="text-xs text-steam-muted">Raum-Code:</span>
+              <span id="raft-lobby-code-display" class="font-mono font-extrabold text-lg text-steam-accent tracking-wider">LUVEX-0000</span>
+              <button onclick="copyRaftLobbyCode()" class="ml-2 px-2.5 py-1 rounded-lg bg-steam-card hover:bg-steam-accent hover:text-steam-darkest text-white text-xs font-bold cursor-pointer">
+                Kopieren
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs uppercase font-bold text-steam-muted mb-2">Spieler in der Lobby:</div>
+            <div id="raft-lobby-players-list" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="leaveRaftLobby()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-rose-500/25 text-white text-xs font-bold cursor-pointer">
+              Lobby verlassen
+            </button>
+            <div id="raft-lobby-host-controls">
+              <button onclick="hostStartRaftMatch()" class="play-btn-glow px-6 py-3 rounded-xl text-white font-display font-bold text-lg tracking-wider uppercase cursor-pointer">
+                ▶ SPIEL FÜR ALLE STARTEN
+              </button>
+            </div>
+            <div id="raft-lobby-guest-wait" class="hidden text-xs text-amber-300 font-semibold">
+              ⏳ Warte darauf, dass der Host das Spiel startet...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN 3D GAME RUNTIME CONTAINER (#game-container) ==================== -->
+  <div id="game-container" style="display: none;" class="fixed inset-0 z-50 bg-black flex-col">
+    <!-- Top In-Game Steam-style Bar -->
+    <div class="bg-steam-darkest/95 border-b border-white/10 px-4 py-2 flex items-center justify-between z-20 shrink-0">
+      <div class="flex items-center gap-3">
+        <span id="runtime-game-badge" class="px-2.5 py-0.5 rounded-md bg-steam-accent text-steam-darkest font-bold text-xs">LUVEX ENGINE 3D</span>
+        <h3 id="runtime-game-title" class="font-display font-bold text-lg text-white tracking-wide">RAFT: OCEAN SURVIVAL</h3>
+        <span id="runtime-session-tag" class="hidden text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-steam-accent font-mono"></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="raft-save-btn" onclick="saveCurrentRaftSlot()" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer">
+          💾 Speichern
+        </button>
+        <button id="raft-inventory-toggle-btn" onclick="toggleRaftInventory()" class="hidden px-3 py-1.5 rounded-lg bg-steam-card hover:bg-steam-accent hover:text-steam-darkest text-white text-xs font-bold transition cursor-pointer">
+          🎒 Inventar &amp; Crafting [TAB]
+        </button>
+        <button id="obby-stage-select-btn" onclick="toggleObbyStageMenu()" class="hidden px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-400/40 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+          🗺️ Stage wählen (1–6)
+        </button>
+        <button onclick="exitGame()" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+          ✕ Zurück zum Launcher
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Canvas Mount -->
+    <div id="game-canvas-container" class="relative flex-1 w-full h-full overflow-hidden">
+      <!-- Center Crosshair -->
+      <div id="game-crosshair" class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+        <div class="w-2.5 h-2.5 rounded-full border-2 border-white bg-black/40 shadow"></div>
+      </div>
+
+      <!-- Toast Message inside Game -->
+      <div id="game-toast" class="pointer-events-none hidden absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-xl bg-steam-darkest/95 border border-steam-accent/50 text-white text-xs font-bold shadow-2xl">
+      </div>
+
+      <!-- ==================== RAFT FIRST-PERSON HUD ==================== -->
+      <div id="raft-hud" class="hidden pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4">
+        <!-- Top Left Survival Bars & Shark Warning -->
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="bg-steam-darkest/85 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 w-64 space-y-2.5">
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="text-rose-400">❤️ LEBEN</span>
+                <span id="raft-hp-text" class="text-white">100%</span>
+              </div>
+              <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                <div id="raft-hp-bar" class="h-full bg-rose-500 transition-all" style="width: 100%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="text-amber-400">🍖 HUNGER</span>
+                <span id="raft-hunger-text" class="text-white">85%</span>
+              </div>
+              <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                <div id="raft-hunger-bar" class="h-full bg-amber-500 transition-all" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="text-sky-400">💧 DURST</span>
+                <span id="raft-thirst-text" class="text-white">80%</span>
+              </div>
+              <div class="w-full h-2 bg-black/60 rounded-full overflow-hidden">
+                <div id="raft-thirst-bar" class="h-full bg-sky-400 transition-all" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shark Attack Alert (Only shown during rare attacks) -->
+          <div id="raft-shark-alert" class="hidden shark-warning-pulse bg-rose-950/95 border-2 border-rose-500 px-4 py-3 rounded-2xl text-white shadow-2xl max-w-xs">
+            <div class="font-display font-bold text-base text-rose-300 flex items-center gap-2">
+              <span>🦈</span> <span>HAI-ANGRIFF AUF DAS FLOSS!</span>
+            </div>
+            <p class="text-xs text-rose-100 mt-0.5">
+              Rüste den <span class="font-bold underline">Speer [3]</span> aus und klicke auf den Hai, um ihn zu vertreiben!
+            </p>
+          </div>
+
+          <!-- Station Status (Purifier & Grill) -->
+          <div class="bg-steam-darkest/85 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 text-xs space-y-1.5 max-w-xs">
+            <div class="font-bold text-steam-accent uppercase text-[11px] tracking-wider">First-Person Floß-Status</div>
+            <div id="raft-purifier-status" class="text-steam-muted">💧 Wasserfilter: Nicht platziert</div>
+            <div id="raft-grill-status" class="text-steam-muted">🔥 Grill: Nicht platziert</div>
+            <div id="raft-fishing-status" class="text-steam-muted">🎣 Angel: Nicht gecraftet</div>
+            <div class="text-[11px] text-steam-accent/90 pt-1 border-t border-white/10">
+              WASD Laufen • SPACE Springen • Maus / Pfeiltasten Blick
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Prompt & 6-Slot Hotbar -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="raft-context-hint" class="px-4 py-1.5 rounded-full bg-steam-darkest/90 border border-steam-accent/40 text-xs text-white font-semibold text-center">
+            First-Person Modus • Linksklick zum Benutzen • Maus bewegen/ziehen = Umschauen
+          </div>
+
+          <!-- Hotbar Slots 1-6 -->
+          <div class="pointer-events-auto flex flex-wrap justify-center gap-2 bg-steam-darkest/90 backdrop-blur-md p-2 rounded-2xl border border-white/15 shadow-2xl">
+            <button onclick="selectRaftTool(1)" id="hotbar-1" class="hotbar-slot px-3 py-2 rounded-xl border-2 border-steam-accent bg-steam-card text-white text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer">
+              <span class="text-base">🪝</span>
+              <span>[1] Haken</span>
+            </button>
+            <button onclick="selectRaftTool(2)" id="hotbar-2" class="hotbar-slot px-3 py-2 rounded-xl border border-white/10 bg-steam-panel text-steam-text text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer">
+              <span class="text-base">🔨</span>
+              <span>[2] Hammer</span>
+            </button>
+            <button onclick="selectRaftTool(3)" id="hotbar-3" class="hotbar-slot px-3 py-2 rounded-xl border border-white/10 bg-steam-panel text-steam-text text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer">
+              <span class="text-base">🔱</span>
+              <span>[3] Speer</span>
+            </button>
+            <button onclick="selectRaftTool(4)" id="hotbar-4" class="hotbar-slot px-3 py-2 rounded-xl border border-white/10 bg-steam-panel text-steam-text text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer">
+              <span class="text-base">🪓</span>
+              <span>[4] Axt</span>
+            </button>
+            <button onclick="selectRaftTool(5)" id="hotbar-5" class="hotbar-slot px-3 py-2 rounded-xl border border-white/10 bg-steam-panel text-steam-text text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer">
+              <span class="text-base">🥤</span>
+              <span>[5] Becher</span>
+            </button>
+            <button onclick="selectRaftTool(6)" id="hotbar-6" class="hotbar-slot px-3 py-2 rounded-xl border border-white/10 bg-steam-panel text-steam-text text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer">
+              <span class="text-base">🎣</span>
+              <span>[6] Angel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== RAFT INVENTORY & CRAFTING MODAL ==================== -->
+      <div id="raft-inventory-modal" class="hidden absolute inset-0 z-30 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-4xl w-full p-6 border border-steam-accent/30 max-h-[90vh] overflow-y-auto">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white">🎒 RAFT INVENTAR &amp; SURVIVAL-CRAFTING</h3>
+              <p class="text-xs text-steam-muted">Stelle Werkzeuge, Becher, Wasserfilter, Angel &amp; Grill her oder konsumiere Nahrung &amp; Wasser</p>
+            </div>
+            <button onclick="toggleRaftInventory()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">Schließen [TAB]</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Left: Resources & Consumables -->
+            <div class="space-y-4">
+              <h4 class="text-xs uppercase font-bold text-steam-accent tracking-wider">Ressourcen &amp; Vorräte</h4>
+              <div id="raft-inv-grid" class="grid grid-cols-2 gap-2.5 text-xs">
+                <!-- Populated dynamically -->
+              </div>
+
+              <div class="pt-3 border-t border-white/10 space-y-2">
+                <h4 class="text-xs uppercase font-bold text-emerald-400 tracking-wider">Sofort benutzen / Essen &amp; Trinken</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button onclick="drinkFreshWater()" class="p-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-left text-xs cursor-pointer">
+                    <div class="font-bold text-sky-300">💧 Süßwasser trinken</div>
+                    <div class="text-[11px] text-steam-muted">+45% Durst (Benötigt Süßwasser-Becher)</div>
+                  </button>
+                  <button onclick="eatCookedFish()" class="p-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-left text-xs cursor-pointer">
+                    <div class="font-bold text-amber-300">🍖 Gebratenen Fisch essen</div>
+                    <div class="text-[11px] text-steam-muted">+50% Hunger &amp; +15% Leben</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Crafting Recipes -->
+            <div class="space-y-3">
+              <h4 class="text-xs uppercase font-bold text-amber-300 tracking-wider">Herstellung &amp; Floß-Stationen</h4>
+              <div id="raft-crafting-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== OBBY 3D HUD ==================== -->
+      <div id="obby-hud" class="hidden pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="bg-steam-darkest/85 backdrop-blur-md p-4 rounded-2xl border border-rose-500/30 space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="obby-stage-badge" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-xs font-bold">STAGE 1 / 6</span>
+              <span id="obby-stage-name" class="font-display font-bold text-lg text-white">Sonnenküste Einstieg</span>
+            </div>
+            <p id="obby-stage-desc" class="text-xs text-steam-muted">Springe über die schwebenden Plattformen bis zum goldenen Ziel-Portal!</p>
+          </div>
+
+          <div class="bg-steam-darkest/85 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/10 flex items-center gap-5 text-xs">
+            <div>
+              <div class="text-[10px] uppercase text-steam-muted">Checkpoint</div>
+              <div id="obby-cp-text" class="font-display font-bold text-base text-emerald-400">CP #1</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase text-steam-muted">LuvexCoins</div>
+              <div id="obby-coins-text" class="font-display font-bold text-base text-amber-400">0</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase text-steam-muted">Zeit</div>
+              <div id="obby-timer-text" class="font-display font-bold text-base text-white">0.0s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="px-4 py-1.5 rounded-full bg-steam-darkest/90 border border-white/15 text-xs text-white font-semibold">
+            WASD / Pfeiltasten = Laufen • LEERTASTE = Springen • R = Zum Checkpoint • Maus Ziehen = Kamera
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== OBBY STAGE SELECT MODAL ==================== -->
+      <div id="obby-stage-modal" class="hidden absolute inset-0 z-30 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 border border-rose-500/30">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+            <h3 class="font-display text-2xl font-bold text-white">🗺️ OBBY 3D — STAGE AUSWAHL (6 WELTEN)</h3>
+            <button onclick="toggleObbyStageMenu()" class="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-bold cursor-pointer">Schließen</button>
+          </div>
+          <div id="obby-stage-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. TRANSLATIONS & AUTH STATE ====================
+    const I18N = {
+      de: {
+        welcomeTitle: "LuvexPlat — Join Now",
+        welcomeDesc: "Deine Next-Gen Gaming-Plattform für ultra-realistische 3D-Welten. Melde dich an, erstelle ein Spielerkonto oder nutze den offiziellen LuvexDEVELOPMENTs Studio-Zugang.",
+        selectLang: "Sprache wählen",
+        tabLogin: "Anmelden",
+        tabRegister: "Registrieren",
+        usernameLabel: "Benutzername",
+        passwordLabel: "Passwort",
+        captchaTitle: "Sicherheits-Captcha",
+        newCaptcha: "Neuer Code",
+        submitLogin: "JETZT EINLOGGEN",
+        submitRegister: "KONTO ERSTELLEN & STARTEN",
+        submitAdmin: "STUDIO / TEAM LOGIN",
+        navStore: "SHOP",
+        navLibrary: "BIBLIOTHEK",
+        navCommunity: "COMMUNITY",
+        navProfile: "PROFIL"
+      },
+      en: {
+        welcomeTitle: "LuvexPlat — Join Now",
+        welcomeDesc: "Your next-gen gaming platform for ultra-realistic 3D worlds. Sign in, create a player account, or access the official LuvexDEVELOPMENTs studio console.",
+        selectLang: "Choose Language",
+        tabLogin: "Sign In",
+        tabRegister: "Register",
+        usernameLabel: "Username",
+        passwordLabel: "Password",
+        captchaTitle: "Security Captcha",
+        newCaptcha: "New Code",
+        submitLogin: "SIGN IN NOW",
+        submitRegister: "CREATE ACCOUNT & LAUNCH",
+        submitAdmin: "STUDIO / TEAM LOGIN",
+        navStore: "STORE",
+        navLibrary: "LIBRARY",
+        navCommunity: "COMMUNITY",
+        navProfile: "PROFILE"
+      },
+      es: {
+        welcomeTitle: "LuvexPlat — Join Now",
+        welcomeDesc: "Tu plataforma de juegos de próxima generación para mundos 3D ultra realistas. Inicia sesión o crea una cuenta en LuvexDEVELOPMENTs.",
+        selectLang: "Elegir idioma",
+        tabLogin: "Iniciar sesión",
+        tabRegister: "Registrarse",
+        usernameLabel: "Nombre de usuario",
+        passwordLabel: "Contraseña",
+        captchaTitle: "Captcha de seguridad",
+        newCaptcha: "Nuevo código",
+        submitLogin: "ENTRAR AHORA",
+        submitRegister: "CREAR CUENTA",
+        submitAdmin: "ACCESO STUDIO / TEAM",
+        navStore: "TIENDA",
+        navLibrary: "BIBLIOTECA",
+        navCommunity: "COMUNIDAD",
+        navProfile: "PERFIL"
+      },
+      fr: {
+        welcomeTitle: "LuvexPlat — Join Now",
+        welcomeDesc: "Votre plateforme de jeu nouvelle génération pour des mondes 3D ultra-réalistes par LuvexDEVELOPMENTs.",
+        selectLang: "Choisir la langue",
+        tabLogin: "Connexion",
+        tabRegister: "S'inscrire",
+        usernameLabel: "Nom d'utilisateur",
+        passwordLabel: "Mot de passe",
+        captchaTitle: "Captcha de sécurité",
+        newCaptcha: "Nouveau code",
+        submitLogin: "SE CONNECTER",
+        submitRegister: "CRÉER UN COMPTE",
+        submitAdmin: "CONNEXION STUDIO",
+        navStore: "BOUTIQUE",
+        navLibrary: "BIBLIOTHÈQUE",
+        navCommunity: "COMMUNAUTÉ",
+        navProfile: "PROFIL"
+      }
+    };
+
+    let currentLang = 'de';
+    let currentAuthMode = 'login';
+    let currentCaptchaAnswer = '';
+
+    // Pre-seeded Accounts: Exclusive Creator & Owner account "LuvexDEVELOPMENTs"
+    const ACCOUNTS_STORAGE_KEY = 'luvexplat_accounts_v4';
+    let accounts = JSON.parse(localStorage.getItem(ACCOUNTS_STORAGE_KEY) || 'null') || [
+      {
+        username: 'LuvexDEVELOPMENTs',
+        password: 'Luvex.Konsole',
+        role: 'CREATOR & OWNER',
+        email: 'owner@luvexdevelopments.gg',
+        lastPostTime: 0
+      }
+    ];
+
+    function saveAccounts() {
+      const owner = accounts.find(a => a.username === 'LuvexDEVELOPMENTs');
+      if (owner) {
+        owner.role = 'CREATOR & OWNER';
+        owner.password = 'Luvex.Konsole';
+      }
+      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(accounts));
+    }
+
+    let currentUser = null;
+
+    function isCreatorOwner() {
+      return currentUser && currentUser.username === 'LuvexDEVELOPMENTs' && currentUser.role === 'CREATOR & OWNER';
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.className = 'lang-btn px-3 py-2 rounded-xl text-xs font-bold bg-steam-panel text-steam-text hover:text-white transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`lang-btn-${lang}`);
+      if (activeBtn) {
+        activeBtn.className = 'lang-btn px-3 py-2 rounded-xl text-xs font-bold bg-steam-accent text-steam-darkest transition cursor-pointer';
+      }
+      const dict = I18N[lang] || I18N.de;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      updateSubmitButtonText();
+    }
+
+    function switchAuthTab(mode) {
+      currentAuthMode = mode;
+      const tabs = ['login', 'register', 'admin'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`auth-tab-${t}`);
+        if (t === mode) {
+          el.className = t === 'admin'
+            ? 'flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-amber-500 text-steam-darkest transition cursor-pointer'
+            : 'flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-steam-card text-white transition cursor-pointer';
+        } else {
+          el.className = t === 'admin'
+            ? 'flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-amber-400/80 hover:text-amber-300 transition cursor-pointer'
+            : 'flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-steam-muted hover:text-white transition cursor-pointer';
+        }
+      });
+
+      document.getElementById('auth-email-group').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('admin-hint-box').classList.toggle('hidden', mode !== 'admin');
+      document.getElementById('auth-feedback').classList.add('hidden');
+      updateSubmitButtonText();
+    }
+
+    function updateSubmitButtonText() {
+      const dict = I18N[currentLang] || I18N.de;
+      const btn = document.getElementById('auth-submit-btn');
+      if (currentAuthMode === 'register') btn.textContent = dict.submitRegister;
+      else if (currentAuthMode === 'admin') btn.textContent = dict.submitAdmin;
+      else btn.textContent = dict.submitLogin;
+    }
+
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 9) + 2;
+      const b = Math.floor(Math.random() * 9) + 1;
+      currentCaptchaAnswer = String(a + b);
+      document.getElementById('captcha-challenge').textContent = `${a} + ${b} = ?`;
+      document.getElementById('captcha-input').value = '';
+    }
+
+    function showAuthFeedback(msg, isError = true) {
+      const box = document.getElementById('auth-feedback');
+      box.classList.remove('hidden');
+      box.className = isError
+        ? 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/20 border border-rose-500/40 text-rose-200'
+        : 'mb-4 p-3 rounded-xl text-xs font-semibold bg-emerald-500/20 border border-emerald-500/40 text-emerald-200';
+      box.textContent = msg;
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const captchaVal = document.getElementById('captcha-input').value.trim();
+
+      if (captchaVal !== currentCaptchaAnswer) {
+        showAuthFeedback('❌ Captcha falsch! Bitte löse die Sicherheitsaufgabe korrekt.');
+        generateCaptcha();
+        return;
+      }
+
+      if (currentAuthMode === 'register') {
+        if (username.toLowerCase() === 'luvexdevelopments') {
+          showAuthFeedback('❌ Dieser Name ist exklusiv für LuvexDEVELOPMENTs reserviert.');
+          generateCaptcha();
+          return;
+        }
+        if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+          showAuthFeedback('❌ Benutzername existiert bereits. Bitte wähle einen anderen.');
+          generateCaptcha();
+          return;
+        }
+        const newAcc = {
+          username,
+          password,
+          role: 'SPIELER',
+          email: document.getElementById('auth-email').value.trim() || `${username.toLowerCase()}@luvexplat.gg`,
+          lastPostTime: 0
+        };
+        accounts.push(newAcc);
+        saveAccounts();
+        completeLogin(newAcc);
+        return;
+      }
+
+      // Login or Admin/Team Login
+      const found = accounts.find(a => a.username === username && a.password === password);
+      if (!found) {
+        showAuthFeedback('❌ Benutzername oder Passwort ungültig.');
+        generateCaptcha();
+        return;
+      }
+
+      if (currentAuthMode === 'admin' && found.role === 'SPIELER') {
+        showAuthFeedback('❌ Dieser Account hat keine Studio-/Team-Rechte. Nutze den normalen Login.');
+        generateCaptcha();
+        return;
+      }
+
+      completeLogin(found);
+    }
+
+    function completeLogin(account) {
+      currentUser = account;
+      updateRealOnlineCount();
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('header-username').textContent = account.username;
+      document.getElementById('profile-display-name').textContent = account.username;
+
+      const initials = account.username.slice(0, 2).toUpperCase();
+      document.querySelector('#header-avatar div').textContent = initials;
+      document.getElementById('profile-avatar-large').textContent = initials;
+
+      const badge = document.getElementById('header-role-badge');
+      const profBadge = document.getElementById('profile-role-badge');
+      badge.textContent = account.role;
+      profBadge.textContent = account.role;
+
+      if (account.role === 'CREATOR & OWNER') {
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-steam-darkest';
+        profBadge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold bg-gradient-to-r from-amber-500 to-yellow-400 text-steam-darkest';
+      } else if (['Co-Owner', 'Admin', 'Moderator'].includes(account.role)) {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        profBadge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+      } else {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-steam-accent/20 text-steam-accent';
+        profBadge.className = 'px-3 py-0.5 rounded-full text-xs font-bold bg-steam-accent/20 text-steam-accent';
+      }
+
+      // Exclusively show DEV KONSOLE & Store Add-Shortcut ONLY to Creator & Owner ("LuvexDEVELOPMENTs")
+      const isOwner = isCreatorOwner();
+      document.getElementById('nav-devconsole').classList.toggle('hidden', !isOwner);
+      document.getElementById('store-owner-shortcut').classList.toggle('hidden', !isOwner);
+
+      // Show GAMEKONSOLE for Creator & Owner, Co-Owner, Admin, and Moderator
+      const isStaff = ['CREATOR & OWNER', 'Co-Owner', 'Admin', 'Moderator'].includes(account.role);
+      document.getElementById('nav-gameconsole').classList.toggle('hidden', !isStaff);
+      const gcRoleLabel = document.getElementById('gameconsole-role-label');
+      if (gcRoleLabel) gcRoleLabel.textContent = `Rang: ${account.role}`;
+
+      renderStoreAndLibrary();
+      updateCommunityCooldownUI();
+      if (isStaff) renderGameConsoleWorlds();
+      if (isOwner) renderDevConsoleLists();
+    }
+
+    function logoutUser() {
+      exitGame();
+      currentUser = null;
+      updateRealOnlineCount();
+      generateCaptcha();
+      document.getElementById('auth-password').value = '';
+      document.getElementById('auth-feedback').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      switchView('store');
+    }
+
+    // ==================== 2. GAMES REGISTRY & LAUNCHER VIEWS ====================
+    const GAMES_STORAGE_KEY = 'luvexplat_games_v4';
+    let GAMES = JSON.parse(localStorage.getItem(GAMES_STORAGE_KEY) || 'null') || [
+      {
+        id: 'raft',
+        title: 'RAFT: Ocean Survival',
+        genre: 'First-Person Survival • Crafting',
+        icon: '🛶',
+        status: 'playable',
+        playtimeMin: 42,
+        wishlisted: false,
+        desc: 'Ultra-realistisches First-Person 3D-Floß-Survival: Wurf-Haken, Salzwasser-Becher & Wasserfilter, Angeln & Grillen, Axt-Abbau, 3 Speicherplätze, Multiplayer & anatomischer 3D-Hai.'
+      },
+      {
+        id: 'obby',
+        title: 'OBBY: Ultra 3D Parkour',
+        genre: '3D Precision Parkour • 6 Stages',
+        icon: '🏃',
+        status: 'playable',
+        playtimeMin: 28,
+        wishlisted: false,
+        desc: '6 abwechslungsreiche, lagfreie 3D-Parkour-Welten mit Checkpoints, beweglichen Plattformen, Sprungpads, Laser-Hindernissen und PBR-Beleuchtung.'
+      }
+    ];
+
+    function saveGames() {
+      localStorage.setItem(GAMES_STORAGE_KEY, JSON.stringify(GAMES));
+    }
+
+    function getStatusBadgeHTML(status) {
+      if (status === 'playable') {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">● Spielbar</span>`;
+      }
+      if (status === 'coming_soon') {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">⏳ Demnächst</span>`;
+      }
+      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">🛠️ In Entwicklung</span>`;
+    }
+
+    function renderStoreAndLibrary() {
+      const storeGrid = document.getElementById('store-games-grid');
+      const libList = document.getElementById('library-games-list');
+      storeGrid.innerHTML = '';
+      libList.innerHTML = '';
+
+      let libCount = 0;
+      GAMES.forEach(game => {
+        const isPlayable = game.status === 'playable';
+        if (isPlayable || game.wishlisted) libCount++;
+
+        const card = document.createElement('div');
+        card.className = 'glass-panel rounded-2xl p-5 flex flex-col justify-between border border-white/10 hover:border-steam-accent/40 transition';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-12 h-12 rounded-2xl bg-steam-darkest flex items-center justify-center text-2xl border border-white/10">
+                ${game.icon}
+              </div>
+              ${getStatusBadgeHTML(game.status)}
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-1">${game.title}</h3>
+            <p class="text-[11px] text-steam-accent font-semibold mb-2">${game.genre}</p>
+            <p class="text-xs text-steam-text/80 leading-relaxed mb-4">${game.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-steam-muted">LuvexDEVELOPMENTs</span>
+            ${
+              isPlayable
+                ? `<button onclick="launchGame('${game.id}')" class="play-btn-glow px-4 py-2 rounded-xl text-white font-display font-bold text-sm tracking-wider cursor-pointer">▶ SPIELEN</button>`
+                : `<button onclick="toggleWishlist('${game.id}')" class="px-3.5 py-2 rounded-xl ${game.wishlisted ? 'bg-steam-accent text-steam-darkest font-bold' : 'bg-white/10 hover:bg-white/15 text-white font-semibold'} text-xs transition cursor-pointer">
+                    ${game.wishlisted ? '★ Vorgemerkt' : '☆ Vormerken'}
+                  </button>`
+            }
+          </div>
+        `;
+        storeGrid.appendChild(card);
+
+        if (isPlayable || game.wishlisted) {
+          const libCard = document.createElement('div');
+          libCard.className = 'glass-panel rounded-2xl p-5 flex items-center justify-between gap-4 border border-white/10';
+          libCard.innerHTML = `
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-steam-darkest flex items-center justify-center text-3xl border border-white/10 shrink-0">
+                ${game.icon}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h3 class="font-display text-xl font-bold text-white">${game.title}</h3>
+                  ${getStatusBadgeHTML(game.status)}
+                </div>
+                <p class="text-xs text-steam-muted">Spielzeit: ${game.playtimeMin || 0} Minuten • LuvexCloud</p>
+              </div>
+            </div>
+            <div>
+              ${
+                isPlayable
+                  ? `<button onclick="launchGame('${game.id}')" class="play-btn-glow px-5 py-2.5 rounded-xl text-white font-display font-bold text-base tracking-wider cursor-pointer">▶ STARTEN</button>`
+                  : `<span class="text-xs text-steam-muted font-semibold px-3 py-2 rounded-xl bg-white/5">Bald verfügbar</span>`
+              }
+            </div>
+          `;
+          libList.appendChild(libCard);
+        }
+      });
+
+      document.getElementById('lib-count').textContent = libCount;
+      const totalMins = GAMES.reduce((acc, g) => acc + (g.playtimeMin || 0), 0);
+      document.getElementById('stat-playtime').textContent = `${totalMins} Min`;
+    }
+
+    function toggleWishlist(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+      game.wishlisted = !game.wishlisted;
+      saveGames();
+      renderStoreAndLibrary();
+    }
+
+    function switchView(viewName) {
+      if (viewName === 'devconsole' && !isCreatorOwner()) {
+        return;
+      }
+      const isStaff = currentUser && ['CREATOR & OWNER', 'Co-Owner', 'Admin', 'Moderator'].includes(currentUser.role);
+      if (viewName === 'gameconsole' && !isStaff) {
+        return;
+      }
+      ['store', 'library', 'community', 'download', 'gameconsole', 'profile', 'devconsole'].forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        if (viewEl) viewEl.classList.toggle('hidden', v !== viewName);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn && v !== 'devconsole' && v !== 'gameconsole') {
+          navBtn.className = v === viewName
+            ? 'nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-steam-card text-white shadow'
+            : 'nav-btn px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-steam-muted hover:text-white transition';
+        }
+      });
+      if (viewName === 'devconsole' && isCreatorOwner()) {
+        renderDevConsoleLists();
+      }
+      if (viewName === 'gameconsole' && isStaff) {
+        renderGameConsoleWorlds();
+      }
+      if (viewName === 'community') {
+        updateRealOnlineCount();
+        updateCommunityCooldownUI();
+      }
+    }
+
+    // ==================== 2B. DESKTOP CLIENT DOWNLOAD & HOSTED WORLDS (GAMEKONSOLE) ====================
+    const DOWNLOAD_LINK_STORAGE_KEY = 'luvexplat_desktop_download_url';
+    let customDesktopDownloadUrl = localStorage.getItem(DOWNLOAD_LINK_STORAGE_KEY) || '';
+
+    function ownerUpdateDownloadLink() {
+      if (!isCreatorOwner()) return;
+      const input = document.getElementById('dev-download-url-input');
+      const val = input.value.trim();
+      customDesktopDownloadUrl = val;
+      localStorage.setItem(DOWNLOAD_LINK_STORAGE_KEY, val);
+      const msg = document.getElementById('download-feedback-msg');
+      if (msg) {
+        msg.classList.remove('hidden');
+        msg.textContent = val
+          ? `✅ Offizieller Download-Link aktualisiert: ${val}`
+          : '✅ Standard-Paket-Download aktiviert.';
+      }
+    }
+
+    function triggerDesktopClientDownload(e) {
+      e.preventDefault();
+      const msg = document.getElementById('download-feedback-msg');
+      if (customDesktopDownloadUrl) {
+        msg.classList.remove('hidden');
+        msg.textContent = `⬇️ Weiterleitung zum offiziellen LuvexPlat Desktop Client: ${customDesktopDownloadUrl}`;
+        window.open(customDesktopDownloadUrl, '_blank', 'noopener');
+        return;
+      }
+      const content = [
+        '==================================================',
+        'LUVEXPLAT DESKTOP CLIENT v4.6.0',
+        'Made by LuvexDEVELOPMENTs',
+        '==================================================',
+        'Plattform: Windows 10/11 (64-Bit)',
+        'Enthaltene Titel: RAFT Ocean Survival & OBBY 3D',
+        'Status: Verifiziertes Studio-Paket'
+      ].join('\r\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'LuvexPlat-Desktop-Installer-v4.6.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      msg.classList.remove('hidden');
+      msg.textContent = '✅ Download gestartet! Tipp: In der DEV KONSOLE kannst du jederzeit einen eigenen Release-Link hinterlegen.';
+    }
+
+    const HOSTED_WORLDS_KEY = 'luvexplat_hosted_worlds_v1';
+    let hostedWorlds = JSON.parse(localStorage.getItem(HOSTED_WORLDS_KEY) || 'null') || [
+      {
+        code: 'LUVEX-7420',
+        game: 'RAFT: Ocean Survival',
+        host: 'LuvexDEVELOPMENTs',
+        players: ['LuvexDEVELOPMENTs'],
+        status: 'In Lobby',
+        createdAt: Date.now() - 1000 * 60 * 4
+      }
+    ];
+
+    function saveHostedWorlds() {
+      localStorage.setItem(HOSTED_WORLDS_KEY, JSON.stringify(hostedWorlds));
+      renderGameConsoleWorlds();
+    }
+
+    function renderGameConsoleWorlds() {
+      const list = document.getElementById('gameconsole-worlds-list');
+      const countEl = document.getElementById('gameconsole-world-count');
+      if (!list || !countEl) return;
+
+      countEl.textContent = hostedWorlds.length;
+      if (hostedWorlds.length === 0) {
+        list.innerHTML = `<div class="col-span-full bg-steam-darkest/80 p-6 rounded-2xl border border-white/10 text-center text-xs text-steam-muted">Aktuell sind keine Multiplayer-Welten gehostet.</div>`;
+        return;
+      }
+
+      list.innerHTML = hostedWorlds.map(w => `
+        <div class="bg-steam-darkest/90 p-4 rounded-2xl border border-sky-400/25 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono font-extrabold text-sm text-steam-accent">${w.code}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${w.status === 'Läuft' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                ● ${w.status}
+              </span>
+            </div>
+            <div class="font-display text-xl font-bold text-white">${w.game}</div>
+            <div class="text-xs text-steam-muted mt-0.5">Host: <strong class="text-white">${w.host}</strong> • Spieler (${w.players.length}/4): ${w.players.join(', ')}</div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+            <button onclick="adminCloseHostedWorld('${w.code}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white text-xs font-bold transition cursor-pointer">
+              Welt schließen
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adminCloseHostedWorld(code) {
+      const isStaff = currentUser && ['CREATOR & OWNER', 'Co-Owner', 'Admin', 'Moderator'].includes(currentUser.role);
+      if (!isStaff) return;
+      hostedWorlds = hostedWorlds.filter(w => w.code !== code);
+      saveHostedWorlds();
+      if (activeLobbyCode === code) {
+        activeLobbyCode = null;
+        document.getElementById('raft-mp-lobby-box').classList.add('hidden');
+        document.getElementById('raft-mp-choice-grid').classList.remove('hidden');
+      }
+    }
+
+    // ==================== 3. EXCLUSIVE OWNER DEV KONSOLE FUNCTIONS ====================
+    function ownerAddNewGame(e) {
+      e.preventDefault();
+      if (!isCreatorOwner()) return;
+
+      const title = document.getElementById('dev-game-title').value.trim();
+      const genre = document.getElementById('dev-game-genre').value.trim();
+      const icon = document.getElementById('dev-game-icon').value.trim() || '🎮';
+      const status = document.getElementById('dev-game-status').value;
+      const desc = document.getElementById('dev-game-desc').value.trim();
+
+      const id = 'custom_' + Date.now();
+      GAMES.push({
+        id,
+        title,
+        genre,
+        icon,
+        status,
+        playtimeMin: 0,
+        wishlisted: false,
+        desc
+      });
+      saveGames();
+      renderStoreAndLibrary();
+      renderDevConsoleLists();
+      e.target.reset();
+      document.getElementById('dev-game-icon').value = '🚀';
+    }
+
+    function ownerChangeGameStatus(gameId, newStatus) {
+      if (!isCreatorOwner()) return;
+      const game = GAMES.find(g => g.id === gameId);
+      if (game) {
+        game.status = newStatus;
+        saveGames();
+        renderStoreAndLibrary();
+        renderDevConsoleLists();
+      }
+    }
+
+    function ownerCreateStaffAccount(e) {
+      e.preventDefault();
+      if (!isCreatorOwner()) return;
+
+      const username = document.getElementById('staff-username').value.trim();
+      const password = document.getElementById('staff-password').value.trim();
+      const role = document.getElementById('staff-role').value;
+
+      if (!username || !password) return;
+      if (username.toLowerCase() === 'luvexdevelopments') return;
+
+      const existing = accounts.find(a => a.username.toLowerCase() === username.toLowerCase());
+      if (existing) {
+        existing.password = password;
+        existing.role = role;
+      } else {
+        accounts.push({
+          username,
+          password,
+          role,
+          email: `${username.toLowerCase()}@luvexdevelopments.gg`,
+          lastPostTime: 0
+        });
+      }
+      saveAccounts();
+      renderDevConsoleLists();
+      e.target.reset();
+    }
+
+    function ownerUpdateAccountRole(username, newRole) {
+      if (!isCreatorOwner()) return;
+      if (username === 'LuvexDEVELOPMENTs') return;
+      const acc = accounts.find(a => a.username === username);
+      if (acc) {
+        acc.role = newRole;
+        saveAccounts();
+        renderDevConsoleLists();
+      }
+    }
+
+    function renderDevConsoleLists() {
+      if (!isCreatorOwner()) return;
+
+      const gList = document.getElementById('dev-games-manage-list');
+      gList.innerHTML = GAMES.map(g => `
+        <div class="flex items-center justify-between gap-2 bg-[#12151a] p-2.5 rounded-xl border border-white/10 text-xs">
+          <span class="font-bold text-white truncate">${g.icon} ${g.title}</span>
+          <select onchange="ownerChangeGameStatus('${g.id}', this.value)" class="bg-steam-darkest text-white px-2 py-1 rounded-lg border border-white/15 text-[11px]">
+            <option value="playable" ${g.status === 'playable' ? 'selected' : ''}>Spielbar</option>
+            <option value="coming_soon" ${g.status === 'coming_soon' ? 'selected' : ''}>Demnächst</option>
+            <option value="in_development" ${g.status === 'in_development' ? 'selected' : ''}>In Entwicklung</option>
+          </select>
+        </div>
+      `).join('');
+
+      const aList = document.getElementById('dev-accounts-list');
+      aList.innerHTML = accounts.map(acc => {
+        const isOwner = acc.username === 'LuvexDEVELOPMENTs';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-[#12151a] p-2.5 rounded-xl border ${isOwner ? 'border-amber-400/50' : 'border-white/10'} text-xs">
+            <div>
+              <div class="font-bold text-white">${acc.username}</div>
+              <div class="text-[10px] text-steam-muted">${isOwner ? '👑 Exklusiver Creator & Owner' : 'Passwort: ' + acc.password}</div>
+            </div>
+            ${
+              isOwner
+                ? `<span class="px-2.5 py-1 rounded-full bg-amber-400 text-steam-darkest font-extrabold text-[10px]">CREATOR &amp; OWNER</span>`
+                : `<select onchange="ownerUpdateAccountRole('${acc.username}', this.value)" class="bg-steam-darkest text-amber-300 font-semibold px-2 py-1 rounded-lg border border-white/15 text-[11px]">
+                    <option value="Moderator" ${acc.role === 'Moderator' ? 'selected' : ''}>Moderator</option>
+                    <option value="Admin" ${acc.role === 'Admin' ? 'selected' : ''}>Admin</option>
+                    <option value="Co-Owner" ${acc.role === 'Co-Owner' ? 'selected' : ''}>Co-Owner</option>
+                    <option value="SPIELER" ${acc.role === 'SPIELER' ? 'selected' : ''}>SPIELER</option>
+                  </select>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setGlobalAnnouncement() {
+      if (!isCreatorOwner()) return;
+      const txt = document.getElementById('dev-announcement-input').value.trim();
+      if (!txt) return;
+      document.getElementById('global-announcement-text').textContent = `📢 LuvexDEVELOPMENTs Studio-Info: ${txt}`;
+      document.getElementById('global-announcement-bar').classList.remove('hidden');
+    }
+
+    function clearGlobalAnnouncement() {
+      if (!isCreatorOwner()) return;
+      document.getElementById('global-announcement-bar').classList.add('hidden');
+    }
+
+    // ==================== 4. COMMUNITY FEED (REAL ONLINE COUNT & 6H COOLDOWN) ====================
+    const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+    const COMMUNITY_STORAGE_KEY = 'luvexplat_community_posts_v3';
+    let communityPosts = JSON.parse(localStorage.getItem(COMMUNITY_STORAGE_KEY) || 'null') || [
+      {
+        author: 'LuvexDEVELOPMENTs',
+        role: 'CREATOR & OWNER',
+        text: 'Willkommen auf LuvexPlat! RAFT läuft in echter First-Person-Perspektive mit 3 Speicherplätzen, Multiplayer & anatomischem 3D-Hai, und OBBY bietet 6 flüssige 3D-Parkour-Welten!',
+        timestamp: Date.now() - 1000 * 60 * 15
+      }
+    ];
+
+    function saveCommunityPosts() {
+      localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(communityPosts));
+    }
+
+    function updateRealOnlineCount() {
+      const onlineCount = currentUser ? 1 : 0;
+      const headerEl = document.getElementById('header-online-count');
+      const badgeEl = document.getElementById('community-online-text');
+      if (headerEl) headerEl.textContent = onlineCount;
+      if (badgeEl) {
+        badgeEl.textContent = currentUser
+          ? `1 Online (${currentUser.username})`
+          : '0 Online';
+      }
+    }
+
+    function formatRemainingCooldown(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateCommunityCooldownUI() {
+      const notice = document.getElementById('community-cooldown-notice');
+      const timerEl = document.getElementById('community-cooldown-timer');
+      const input = document.getElementById('community-post-input');
+      const btn = document.getElementById('community-post-btn');
+
+      if (!currentUser || isCreatorOwner()) {
+        notice.classList.add('hidden');
+        input.disabled = false;
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      const acc = accounts.find(a => a.username === currentUser.username) || currentUser;
+      const elapsed = Date.now() - (acc.lastPostTime || 0);
+      const remaining = SIX_HOURS_MS - elapsed;
+
+      if (remaining > 0) {
+        notice.classList.remove('hidden');
+        timerEl.textContent = formatRemainingCooldown(remaining);
+        input.disabled = true;
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        notice.classList.add('hidden');
+        input.disabled = false;
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    setInterval(() => {
+      if (!document.getElementById('view-community').classList.contains('hidden')) {
+        updateCommunityCooldownUI();
+      }
+    }, 1000);
+
+    function formatRelativeTime(ts) {
+      const diffMin = Math.floor((Date.now() - ts) / 60000);
+      if (diffMin < 1) return 'Gerade eben';
+      if (diffMin < 60) return `Vor ${diffMin} Min.`;
+      const diffH = Math.floor(diffMin / 60);
+      return `Vor ${diffH} Std.`;
+    }
+
+    function renderCommunityPosts() {
+      const feed = document.getElementById('community-feed');
+      feed.innerHTML = communityPosts.map(p => `
+        <div class="bg-steam-darkest/80 p-4 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm text-white">${p.author}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.role === 'CREATOR & OWNER' ? 'bg-amber-400 text-steam-darkest' : 'bg-steam-accent/20 text-steam-accent'}">${p.role}</span>
+            </div>
+            <span class="text-[11px] text-steam-muted">${formatRelativeTime(p.timestamp)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-steam-text">${p.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function addCommunityPost(e) {
+      e.preventDefault();
+      const input = document.getElementById('community-post-input');
+      const text = input.value.trim();
+      if (!text || !currentUser) return;
+
+      const acc = accounts.find(a => a.username === currentUser.username) || currentUser;
+      if (!isCreatorOwner()) {
+        const remaining = SIX_HOURS_MS - (Date.now() - (acc.lastPostTime || 0));
+        if (remaining > 0) {
+          updateCommunityCooldownUI();
+          return;
+        }
+      }
+
+      acc.lastPostTime = Date.now();
+      currentUser.lastPostTime = acc.lastPostTime;
+      saveAccounts();
+
+      communityPosts.unshift({
+        author: currentUser.username,
+        role: currentUser.role,
+        text,
+        timestamp: Date.now()
+      });
+      saveCommunityPosts();
+      input.value = '';
+      renderCommunityPosts();
+      updateCommunityCooldownUI();
+    }
+
+    // ==================== 5. 10-SECOND LAUNCH SEQUENCE & RAFT SINGLEPLAYER/MULTIPLAYER ====================
+    let launchIntervalId = null;
+    let activeRaftSaveSlot = null;
+    let activeLobbyCode = null;
+    let isLobbyHost = false;
+
+    function launchGame(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game || game.status !== 'playable') return;
+
+      const splash = document.getElementById('launching-splash-overlay');
+      const heading = document.getElementById('launching-game-heading');
+      const iconEl = document.getElementById('launching-game-icon');
+      const bar = document.getElementById('launching-progress-bar');
+      const pctText = document.getElementById('launching-percent-text');
+      const cdText = document.getElementById('launching-countdown-text');
+
+      heading.textContent = `Launching Game... (${game.title})`;
+      iconEl.textContent = game.icon || '🎮';
+      bar.style.width = '0%';
+      pctText.textContent = '0%';
+      cdText.textContent = '10';
+      splash.classList.remove('hidden');
+
+      if (launchIntervalId) clearInterval(launchIntervalId);
+      const totalDurationMs = 10000;
+      const startTime = Date.now();
+
+      launchIntervalId = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(100, (elapsed / totalDurationMs) * 100);
+        const remainingSec = Math.max(0, Math.ceil((totalDurationMs - elapsed) / 1000));
+
+        bar.style.width = `${progress}%`;
+        pctText.textContent = `${Math.round(progress)}%`;
+        cdText.textContent = remainingSec;
+
+        if (elapsed >= totalDurationMs) {
+          clearInterval(launchIntervalId);
+          launchIntervalId = null;
+          splash.classList.add('hidden');
+
+          if (gameId === 'raft') {
+            openRaftModeModal();
+          } else {
+            startGameRuntime(gameId, null);
+          }
+        }
+      }, 100);
+    }
+
+    // RAFT Save Slots (3 Singleplayer Slots)
+    function getRaftSaveKey(slotNum) {
+      const uname = currentUser ? currentUser.username : 'Gast';
+      return `luvexplat_raft_slot_${uname}_${slotNum}`;
+    }
+
+    function openRaftModeModal() {
+      document.getElementById('raft-mode-modal').classList.remove('hidden');
+      switchRaftModeTab('singleplayer');
+      renderRaftSaveSlots();
+    }
+
+    function closeRaftModeModal() {
+      document.getElementById('raft-mode-modal').classList.add('hidden');
+    }
+
+    function switchRaftModeTab(tab) {
+      const isSp = tab === 'singleplayer';
+      document.getElementById('raft-sp-panel').classList.toggle('hidden', !isSp);
+      document.getElementById('raft-mp-panel').classList.toggle('hidden', isSp);
+
+      document.getElementById('raft-tab-sp').className = isSp
+        ? 'py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-steam-card text-white shadow transition cursor-pointer'
+        : 'py-3 rounded-xl font-display font-bold text-lg tracking-wider text-steam-muted hover:text-white transition cursor-pointer';
+      document.getElementById('raft-tab-mp').className = !isSp
+        ? 'py-3 rounded-xl font-display font-bold text-lg tracking-wider bg-steam-card text-white shadow transition cursor-pointer'
+        : 'py-3 rounded-xl font-display font-bold text-lg tracking-wider text-steam-muted hover:text-white transition cursor-pointer';
+    }
+
+    function renderRaftSaveSlots() {
+      const grid = document.getElementById('raft-save-slots-grid');
+      let html = '';
+      for (let slot = 1; slot <= 3; slot++) {
+        const raw = localStorage.getItem(getRaftSaveKey(slot));
+        const data = raw ? JSON.parse(raw) : null;
+        if (data) {
+          html += `
+            <div class="bg-steam-darkest/90 p-5 rounded-2xl border border-steam-accent/35 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-extrabold uppercase text-steam-accent">Speicherplatz ${slot}</span>
+                  <span class="text-[11px] text-emerald-400 font-semibold">● Gespeichert</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-white">Floß (${data.tiles.length} Felder)</h4>
+                <p class="text-xs text-steam-muted mt-1">
+                  Holz: ${data.inv.wood} • Plastik: ${data.inv.plastic}<br/>
+                  Leben: ${Math.round(data.hp)}% • Gespeichert: ${data.savedAt}
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="startRaftSingleplayer(${slot})" class="flex-1 py-2.5 rounded-xl play-btn-glow text-white font-display font-bold text-sm tracking-wider cursor-pointer">
+                  ▶ LADEN
+                </button>
+                <button onclick="deleteRaftSaveSlot(${slot})" title="Speicherstand löschen" class="px-3 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white text-xs font-bold cursor-pointer">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="bg-steam-darkest/70 p-5 rounded-2xl border border-dashed border-white/15 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase text-steam-muted">Speicherplatz ${slot}</span>
+                <h4 class="font-display text-xl font-bold text-white mt-1">Leerer Platz</h4>
+                <p class="text-xs text-steam-muted mt-1">Starte ein neues Survival-Abenteuer auf diesem Speicherplatz.</p>
+              </div>
+              <button onclick="startRaftSingleplayer(${slot})" class="w-full py-2.5 rounded-xl bg-steam-card hover:bg-steam-accent hover:text-steam-darkest text-white font-display font-bold text-sm tracking-wider transition cursor-pointer">
+                + NEUES SPIEL
+              </button>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function deleteRaftSaveSlot(slot) {
+      localStorage.removeItem(getRaftSaveKey(slot));
+      renderRaftSaveSlots();
+    }
+
+    function startRaftSingleplayer(slot) {
+      activeRaftSaveSlot = slot;
+      activeLobbyCode = null;
+      isLobbyHost = false;
+      closeRaftModeModal();
+      const raw = localStorage.getItem(getRaftSaveKey(slot));
+      const savedData = raw ? JSON.parse(raw) : null;
+      startGameRuntime('raft', { mode: 'singleplayer', slot, savedData });
+    }
+
+    function saveCurrentRaftSlot() {
+      if (!raftState || !activeRaftSaveSlot) return;
+      const payload = {
+        hp: raftState.hp,
+        hunger: raftState.hunger,
+        thirst: raftState.thirst,
+        inv: { ...raftState.inv },
+        tiles: raftState.tiles.map(t => ({ gx: t.gx, gz: t.gz })),
+        purifierPlaced: raftState.purifierPlaced,
+        grillPlaced: raftState.grillPlaced,
+        savedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      localStorage.setItem(getRaftSaveKey(activeRaftSaveSlot), JSON.stringify(payload));
+      showGameToast(`💾 Spielstand in Speicherplatz ${activeRaftSaveSlot} gespeichert!`);
+    }
+
+    // RAFT Multiplayer Host & Join World
+    function hostRaftWorld() {
+      const uname = currentUser ? currentUser.username : 'Spieler';
+      const code = 'LUVEX-' + Math.floor(1000 + Math.random() * 9000);
+      const newWorld = {
+        code,
+        game: 'RAFT: Ocean Survival',
+        host: uname,
+        players: [uname],
+        status: 'In Lobby',
+        createdAt: Date.now()
+      };
+      hostedWorlds.unshift(newWorld);
+      saveHostedWorlds();
+
+      activeLobbyCode = code;
+      isLobbyHost = true;
+      renderRaftLobbyUI(newWorld);
+    }
+
+    function joinRaftWorldByCode() {
+      const input = document.getElementById('raft-join-code-input');
+      const errBox = document.getElementById('raft-join-error');
+      const code = input.value.trim().toUpperCase();
+      const world = hostedWorlds.find(w => w.code === code);
+
+      if (!world) {
+        errBox.classList.remove('hidden');
+        errBox.textContent = '❌ Kein Raum mit diesem Code gefunden! Prüfe den Code des Hosts.';
+        return;
+      }
+      errBox.classList.add('hidden');
+      const uname = currentUser ? currentUser.username : 'Gast';
+      if (!world.players.includes(uname)) {
+        world.players.push(uname);
+        saveHostedWorlds();
+      }
+      activeLobbyCode = code;
+      isLobbyHost = world.host === uname;
+      renderRaftLobbyUI(world);
+
+      if (world.status === 'Läuft') {
+        closeRaftModeModal();
+        startGameRuntime('raft', { mode: 'multiplayer', code: world.code, host: world.host });
+      }
+    }
+
+    function renderRaftLobbyUI(world) {
+      document.getElementById('raft-mp-choice-grid').classList.add('hidden');
+      document.getElementById('raft-mp-lobby-box').classList.remove('hidden');
+      document.getElementById('raft-lobby-title').textContent = `Multiplayer-Welt von ${world.host}`;
+      document.getElementById('raft-lobby-code-display').textContent = world.code;
+      document.getElementById('raft-lobby-players-list').innerHTML = world.players.map(p => `
+        <span class="px-3 py-1.5 rounded-xl bg-steam-card text-white text-xs font-bold border border-white/10">
+          ${p === world.host ? '👑 ' : '👤 '}${p}
+        </span>
+      `).join('');
+
+      document.getElementById('raft-lobby-host-controls').classList.toggle('hidden', !isLobbyHost);
+      document.getElementById('raft-lobby-guest-wait').classList.toggle('hidden', isLobbyHost);
+    }
+
+    function copyRaftLobbyCode() {
+      const code = document.getElementById('raft-lobby-code-display').textContent;
+      const temp = document.createElement('input');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+
+    function leaveRaftLobby() {
+      if (activeLobbyCode) {
+        const uname = currentUser ? currentUser.username : 'Gast';
+        const w = hostedWorlds.find(x => x.code === activeLobbyCode);
+        if (w) {
+          if (w.host === uname) {
+            hostedWorlds = hostedWorlds.filter(x => x.code !== activeLobbyCode);
+          } else {
+            w.players = w.players.filter(p => p !== uname);
+          }
+          saveHostedWorlds();
+        }
+      }
+      activeLobbyCode = null;
+      isLobbyHost = false;
+      document.getElementById('raft-mp-lobby-box').classList.add('hidden');
+      document.getElementById('raft-mp-choice-grid').classList.remove('hidden');
+    }
+
+    function hostStartRaftMatch() {
+      if (!activeLobbyCode || !isLobbyHost) return;
+      const world = hostedWorlds.find(w => w.code === activeLobbyCode);
+      if (world) {
+        world.status = 'Läuft';
+        saveHostedWorlds();
+      }
+      closeRaftModeModal();
+      startGameRuntime('raft', { mode: 'multiplayer', code: activeLobbyCode, host: world ? world.host : 'Host' });
+    }
+
+    // ==================== 5B. THREE.JS RUNTIME & CRITICAL BLACK-SCREEN / EXIT FIXES ====================
+    let activeGameId = null;
+    window.animationFrameId = null;
+    let scene = null;
+    let camera = null;
+    window.renderer = null;
+    let clock = null;
+    let keysPressed = {};
+    let cameraYaw = 0;
+    let cameraPitch = 0;
+    let isPointerDown = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    function showGameToast(msg) {
+      const toast = document.getElementById('game-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function startGameRuntime(gameId, sessionConfig) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+
+      // 1. CRITICAL FIX: Make #game-container visible FIRST so viewport dimensions are never 0x0!
+      const gameContainer = document.getElementById('game-container');
+      const launcherUI = document.getElementById('launcher-ui');
+      gameContainer.style.display = 'flex';
+      if (launcherUI) launcherUI.style.display = 'none';
+
+      activeGameId = gameId;
+      document.getElementById('runtime-game-title').textContent = game.title.toUpperCase();
+
+      const sessionTag = document.getElementById('runtime-session-tag');
+      const saveBtn = document.getElementById('raft-save-btn');
+      if (gameId === 'raft' && sessionConfig) {
+        sessionTag.classList.remove('hidden');
+        if (sessionConfig.mode === 'singleplayer') {
+          sessionTag.textContent = `Singleplayer • Slot ${sessionConfig.slot}`;
+          saveBtn.classList.remove('hidden');
+        } else {
+          sessionTag.textContent = `Multiplayer • Code: ${sessionConfig.code}`;
+          saveBtn.classList.add('hidden');
+        }
+      } else {
+        sessionTag.classList.add('hidden');
+        saveBtn.classList.add('hidden');
+      }
+
+      document.getElementById('raft-hud').classList.toggle('hidden', gameId !== 'raft');
+      document.getElementById('raft-inventory-toggle-btn').classList.toggle('hidden', gameId !== 'raft');
+      document.getElementById('obby-hud').classList.toggle('hidden', gameId !== 'obby');
+      document.getElementById('obby-stage-select-btn').classList.toggle('hidden', gameId !== 'obby');
+
+      cleanupThreeScene();
+      const ok = initThreeBase();
+      if (!ok) {
+        exitGame();
+        return;
+      }
+
+      if (gameId === 'raft') {
+        cameraYaw = 0;
+        cameraPitch = -0.12;
+        initRaftGame(sessionConfig && sessionConfig.savedData ? sessionConfig.savedData : null);
+      } else {
+        cameraYaw = 0;
+        cameraPitch = 0.38;
+        initObbyGame(0);
+      }
+
+      animateLoop();
+    }
+
+    // CRITICAL FIX: Bulletproof exitGame() - UI switches IMMEDIATELY before any WebGL cleanup
+    function exitGame() {
+      // 1. Switch UI immediately so "Zurück zum Launcher" ALWAYS works
+      const gameContainer = document.getElementById('game-container');
+      const launcherUI = document.getElementById('launcher-ui');
+      if (gameContainer) gameContainer.style.display = 'none';
+      if (launcherUI) launcherUI.style.display = 'flex';
+
+      const invModal = document.getElementById('raft-inventory-modal');
+      const stageModal = document.getElementById('obby-stage-modal');
+      if (invModal) invModal.classList.add('hidden');
+      if (stageModal) stageModal.classList.add('hidden');
+
+      // 2. Release pointer lock if active
+      try {
+        if (document.pointerLockElement) {
+          document.exitPointerLock();
+        }
+      } catch (e) {}
+
+      // 3. Save progress & clean up Three.js safely inside try...catch
+      try {
+        if (activeGameId === 'raft' && activeRaftSaveSlot && raftState) {
+          saveCurrentRaftSlot();
+        }
+        if (activeLobbyCode) {
+          leaveRaftLobby();
+        }
+        if (activeGameId) {
+          const g = GAMES.find(x => x.id === activeGameId);
+          if (g) {
+            g.playtimeMin = (g.playtimeMin || 0) + 2;
+            saveGames();
+            renderStoreAndLibrary();
+          }
+        }
+      } catch (err) {
+        console.warn('State save notice:', err);
+      }
+
+      activeGameId = null;
+      activeRaftSaveSlot = null;
+      obbyState = null;
+      obbyWorldGroup = null;
+      raftState = null;
+
+      try {
+        cleanupThreeScene();
+      } catch (err) {
+        console.warn('Three.js cleanup notice:', err);
+      }
+    }
+
+    function disposeSceneResources(targetScene) {
+      if (!targetScene) return;
+      targetScene.traverse(obj => {
+        if (obj.geometry) {
+          obj.geometry.dispose();
+        }
+        if (obj.material) {
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach(m => {
+              if (m.map) m.map.dispose();
+              m.dispose();
+            });
+          } else {
+            if (obj.material.map) obj.material.map.dispose();
+            obj.material.dispose();
+          }
+        }
+      });
+    }
+
+    function cleanupThreeScene() {
+      if (window.animationFrameId) {
+        cancelAnimationFrame(window.animationFrameId);
+        window.animationFrameId = null;
+      }
+      if (scene) {
+        try { disposeSceneResources(scene); } catch (e) {}
+      }
+      const container = document.getElementById('game-canvas-container');
+      if (container) {
+        const oldCanvas = container.querySelector('canvas');
+        if (oldCanvas) oldCanvas.remove();
+      }
+      if (window.renderer) {
+        try { window.renderer.dispose(); } catch (e) {}
+        window.renderer = null;
+      }
+      scene = null;
+      camera = null;
+    }
+
+    function initThreeBase() {
+      try {
+        if (typeof THREE === 'undefined') {
+          showGameToast('❌ 3D-Engine (Three.js) konnte nicht geladen werden.');
+          return false;
+        }
+        const container = document.getElementById('game-canvas-container');
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || Math.max(300, window.innerHeight - 48);
+
+        scene = new THREE.Scene();
+        clock = new THREE.Clock();
+
+        // Guaranteed base lighting so no 3D scene can ever render black
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+        scene.add(ambientLight);
+
+        camera = new THREE.PerspectiveCamera(68, width / height, 0.1, 450);
+        window.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        window.renderer.setSize(width, height);
+        window.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        window.renderer.shadowMap.enabled = true;
+        window.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.insertBefore(window.renderer.domElement, container.firstChild);
+
+        window.renderer.domElement.addEventListener('mousedown', (e) => {
+          isPointerDown = true;
+          prevMouse = { x: e.clientX, y: e.clientY };
+          if (activeGameId === 'raft' && document.getElementById('raft-inventory-modal').classList.contains('hidden')) {
+            if (document.pointerLockElement !== window.renderer.domElement && window.renderer.domElement.requestPointerLock) {
+              try { window.renderer.domElement.requestPointerLock(); } catch (err) {}
+            }
+          }
+        });
+
+        window.renderer.domElement.addEventListener('click', (e) => {
+          if (activeGameId === 'raft') handleRaftCanvasClick(e);
+        });
+
+        return true;
+      } catch (e) {
+        console.error('WebGL Init Error:', e);
+        return false;
+      }
+    }
+
+    window.addEventListener('mouseup', () => { isPointerDown = false; });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!activeGameId || !window.renderer) return;
+      if (document.pointerLockElement === window.renderer.domElement) {
+        cameraYaw -= e.movementX * 0.0024;
+        if (activeGameId === 'raft') {
+          cameraPitch = Math.max(-1.25, Math.min(1.15, cameraPitch - e.movementY * 0.0022));
+        } else {
+          cameraPitch = Math.max(0.18, Math.min(1.2, cameraPitch + e.movementY * 0.0022));
+        }
+      } else if (isPointerDown) {
+        const dx = e.clientX - prevMouse.x;
+        const dy = e.clientY - prevMouse.y;
+        prevMouse = { x: e.clientX, y: e.clientY };
+        cameraYaw -= dx * 0.0055;
+        if (activeGameId === 'raft') {
+          cameraPitch = Math.max(-1.25, Math.min(1.15, cameraPitch - dy * 0.005));
+        } else {
+          cameraPitch = Math.max(0.18, Math.min(1.2, cameraPitch + dy * 0.005));
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!window.renderer || !camera || !activeGameId) return;
+      const container = document.getElementById('game-canvas-container');
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || Math.max(300, window.innerHeight - 48);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      window.renderer.setSize(w, h);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      keysPressed[e.code] = true;
+      if (activeGameId === 'raft') {
+        if (e.code === 'Tab' || e.code === 'KeyI') {
+          e.preventDefault();
+          toggleRaftInventory();
+        } else if (e.code === 'Digit1') selectRaftTool(1);
+        else if (e.code === 'Digit2') selectRaftTool(2);
+        else if (e.code === 'Digit3') selectRaftTool(3);
+        else if (e.code === 'Digit4') selectRaftTool(4);
+        else if (e.code === 'Digit5') selectRaftTool(5);
+        else if (e.code === 'Digit6') selectRaftTool(6);
+      } else if (activeGameId === 'obby') {
+        if (e.code === 'KeyR') respawnObbyPlayer();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keysPressed[e.code] = false;
+    });
+
+    function animateLoop() {
+      if (!activeGameId) return;
+      window.animationFrameId = requestAnimationFrame(animateLoop);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (activeGameId === 'raft') {
+        updateRaftGame(dt);
+      } else if (activeGameId === 'obby') {
+        updateObbyGame(dt);
+      }
+
+      if (window.renderer && scene && camera) {
+        window.renderer.render(scene, camera);
+      }
+    }
+
+    // ==================== 6. RAFT: FIRST-PERSON OCEAN SURVIVAL & REALISTIC SHARK ====================
+    let raftState = null;
+
+    function createWoodTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#7c5332';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#6e4729' : '#865b38';
+        ctx.fillRect(0, i * 64, 256, 60);
+        ctx.fillStyle = '#3c2412';
+        ctx.fillRect(0, i * 64 + 60, 256, 4);
+      }
+      ctx.strokeStyle = 'rgba(42, 24, 10, 0.28)';
+      for (let i = 0; i < 40; i++) {
+        ctx.beginPath();
+        const y = Math.random() * 256;
+        ctx.moveTo(0, y);
+        ctx.bezierCurveTo(85, y + 6, 170, y - 6, 256, y);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function createRealisticSharkMesh() {
+      const sharkGroup = new THREE.Group();
+
+      const upperMat = new THREE.MeshStandardMaterial({ color: 0x3b4d5e, roughness: 0.32, metalness: 0.15 });
+      const bellyMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45 });
+      const finMat = new THREE.MeshStandardMaterial({ color: 0x2c3a47, roughness: 0.35 });
+      const gillMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.8 });
+      const toothMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 });
+
+      // Streamlined Torso along +Z forward
+      const torsoGeo = new THREE.SphereGeometry(0.46, 18, 14);
+      torsoGeo.scale(0.85, 0.92, 2.7);
+      const torso = new THREE.Mesh(torsoGeo, upperMat);
+      torso.castShadow = true;
+      sharkGroup.add(torso);
+
+      // White Belly
+      const bellyGeo = new THREE.SphereGeometry(0.43, 16, 12);
+      bellyGeo.scale(0.8, 0.65, 2.45);
+      const belly = new THREE.Mesh(bellyGeo, bellyMat);
+      belly.position.set(0, -0.13, 0.05);
+      sharkGroup.add(belly);
+
+      // Snout
+      const snoutGeo = new THREE.ConeGeometry(0.36, 0.95, 14);
+      snoutGeo.rotateX(Math.PI / 2);
+      snoutGeo.scale(0.95, 0.72, 1.0);
+      const snout = new THREE.Mesh(snoutGeo, upperMat);
+      snout.position.set(0, 0.02, 1.35);
+      sharkGroup.add(snout);
+
+      // Jaw & Sharp Teeth
+      const mouthCavity = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32, 0.08, 0.35),
+        new THREE.MeshBasicMaterial({ color: 0x450a0a })
+      );
+      mouthCavity.position.set(0, -0.14, 1.18);
+      sharkGroup.add(mouthCavity);
+
+      const toothGeo = new THREE.ConeGeometry(0.024, 0.07, 4);
+      for (let t = -2; t <= 2; t++) {
+        const tooth = new THREE.Mesh(toothGeo, toothMat);
+        tooth.rotation.x = Math.PI;
+        tooth.position.set(t * 0.06, -0.11, 1.32 - Math.abs(t) * 0.03);
+        sharkGroup.add(tooth);
+      }
+
+      // Eyes
+      const eyeGeo = new THREE.SphereGeometry(0.045, 8, 8);
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+      const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+      leftEye.position.set(0.28, 0.1, 1.05);
+      const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+      rightEye.position.set(-0.28, 0.1, 1.05);
+      sharkGroup.add(leftEye, rightEye);
+
+      // Gill Slits
+      for (let g = 0; g < 3; g++) {
+        const gillL = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.22, 0.03), gillMat);
+        gillL.position.set(0.37, -0.02, 0.55 - g * 0.12);
+        const gillR = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.22, 0.03), gillMat);
+        gillR.position.set(-0.37, -0.02, 0.55 - g * 0.12);
+        sharkGroup.add(gillL, gillR);
+      }
+
+      // Dorsal Fin
+      const dorsalGeo = new THREE.ConeGeometry(0.24, 0.85, 6);
+      dorsalGeo.scale(0.32, 1.0, 1.25);
+      const dorsalFin = new THREE.Mesh(dorsalGeo, finMat);
+      dorsalFin.position.set(0, 0.58, -0.05);
+      dorsalFin.rotation.x = -0.28;
+      dorsalFin.castShadow = true;
+      sharkGroup.add(dorsalFin);
+
+      // Pectoral Fins
+      const pecGeo = new THREE.BoxGeometry(0.95, 0.04, 0.34);
+      const leftPec = new THREE.Mesh(pecGeo, finMat);
+      leftPec.position.set(0.58, -0.16, 0.35);
+      leftPec.rotation.set(0.1, -0.35, -0.25);
+      const rightPec = new THREE.Mesh(pecGeo, finMat);
+      rightPec.position.set(-0.58, -0.16, 0.35);
+      rightPec.rotation.set(0.1, 0.35, 0.25);
+      sharkGroup.add(leftPec, rightPec);
+
+      // Articulated Tail Pivot
+      const tailPivot = new THREE.Group();
+      tailPivot.position.set(0, 0, -1.15);
+
+      const tailPeduncle = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.85, 10), upperMat);
+      tailPeduncle.rotation.x = -Math.PI / 2;
+      tailPeduncle.position.z = -0.35;
+      tailPivot.add(tailPeduncle);
+
+      const upperTailFin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.72, 0.28), finMat);
+      upperTailFin.position.set(0, 0.26, -0.78);
+      upperTailFin.rotation.x = -0.45;
+
+      const lowerTailFin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.42, 0.22), finMat);
+      lowerTailFin.position.set(0, -0.18, -0.74);
+      lowerTailFin.rotation.x = 0.45;
+
+      tailPivot.add(upperTailFin, lowerTailFin);
+      sharkGroup.add(tailPivot);
+
+      sharkGroup.userData.tailPivot = tailPivot;
+      return sharkGroup;
+    }
+
+    function buildFirstPersonViewModel() {
+      const handGroup = new THREE.Group();
+      handGroup.position.set(0.36, -0.32, -0.58);
+
+      const arm = new THREE.Mesh(
+        new THREE.BoxGeometry(0.11, 0.11, 0.45),
+        new THREE.MeshStandardMaterial({ color: 0xe0ac69, roughness: 0.6 })
+      );
+      arm.position.set(0.04, -0.06, 0.16);
+      arm.rotation.set(0.2, -0.15, 0);
+      handGroup.add(arm);
+
+      const toolMeshes = {};
+
+      // 1: Hook
+      const hookTool = new THREE.Group();
+      const hookRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.09, 0.022, 8, 16, Math.PI * 1.4),
+        new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.2 })
+      );
+      hookRing.position.set(0, 0.06, -0.12);
+      hookTool.add(hookRing);
+      toolMeshes[1] = hookTool;
+
+      // 2: Hammer
+      const hammerTool = new THREE.Group();
+      const hHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.34, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+      hHandle.rotation.x = -0.35;
+      const hHead = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.06), new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.7 }));
+      hHead.position.set(0, 0.14, -0.06);
+      hammerTool.add(hHandle, hHead);
+      toolMeshes[2] = hammerTool;
+
+      // 3: Spear
+      const spearTool = new THREE.Group();
+      const sShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.85, 8), new THREE.MeshStandardMaterial({ color: 0x854d0e }));
+      sShaft.rotation.x = Math.PI / 2 - 0.15;
+      sShaft.position.set(0, 0.04, -0.18);
+      const sTip = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.16, 6), new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.8 }));
+      sTip.rotation.x = -Math.PI / 2 + 0.15;
+      sTip.position.set(0, 0.1, -0.62);
+      spearTool.add(sShaft, sTip);
+      toolMeshes[3] = spearTool;
+
+      // 4: Axe
+      const axeTool = new THREE.Group();
+      const aShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.38, 8), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+      aShaft.rotation.x = -0.3;
+      const aBlade = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.11, 0.14), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 }));
+      aBlade.position.set(0, 0.14, -0.08);
+      axeTool.add(aShaft, aBlade);
+      toolMeshes[4] = axeTool;
+
+      // 5: Cup
+      const cupTool = new THREE.Group();
+      const cupBody = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.05, 0.14, 12), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 }));
+      cupBody.position.set(0, 0.04, -0.08);
+      cupTool.add(cupBody);
+      toolMeshes[5] = cupTool;
+
+      // 6: Fishing Rod
+      const rodTool = new THREE.Group();
+      const rodStick = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.022, 0.78, 8), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+      rodStick.rotation.x = Math.PI / 2 - 0.45;
+      rodStick.position.set(0, 0.14, -0.25);
+      rodTool.add(rodStick);
+      toolMeshes[6] = rodTool;
+
+      Object.values(toolMeshes).forEach(m => {
+        m.visible = false;
+        handGroup.add(m);
+      });
+
+      camera.add(handGroup);
+      scene.add(camera);
+      return { handGroup, toolMeshes, swingTimer: 0 };
+    }
+
+    function initRaftGame(savedData = null) {
+      scene.background = new THREE.Color(0x7ec8e3);
+      scene.fog = new THREE.FogExp2(0x8fd3e8, 0.013);
+
+      const hemiLight = new THREE.HemisphereLight(0xdff6ff, 0x1a5276, 0.95);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff4d6, 1.35);
+      sunLight.position.set(28, 42, 22);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.set(1024, 1024);
+      scene.add(sunLight);
+
+      // Ocean Plane
+      const oceanGeo = new THREE.PlaneGeometry(260, 260, 48, 48);
+      const oceanMat = new THREE.MeshStandardMaterial({
+        color: 0x0b698b,
+        roughness: 0.22,
+        metalness: 0.35,
+        flatShading: true
+      });
+      const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+      oceanMesh.rotation.x = -Math.PI / 2;
+      oceanMesh.receiveShadow = true;
+      scene.add(oceanMesh);
+
+      const woodTex = createWoodTexture();
+      const plankMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.8 });
+
+      const fpView = buildFirstPersonViewModel();
+
+      raftState = {
+        hp: savedData ? savedData.hp : 100,
+        hunger: savedData ? savedData.hunger : 85,
+        thirst: savedData ? savedData.thirst : 80,
+        selectedTool: 1,
+        inv: savedData ? { ...savedData.inv } : {
+          wood: 8,
+          plastic: 6,
+          leaf: 5,
+          rope: 2,
+          stone: 4,
+          axe: 0,
+          cup: 0,
+          saltwaterCup: 0,
+          freshwaterCup: 0,
+          purifier: 0,
+          fishingRod: 0,
+          grill: 0,
+          rawFish: 0,
+          cookedFish: 0
+        },
+        tiles: [],
+        buildGhosts: [],
+        debris: [],
+        hookMesh: null,
+        hookActive: false,
+        hookTarget: null,
+        hookProgress: 0,
+        purifierPlaced: false,
+        purifierMesh: null,
+        purifierWaterState: 'empty',
+        purifierTimer: 0,
+        grillPlaced: false,
+        grillMesh: null,
+        grillState: 'empty',
+        grillTimer: 0,
+        fishingState: 'idle',
+        fishingTimer: 0,
+        bobberMesh: null,
+        sharkMesh: null,
+        sharkAngle: 0,
+        sharkAttacking: false,
+        sharkAttackTimer: 55,
+        sharkTargetTile: null,
+        sharkBiteProgress: 0,
+        playerPos: new THREE.Vector3(0, 0.22, 0),
+        velY: 0,
+        grounded: true,
+        fpView,
+        oceanMesh,
+        plankMat
+      };
+
+      const initialCoords = savedData && savedData.tiles && savedData.tiles.length > 0
+        ? savedData.tiles
+        : [
+            { gx: 0, gz: 0 },
+            { gx: 1, gz: 0 },
+            { gx: 0, gz: 1 },
+            { gx: 1, gz: 1 }
+          ];
+      initialCoords.forEach(c => addRaftTile(c.gx, c.gz));
+      rebuildBuildGhosts();
+
+      if (savedData && savedData.purifierPlaced) placeWaterPurifierOnRaft();
+      if (savedData && savedData.grillPlaced) placeGrillOnRaft();
+
+      // Spawn Floating Debris (Wood, Plastic, Leaves, Stones, Supply Barrels)
+      for (let i = 0; i < 20; i++) spawnRaftDebris();
+
+      // Create Ultra-Realistic 3D Shark
+      const sharkMesh = createRealisticSharkMesh();
+      sharkMesh.position.set(14.5, -0.08, 0);
+      scene.add(sharkMesh);
+      raftState.sharkMesh = sharkMesh;
+
+      // Hook & Bobber Visuals
+      const hookMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.05, 8, 16, Math.PI * 1.4),
+        new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.8, roughness: 0.2 })
+      );
+      hookMesh.visible = false;
+      scene.add(hookMesh);
+      raftState.hookMesh = hookMesh;
+
+      const bobberMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 })
+      );
+      bobberMesh.visible = false;
+      scene.add(bobberMesh);
+      raftState.bobberMesh = bobberMesh;
+
+      selectRaftTool(1);
+      updateRaftHUD();
+    }
+
+    function addRaftTile(gx, gz) {
+      if (raftState.tiles.some(t => t.gx === gx && t.gz === gz)) return;
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.96, 0.24, 1.96), raftState.plankMat);
+      mesh.position.set(gx * 2, 0.08, gz * 2);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+      raftState.tiles.push({ gx, gz, mesh, hp: 100 });
+      document.getElementById('stat-raft-tiles').textContent = raftState.tiles.length;
+    }
+
+    function removeRaftTile(tile) {
+      if (raftState.tiles.length <= 1) {
+        showGameToast('⚠️ Das letzte Floß-Feld kann nicht abgebaut werden!');
+        return;
+      }
+      scene.remove(tile.mesh);
+      tile.mesh.geometry.dispose();
+      raftState.tiles = raftState.tiles.filter(t => t !== tile);
+      document.getElementById('stat-raft-tiles').textContent = raftState.tiles.length;
+      rebuildBuildGhosts();
+    }
+
+    function rebuildBuildGhosts() {
+      raftState.buildGhosts.forEach(g => {
+        scene.remove(g.mesh);
+        g.mesh.geometry.dispose();
+      });
+      raftState.buildGhosts = [];
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+      const checked = new Set();
+
+      raftState.tiles.forEach(t => {
+        dirs.forEach(([dx, dz]) => {
+          const nx = t.gx + dx;
+          const nz = t.gz + dz;
+          const key = `${nx},${nz}`;
+          if (checked.has(key)) return;
+          checked.add(key);
+          if (!raftState.tiles.some(existing => existing.gx === nx && existing.gz === nz)) {
+            const ghostMesh = new THREE.Mesh(
+              new THREE.BoxGeometry(1.88, 0.14, 1.88),
+              new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.32 })
+            );
+            ghostMesh.position.set(nx * 2, 0.08, nz * 2);
+            ghostMesh.visible = raftState.selectedTool === 2;
+            scene.add(ghostMesh);
+            raftState.buildGhosts.push({ gx: nx, gz: nz, mesh: ghostMesh });
+          }
+        });
+      });
+    }
+
+    function spawnRaftDebris() {
+      const types = ['wood', 'plastic', 'leaf', 'stone', 'barrel'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      let geo, mat;
+      if (type === 'wood') {
+        geo = new THREE.CylinderGeometry(0.14, 0.14, 1.2, 7);
+        mat = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.85 });
+      } else if (type === 'plastic') {
+        geo = new THREE.BoxGeometry(0.45, 0.35, 0.45);
+        mat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 });
+      } else if (type === 'leaf') {
+        geo = new THREE.BoxGeometry(0.75, 0.06, 0.4);
+        mat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.7 });
+      } else if (type === 'barrel') {
+        geo = new THREE.CylinderGeometry(0.32, 0.32, 0.78, 12);
+        mat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.65 });
+      } else {
+        geo = new THREE.DodecahedronGeometry(0.28);
+        mat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 });
+      }
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.z = Math.PI / 2;
+      mesh.position.set((Math.random() - 0.5) * 34, 0.04, -22 - Math.random() * 20);
+      mesh.castShadow = true;
+      scene.add(mesh);
+      raftState.debris.push({ type, mesh });
+    }
+
+    function selectRaftTool(slot) {
+      if (!raftState) return;
+      raftState.selectedTool = slot;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`hotbar-${i}`);
+        if (i === slot) {
+          el.className = 'hotbar-slot px-3 py-2 rounded-xl border-2 border-steam-accent bg-steam-card text-white text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer';
+        } else {
+          el.className = 'hotbar-slot px-3 py-2 rounded-xl border border-white/10 bg-steam-panel text-steam-text text-xs font-bold flex flex-col items-center min-w-[76px] cursor-pointer';
+        }
+        if (raftState.fpView && raftState.fpView.toolMeshes[i]) {
+          raftState.fpView.toolMeshes[i].visible = i === slot;
+        }
+      }
+      raftState.buildGhosts.forEach(g => { g.mesh.visible = slot === 2; });
+
+      const hints = {
+        1: '🪝 Wurf-Haken: Ziele mit dem Fadenkreuz auf Treibgut & Fässer im Wasser & klicke!',
+        2: '🔨 Bauhammer: Ziele auf ein grünes Vorschau-Feld (2 Holz + 2 Plastik), um dein Floß zu vergrößern!',
+        3: '🔱 Speer: Ziele auf den Hai während eines Angriffs und klicke zum Vertreiben!',
+        4: '🪓 Axt: Ziele auf Wasserfilter, Grill oder Floß-Boden zum Abbauen (Axt craften nötig)!',
+        5: '🥤 Becher: Klicke ins Meer für Salzwasser, oder auf den Wasserfilter zum Reinigen!',
+        6: '🎣 Angel: Klicke ins Meer zum Angeln, oder auf den Grill zum Braten!'
+      };
+      document.getElementById('raft-context-hint').textContent = hints[slot];
+    }
+
+    function handleRaftCanvasClick(e) {
+      if (!raftState || !document.getElementById('raft-inventory-modal').classList.contains('hidden')) return;
+
+      if (raftState.fpView) {
+        raftState.fpView.swingTimer = 0.25;
+      }
+
+      const raycaster = new THREE.Raycaster();
+      raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+
+      const tool = raftState.selectedTool;
+
+      // TOOL 1: HOOK
+      if (tool === 1) {
+        if (raftState.hookActive) return;
+        let closest = null;
+        let minDist = 2.8;
+        raftState.debris.forEach(d => {
+          const dist = raycaster.ray.distanceToPoint(d.mesh.position);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = d;
+          }
+        });
+        if (closest) {
+          raftState.hookActive = true;
+          raftState.hookTarget = closest;
+          raftState.hookProgress = 0;
+          raftState.hookMesh.visible = true;
+          showGameToast('🪝 Haken ausgeworfen!');
+        } else {
+          showGameToast('🪝 Ziele mit dem Fadenkreuz auf treibendes Holz, Plastik, Blätter, Steine oder Fässer!');
+        }
+      }
+
+      // TOOL 2: HAMMER
+      else if (tool === 2) {
+        const ghostMeshes = raftState.buildGhosts.map(g => g.mesh);
+        const hits = raycaster.intersectObjects(ghostMeshes);
+        if (hits.length > 0) {
+          if (raftState.inv.wood >= 2 && raftState.inv.plastic >= 2) {
+            const hitGhost = raftState.buildGhosts.find(g => g.mesh === hits[0].object);
+            if (hitGhost) {
+              raftState.inv.wood -= 2;
+              raftState.inv.plastic -= 2;
+              addRaftTile(hitGhost.gx, hitGhost.gz);
+              rebuildBuildGhosts();
+              showGameToast('🔨 Neues Floß-Fundament gebaut!');
+            }
+          } else {
+            showGameToast('❌ Benötigt 2x Holz & 2x Plastik für ein Fundament!');
+          }
+        }
+      }
+
+      // TOOL 3: SPEAR
+      else if (tool === 3) {
+        if (raftState.sharkAttacking) {
+          const distToShark = raycaster.ray.distanceToPoint(raftState.sharkMesh.position);
+          if (distToShark < 3.4 || raftState.playerPos.distanceTo(raftState.sharkMesh.position) < 4.8) {
+            raftState.sharkAttacking = false;
+            raftState.sharkAttackTimer = 52 + Math.random() * 23;
+            document.getElementById('raft-shark-alert').classList.add('hidden');
+            showGameToast('🔱 Volltreffer! Der Hai wurde vertrieben!');
+          } else {
+            showGameToast('🔱 Schaue direkt auf den Hai nahe des Floßes und klicke!');
+          }
+        } else {
+          showGameToast('🦈 Der Hai schwimmt gerade ruhig im Kreis.');
+        }
+      }
+
+      // TOOL 4: AXE (Dismantle Grill, Purifier, or Floor)
+      else if (tool === 4) {
+        if (raftState.inv.axe <= 0) {
+          showGameToast('🪓 Du musst zuerst eine Axt im Crafting-Menü [TAB] herstellen!');
+          return;
+        }
+        if (raftState.grillPlaced && raftState.grillMesh && raycaster.intersectObject(raftState.grillMesh, true).length > 0) {
+          scene.remove(raftState.grillMesh);
+          raftState.grillPlaced = false;
+          raftState.grillMesh = null;
+          raftState.grillState = 'empty';
+          raftState.inv.wood += 3;
+          raftState.inv.stone += 2;
+          updateRaftHUD();
+          showGameToast('🪓 Grill abgebaut! (+3 Holz, +2 Stein zurückerhalten)');
+          return;
+        }
+        if (raftState.purifierPlaced && raftState.purifierMesh && raycaster.intersectObject(raftState.purifierMesh, true).length > 0) {
+          scene.remove(raftState.purifierMesh);
+          raftState.purifierPlaced = false;
+          raftState.purifierMesh = null;
+          raftState.purifierWaterState = 'empty';
+          raftState.inv.wood += 3;
+          raftState.inv.plastic += 3;
+          updateRaftHUD();
+          showGameToast('🪓 Wasserfilter abgebaut! (+3 Holz, +3 Plastik zurückerhalten)');
+          return;
+        }
+        const tileMeshes = raftState.tiles.map(t => t.mesh);
+        const hits = raycaster.intersectObjects(tileMeshes);
+        if (hits.length > 0) {
+          const hitTile = raftState.tiles.find(t => t.mesh === hits[0].object);
+          if (hitTile) {
+            removeRaftTile(hitTile);
+            raftState.inv.wood += 1;
+            raftState.inv.plastic += 1;
+            showGameToast('🪓 Floß-Boden abgebaut! (+1 Holz, +1 Plastik)');
+          }
+        }
+      }
+
+      // TOOL 5: CUP (Scoop Saltwater OR Interact with Purifier)
+      else if (tool === 5) {
+        if (raftState.purifierPlaced && raftState.purifierMesh && raycaster.intersectObject(raftState.purifierMesh, true).length > 0) {
+          if (raftState.purifierWaterState === 'ready') {
+            raftState.purifierWaterState = 'empty';
+            raftState.inv.freshwaterCup += 1;
+            updateRaftHUD();
+            showGameToast('💧 Süßwasser-Becher entnommen! Öffne [TAB] zum Trinken.');
+            return;
+          }
+          if (raftState.purifierWaterState === 'empty') {
+            if (raftState.inv.saltwaterCup > 0) {
+              raftState.inv.saltwaterCup -= 1;
+              raftState.purifierWaterState = 'purifying';
+              raftState.purifierTimer = 6.0;
+              updateRaftHUD();
+              showGameToast('💧 Salzwasser eingefüllt! Reinigung läuft (6 Sek.)...');
+            } else {
+              showGameToast('🌊 Schöpfe zuerst mit dem Becher Salzwasser aus dem Meer!');
+            }
+            return;
+          }
+          showGameToast('⏳ Wasserfilter reinigt noch das Salzwasser...');
+          return;
+        }
+
+        const oceanHits = raycaster.intersectObject(raftState.oceanMesh);
+        if (oceanHits.length > 0) {
+          if (raftState.inv.cup > 0) {
+            raftState.inv.cup -= 1;
+            raftState.inv.saltwaterCup += 1;
+            showGameToast('🌊 Salzwasser-Becher geschöpft! Fülle ihn in den Wasserfilter.');
+          } else if (raftState.inv.saltwaterCup > 0) {
+            showGameToast('🥤 Dein Becher ist bereits mit Salzwasser gefüllt!');
+          } else {
+            showGameToast('🥤 Crafte zuerst einen Becher im Inventar [TAB]!');
+          }
+        }
+      }
+
+      // TOOL 6: FISHING ROD (Fish in Ocean OR Cook on Grill)
+      else if (tool === 6) {
+        if (raftState.grillPlaced && raftState.grillMesh && raycaster.intersectObject(raftState.grillMesh, true).length > 0) {
+          if (raftState.grillState === 'ready') {
+            raftState.grillState = 'empty';
+            raftState.inv.cookedFish += 1;
+            updateRaftHUD();
+            showGameToast('🍖 Gebratenen Fisch vom Grill genommen! Öffne [TAB] zum Essen.');
+            return;
+          }
+          if (raftState.grillState === 'empty') {
+            if (raftState.inv.rawFish > 0) {
+              raftState.inv.rawFish -= 1;
+              raftState.grillState = 'cooking';
+              raftState.grillTimer = 6.0;
+              updateRaftHUD();
+              showGameToast('🔥 Roher Fisch liegt auf dem Grill! Brät (6 Sek.)...');
+            } else {
+              showGameToast('🐟 Angle zuerst einen Rohen Fisch aus dem Meer!');
+            }
+            return;
+          }
+          showGameToast('🔥 Der Fisch brät noch auf dem Grill...');
+          return;
+        }
+
+        if (raftState.inv.fishingRod <= 0) {
+          showGameToast('🎣 Crafte zuerst eine Angel im Menü [TAB]!');
+          return;
+        }
+
+        if (raftState.fishingState === 'idle') {
+          const oceanHits = raycaster.intersectObject(raftState.oceanMesh);
+          if (oceanHits.length > 0 && oceanHits[0].distance < 22) {
+            raftState.fishingState = 'casting';
+            raftState.fishingTimer = 3.5 + Math.random() * 2.5;
+            raftState.bobberMesh.position.copy(oceanHits[0].point);
+            raftState.bobberMesh.position.y = 0.05;
+            raftState.bobberMesh.visible = true;
+            updateRaftHUD();
+            showGameToast('🎣 Angel ausgeworfen! Warte auf einen Anbiss...');
+          } else {
+            showGameToast('🎣 Ziele etwas näher auf das Wasser vor deinem Floß!');
+          }
+        } else if (raftState.fishingState === 'casting') {
+          showGameToast('⏳ Noch kein Fisch angebissen – hab kurz Geduld!');
+        } else if (raftState.fishingState === 'bite') {
+          raftState.fishingState = 'idle';
+          raftState.bobberMesh.visible = false;
+          raftState.inv.rawFish += 1;
+          updateRaftHUD();
+          showGameToast('🐟 Volltreffer! Rohen Fisch gefangen! Lege ihn auf den Grill.');
+        }
+      }
+    }
+
+    function placeWaterPurifierOnRaft() {
+      if (raftState.purifierPlaced) {
+        showGameToast('💧 Wasserfilter steht bereits auf dem Floß!');
+        return;
+      }
+      const group = new THREE.Group();
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(0.9, 0.4, 0.9),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 })
+      );
+      base.position.y = 0.2;
+      const dome = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.42, 0.65, 12),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65, roughness: 0.1 })
+      );
+      dome.position.y = 0.7;
+      group.add(base, dome);
+      group.position.set(raftState.playerPos.x + 0.75, 0.2, raftState.playerPos.z - 0.6);
+      scene.add(group);
+      raftState.purifierPlaced = true;
+      raftState.purifierMesh = group;
+      updateRaftHUD();
+    }
+
+    function placeGrillOnRaft() {
+      if (raftState.grillPlaced) {
+        showGameToast('🔥 Grill steht bereits auf dem Floß!');
+        return;
+      }
+      const group = new THREE.Group();
+      const stand = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.5, 0.55, 10),
+        new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.7 })
+      );
+      stand.position.y = 0.28;
+      const ember = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.38, 0.38, 0.08, 10),
+        new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.8 })
+      );
+      ember.position.y = 0.56;
+      group.add(stand, ember);
+      group.position.set(raftState.playerPos.x - 0.75, 0.2, raftState.playerPos.z - 0.6);
+      scene.add(group);
+      raftState.grillPlaced = true;
+      raftState.grillMesh = group;
+      updateRaftHUD();
+    }
+
+    function updateRaftGame(dt) {
+      if (!raftState) return;
+      const time = clock.getElapsedTime();
+
+      // Ocean wave motion
+      raftState.oceanMesh.position.y = Math.sin(time * 1.4) * 0.03;
+
+      // Arrow keys can also look around smoothly if user doesn't use mouse lock
+      if (keysPressed['ArrowLeft']) cameraYaw += 1.8 * dt;
+      if (keysPressed['ArrowRight']) cameraYaw -= 1.8 * dt;
+
+      // First-Person Movement (WASD + Space Jump)
+      const speed = 4.2 * dt;
+      let moveForward = 0, moveRight = 0;
+      if (keysPressed['KeyW'] || keysPressed['ArrowUp']) moveForward += 1;
+      if (keysPressed['KeyS'] || keysPressed['ArrowDown']) moveForward -= 1;
+      if (keysPressed['KeyD']) moveRight += 1;
+      if (keysPressed['KeyA']) moveRight -= 1;
+
+      if (moveForward !== 0 || moveRight !== 0) {
+        const forward = new THREE.Vector3(-Math.sin(cameraYaw), 0, -Math.cos(cameraYaw));
+        const right = new THREE.Vector3(Math.cos(cameraYaw), 0, -Math.sin(cameraYaw));
+        const dir = new THREE.Vector3()
+          .addScaledVector(forward, moveForward)
+          .addScaledVector(right, moveRight)
+          .normalize();
+
+        const nextX = raftState.playerPos.x + dir.x * speed;
+        const nextZ = raftState.playerPos.z + dir.z * speed;
+
+        const onRaft = raftState.tiles.some(t => Math.abs(nextX - t.gx * 2) < 1.05 && Math.abs(nextZ - t.gz * 2) < 1.05);
+        if (onRaft) {
+          raftState.playerPos.x = nextX;
+          raftState.playerPos.z = nextZ;
+        }
+      }
+
+      // First-Person Jump
+      if (keysPressed['Space'] && raftState.grounded) {
+        raftState.velY = 5.6;
+        raftState.grounded = false;
+      }
+      raftState.velY -= 16.0 * dt;
+      raftState.playerPos.y += raftState.velY * dt;
+      if (raftState.playerPos.y <= 0.22) {
+        raftState.playerPos.y = 0.22;
+        raftState.velY = 0;
+        raftState.grounded = true;
+      }
+
+      // First-Person Eye Camera Position & Euler Rotation
+      const headBob = (moveForward !== 0 || moveRight !== 0) && raftState.grounded ? Math.sin(time * 11) * 0.035 : 0;
+      camera.position.set(
+        raftState.playerPos.x,
+        raftState.playerPos.y + 1.48 + headBob,
+        raftState.playerPos.z
+      );
+      camera.rotation.order = 'YXZ';
+      camera.rotation.y = cameraYaw;
+      camera.rotation.x = cameraPitch;
+
+      // Animate First-Person Hand Tool
+      if (raftState.fpView) {
+        const hGroup = raftState.fpView.handGroup;
+        if (raftState.fpView.swingTimer > 0) {
+          raftState.fpView.swingTimer = Math.max(0, raftState.fpView.swingTimer - dt);
+          const swing = Math.sin((1 - raftState.fpView.swingTimer / 0.25) * Math.PI);
+          hGroup.rotation.x = -swing * 0.65;
+          hGroup.position.z = -0.58 - swing * 0.14;
+        } else {
+          hGroup.rotation.x = Math.sin(time * 2.2) * 0.02;
+          hGroup.position.z = -0.58;
+        }
+      }
+
+      // Floating Debris Drift
+      raftState.debris.forEach(d => {
+        d.mesh.position.z += 1.4 * dt;
+        d.mesh.position.y = Math.sin(time * 2 + d.mesh.position.x) * 0.04 + 0.04;
+        if (d.mesh.position.z > 24) {
+          d.mesh.position.z = -24 - Math.random() * 14;
+          d.mesh.position.x = (Math.random() - 0.5) * 32;
+        }
+      });
+
+      // Hook Pull Animation
+      if (raftState.hookActive && raftState.hookTarget) {
+        raftState.hookProgress += dt * 1.9;
+        const startPos = new THREE.Vector3(raftState.playerPos.x, raftState.playerPos.y + 1.1, raftState.playerPos.z);
+        const targetPos = raftState.hookTarget.mesh.position.clone();
+        if (raftState.hookProgress < 1) {
+          raftState.hookMesh.position.lerpVectors(startPos, targetPos, raftState.hookProgress);
+        } else {
+          const pullT = Math.min(1, raftState.hookProgress - 1);
+          raftState.hookMesh.position.lerpVectors(targetPos, startPos, pullT);
+          raftState.hookTarget.mesh.position.copy(raftState.hookMesh.position);
+          if (pullT >= 1) {
+            const collectedType = raftState.hookTarget.type;
+            if (collectedType === 'barrel') {
+              raftState.inv.wood += 2;
+              raftState.inv.plastic += 2;
+              raftState.inv.rope += 1;
+              showGameToast('🛢️ Fass geplündert! (+2 Holz, +2 Plastik, +1 Seil)');
+            } else {
+              raftState.inv[collectedType] = (raftState.inv[collectedType] || 0) + 1;
+              const names = { wood: 'Holz', plastic: 'Plastik', leaf: 'Palmblatt', stone: 'Stein' };
+              showGameToast(`+1 ${names[collectedType] || collectedType} eingesammelt!`);
+            }
+            scene.remove(raftState.hookTarget.mesh);
+            raftState.debris = raftState.debris.filter(x => x !== raftState.hookTarget);
+            spawnRaftDebris();
+            raftState.hookActive = false;
+            raftState.hookTarget = null;
+            raftState.hookMesh.visible = false;
+          }
+        }
+      }
+
+      // Water Purifier Timer
+      if (raftState.purifierWaterState === 'purifying') {
+        raftState.purifierTimer -= dt;
+        if (raftState.purifierTimer <= 0) {
+          raftState.purifierWaterState = 'ready';
+          showGameToast('💧 Süßwasser ist im Wasserfilter fertig! Nutze Becher [5] zum Entnehmen.');
+        }
+        updateRaftHUD();
+      }
+
+      // Grill Timer
+      if (raftState.grillState === 'cooking') {
+        raftState.grillTimer -= dt;
+        if (raftState.grillTimer <= 0) {
+          raftState.grillState = 'ready';
+          showGameToast('🍖 Der Fisch ist fertig gebraten! Nutze [6] am Grill zum Entnehmen.');
+        }
+        updateRaftHUD();
+      }
+
+      // Fishing Timer
+      if (raftState.fishingState === 'casting') {
+        raftState.fishingTimer -= dt;
+        raftState.bobberMesh.position.y = 0.04 + Math.sin(time * 4) * 0.03;
+        if (raftState.fishingTimer <= 0) {
+          raftState.fishingState = 'bite';
+          updateRaftHUD();
+          showGameToast('🎣 EIN FISCH BEISST AN! Klicke jetzt sofort zum Einholen!');
+        }
+      } else if (raftState.fishingState === 'bite') {
+        raftState.bobberMesh.position.y = -0.08 + Math.sin(time * 24) * 0.06;
+      }
+
+      // Realistic Shark Tail Swimming Animation & Calm Circling AI
+      if (raftState.sharkMesh && raftState.sharkMesh.userData.tailPivot) {
+        const tailSpeed = raftState.sharkAttacking ? 12.0 : 5.5;
+        raftState.sharkMesh.userData.tailPivot.rotation.y = Math.sin(time * tailSpeed) * 0.34;
+        raftState.sharkMesh.rotation.z = Math.sin(time * 2.2) * 0.06;
+      }
+
+      if (!raftState.sharkAttacking) {
+        raftState.sharkAngle += dt * 0.36;
+        const radius = 14.5;
+        const nextSharkX = Math.cos(raftState.sharkAngle) * radius;
+        const nextSharkZ = Math.sin(raftState.sharkAngle) * radius;
+        raftState.sharkMesh.lookAt(nextSharkX, -0.08, nextSharkZ);
+        raftState.sharkMesh.position.set(nextSharkX, -0.08 + Math.sin(time * 2) * 0.02, nextSharkZ);
+
+        raftState.sharkAttackTimer -= dt;
+        if (raftState.sharkAttackTimer <= 0 && raftState.tiles.length > 1) {
+          raftState.sharkAttacking = true;
+          raftState.sharkTargetTile = raftState.tiles[Math.floor(Math.random() * raftState.tiles.length)];
+          raftState.sharkBiteProgress = 0;
+          document.getElementById('raft-shark-alert').classList.remove('hidden');
+        }
+      } else if (raftState.sharkTargetTile) {
+        const targetVec = new THREE.Vector3(raftState.sharkTargetTile.gx * 2, -0.06, raftState.sharkTargetTile.gz * 2);
+        raftState.sharkMesh.position.lerp(targetVec, dt * 1.35);
+        raftState.sharkMesh.lookAt(targetVec);
+        if (raftState.sharkMesh.position.distanceTo(targetVec) < 1.8) {
+          raftState.sharkBiteProgress += dt;
+          if (raftState.sharkBiteProgress >= 9.5) {
+            removeRaftTile(raftState.sharkTargetTile);
+            raftState.sharkAttacking = false;
+            raftState.sharkAttackTimer = 55 + Math.random() * 20;
+            document.getElementById('raft-shark-alert').classList.add('hidden');
+            showGameToast('🦈 Der Hai hat eine Floß-Planke abgebissen!');
+          }
+        }
+      }
+
+      // Gentle Survival Drain
+      raftState.hunger = Math.max(0, raftState.hunger - dt * 0.20);
+      raftState.thirst = Math.max(0, raftState.thirst - dt * 0.28);
+      if (raftState.hunger <= 0 || raftState.thirst <= 0) {
+        raftState.hp = Math.max(10, raftState.hp - dt * 1.1);
+      }
+      updateRaftHUD();
+    }
+
+    function updateRaftHUD() {
+      if (!raftState) return;
+      document.getElementById('raft-hp-text').textContent = `${Math.round(raftState.hp)}%`;
+      document.getElementById('raft-hp-bar').style.width = `${raftState.hp}%`;
+      document.getElementById('raft-hunger-text').textContent = `${Math.round(raftState.hunger)}%`;
+      document.getElementById('raft-hunger-bar').style.width = `${raftState.hunger}%`;
+      document.getElementById('raft-thirst-text').textContent = `${Math.round(raftState.thirst)}%`;
+      document.getElementById('raft-thirst-bar').style.width = `${raftState.thirst}%`;
+
+      const pStatus = document.getElementById('raft-purifier-status');
+      if (!raftState.purifierPlaced) pStatus.textContent = '💧 Wasserfilter: Nicht platziert';
+      else if (raftState.purifierWaterState === 'empty') pStatus.textContent = '💧 Wasserfilter: Leer (Salzwasser einfüllen)';
+      else if (raftState.purifierWaterState === 'purifying') pStatus.textContent = `💧 Wasserfilter: Reinigt (${Math.ceil(raftState.purifierTimer)}s)`;
+      else pStatus.textContent = '💧 Wasserfilter: ✅ Süßwasser bereit!';
+
+      const gStatus = document.getElementById('raft-grill-status');
+      if (!raftState.grillPlaced) gStatus.textContent = '🔥 Grill: Nicht platziert';
+      else if (raftState.grillState === 'empty') gStatus.textContent = '🔥 Grill: Leer (Rohen Fisch auflegen)';
+      else if (raftState.grillState === 'cooking') gStatus.textContent = `🔥 Grill: Brät (${Math.ceil(raftState.grillTimer)}s)`;
+      else gStatus.textContent = '🔥 Grill: ✅ Gebratener Fisch fertig!';
+
+      const fStatus = document.getElementById('raft-fishing-status');
+      if (raftState.inv.fishingRod <= 0) fStatus.textContent = '🎣 Angel: Nicht gecraftet';
+      else if (raftState.fishingState === 'idle') fStatus.textContent = '🎣 Angel: Bereit (Slot 6)';
+      else if (raftState.fishingState === 'casting') fStatus.textContent = '🎣 Angel: Im Wasser...';
+      else fStatus.textContent = '🎣 Angel: ❗ ANBISS! KLICKEN!';
+    }
+
+    function toggleRaftInventory() {
+      const modal = document.getElementById('raft-inventory-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {}
+        renderRaftInventoryModal();
+      }
+    }
+
+    function renderRaftInventoryModal() {
+      if (!raftState) return;
+      const inv = raftState.inv;
+      const items = [
+        { label: '🪵 Holz', count: inv.wood },
+        { label: '🧴 Plastik', count: inv.plastic },
+        { label: '🌿 Palmblätter', count: inv.leaf },
+        { label: '🪨 Steine', count: inv.stone },
+        { label: '🪢 Seile', count: inv.rope },
+        { label: '🥤 Leerer Becher', count: inv.cup },
+        { label: '🌊 Salzwasser-Becher', count: inv.saltwaterCup },
+        { label: '💧 Süßwasser-Becher', count: inv.freshwaterCup },
+        { label: '🐟 Roher Fisch', count: inv.rawFish },
+        { label: '🍖 Gebratener Fisch', count: inv.cookedFish }
+      ];
+
+      document.getElementById('raft-inv-grid').innerHTML = items.map(it => `
+        <div class="bg-steam-darkest/90 px-3 py-2 rounded-xl border border-white/10 flex items-center justify-between">
+          <span class="text-steam-text">${it.label}</span>
+          <span class="font-bold text-white">${it.count}</span>
+        </div>
+      `).join('');
+
+      const recipes = [
+        {
+          id: 'rope',
+          title: '🪢 Seil craften',
+          costText: '2x Palmblätter',
+          canCraft: inv.leaf >= 2
+        },
+        {
+          id: 'axe',
+          title: '🪓 Stein-Axt craften (Slot 4)',
+          costText: '2x Holz + 2x Stein + 1x Seil',
+          canCraft: inv.wood >= 2 && inv.stone >= 2 && inv.rope >= 1 && inv.axe === 0,
+          done: inv.axe > 0
+        },
+        {
+          id: 'cup',
+          title: '🥤 Becher craften (Slot 5)',
+          costText: '2x Plastik',
+          canCraft: inv.plastic >= 2 && (inv.cup + inv.saltwaterCup + inv.freshwaterCup) === 0,
+          done: (inv.cup + inv.saltwaterCup + inv.freshwaterCup) > 0
+        },
+        {
+          id: 'purifier',
+          title: '💧 Wasserfilter bauen (auf Floß)',
+          costText: '3x Holz + 3x Plastik + 1x Seil',
+          canCraft: inv.wood >= 3 && inv.plastic >= 3 && inv.rope >= 1 && !raftState.purifierPlaced,
+          done: raftState.purifierPlaced
+        },
+        {
+          id: 'fishingRod',
+          title: '🎣 Angel craften (Slot 6)',
+          costText: '3x Holz + 2x Seil',
+          canCraft: inv.wood >= 3 && inv.rope >= 2 && inv.fishingRod === 0,
+          done: inv.fishingRod > 0
+        },
+        {
+          id: 'grill',
+          title: '🔥 Grill bauen (auf Floß)',
+          costText: '3x Holz + 2x Stein + 1x Seil',
+          canCraft: inv.wood >= 3 && inv.stone >= 2 && inv.rope >= 1 && !raftState.grillPlaced,
+          done: raftState.grillPlaced
+        }
+      ];
+
+      document.getElementById('raft-crafting-list').innerHTML = recipes.map(r => `
+        <div class="bg-steam-darkest/90 p-3 rounded-xl border border-white/10 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-xs text-white">${r.title}</div>
+            <div class="text-[11px] text-steam-muted">Kosten: ${r.costText}</div>
+          </div>
+          ${
+            r.done
+              ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">✓ Bereit</span>`
+              : `<button onclick="executeRaftCraft('${r.id}')" ${r.canCraft ? '' : 'disabled'} class="px-3 py-1.5 rounded-lg text-xs font-bold ${r.canCraft ? 'bg-steam-accent text-steam-darkest hover:bg-white cursor-pointer' : 'bg-white/5 text-steam-muted cursor-not-allowed'}">
+                  Herstellen
+                </button>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function executeRaftCraft(recipeId) {
+      if (!raftState) return;
+      const inv = raftState.inv;
+      if (recipeId === 'rope' && inv.leaf >= 2) { inv.leaf -= 2; inv.rope += 1; }
+      else if (recipeId === 'axe' && inv.wood >= 2 && inv.stone >= 2 && inv.rope >= 1) {
+        inv.wood -= 2; inv.stone -= 2; inv.rope -= 1; inv.axe = 1; selectRaftTool(4);
+      }
+      else if (recipeId === 'cup' && inv.plastic >= 2) {
+        inv.plastic -= 2; inv.cup += 1; selectRaftTool(5);
+      }
+      else if (recipeId === 'purifier' && inv.wood >= 3 && inv.plastic >= 3 && inv.rope >= 1) {
+        inv.wood -= 3; inv.plastic -= 3; inv.rope -= 1; placeWaterPurifierOnRaft();
+      }
+      else if (recipeId === 'fishingRod' && inv.wood >= 3 && inv.rope >= 2) {
+        inv.wood -= 3; inv.rope -= 2; inv.fishingRod = 1; selectRaftTool(6);
+      }
+      else if (recipeId === 'grill' && inv.wood >= 3 && inv.stone >= 2 && inv.rope >= 1) {
+        inv.wood -= 3; inv.stone -= 2; inv.rope -= 1; placeGrillOnRaft();
+      }
+      renderRaftInventoryModal();
+      updateRaftHUD();
+    }
+
+    function drinkFreshWater() {
+      if (!raftState) return;
+      if (raftState.inv.freshwaterCup > 0) {
+        raftState.inv.freshwaterCup -= 1;
+        raftState.inv.cup += 1;
+        raftState.thirst = Math.min(100, raftState.thirst + 45);
+        updateRaftHUD();
+        renderRaftInventoryModal();
+        showGameToast('💧 Süßwasser getrunken! (+45% Durst, Becher wieder leer)');
+      } else {
+        showGameToast('❌ Kein Süßwasser-Becher vorhanden! Nutze Becher [5] & Wasserfilter.');
+      }
+    }
+
+    function eatCookedFish() {
+      if (!raftState) return;
+      if (raftState.inv.cookedFish > 0) {
+        raftState.inv.cookedFish -= 1;
+        raftState.hunger = Math.min(100, raftState.hunger + 50);
+        raftState.hp = Math.min(100, raftState.hp + 15);
+        updateRaftHUD();
+        renderRaftInventoryModal();
+        showGameToast('🍖 Gebratenen Fisch gegessen! (+50% Hunger, +15% Leben)');
+      } else {
+        showGameToast('❌ Kein gebratener Fisch vorhanden! Angle & brate Fisch auf dem Grill.');
+      }
+    }
+
+    // ==================== 7. OBBY: ULTRA 3D PARKOUR (6 STAGES - LAG-FREE OPTIMIZED) ====================
+    const OBBY_STAGES = [
+      {
+        num: 1,
+        name: 'Sonnenküste Einstieg',
+        desc: 'Springe über die schwebenden Plattformen & Sprungpads zum goldenen Ziel-Portal.',
+        sky: 0x38bdf8,
+        fog: 0x7dd3fc,
+        floorColor: 0x0284c7,
+        platforms: [
+          { x: 0, y: 0, z: 0, w: 4.5, d: 4.5, color: 0x22c55e, cp: 1 },
+          { x: 0, y: 0.7, z: -6.5, w: 3.2, d: 3.2, color: 0x3b82f6 },
+          { x: 3.5, y: 1.5, z: -12, w: 3.0, d: 3.0, color: 0x3b82f6, moveX: 2.2 },
+          { x: 0, y: 2.2, z: -18, w: 3.5, d: 3.5, color: 0x10b981, cp: 2 },
+          { x: 0, y: 2.2, z: -24, w: 2.6, d: 2.6, color: 0xf59e0b, bounce: true },
+          { x: 0, y: 5.5, z: -32, w: 5.0, d: 5.0, color: 0xfacc15, goal: true }
+        ]
+      },
+      {
+        num: 2,
+        name: 'Himmels-Ruinen',
+        desc: 'Schmale Steinbrücken und bewegliche Wolken-Plattformen hoch über den Wolken.',
+        sky: 0x6366f1,
+        fog: 0xa5b4fc,
+        floorColor: 0x312e81,
+        platforms: [
+          { x: 0, y: 0, z: 0, w: 4.2, d: 4.2, color: 0x22c55e, cp: 1 },
+          { x: 0, y: 0.8, z: -6.5, w: 1.6, d: 4.5, color: 0xcbd5e1 },
+          { x: -3.2, y: 1.6, z: -13, w: 2.6, d: 2.6, color: 0x818cf8, moveX: 3.2 },
+          { x: 0, y: 2.4, z: -19.5, w: 3.4, d: 3.4, color: 0x10b981, cp: 2 },
+          { x: 3.0, y: 3.2, z: -26, w: 2.4, d: 2.4, color: 0x818cf8, moveX: -3.0 },
+          { x: 0, y: 4.2, z: -33.5, w: 4.8, d: 4.8, color: 0xfacc15, goal: true }
+        ]
+      },
+      {
+        num: 3,
+        name: 'Laser-Labor',
+        desc: 'Weiche den pulsierenden roten Laser-Barrieren aus und nutze die Checkpoints!',
+        sky: 0x0f172a,
+        fog: 0x1e293b,
+        floorColor: 0x090d16,
+        platforms: [
+          { x: 0, y: 0, z: 0, w: 4.4, d: 4.4, color: 0x22c55e, cp: 1 },
+          { x: 0, y: 0.4, z: -7.5, w: 3.6, d: 6.5, color: 0x334155, hazard: true },
+          { x: 0, y: 1.2, z: -15, w: 3.5, d: 3.5, color: 0x10b981, cp: 2 },
+          { x: -3.5, y: 2.0, z: -21.5, w: 2.6, d: 2.6, color: 0x06b6d4, moveX: 3.5 },
+          { x: 0, y: 2.6, z: -28.5, w: 3.4, d: 5.5, color: 0x334155, hazard: true },
+          { x: 0, y: 3.6, z: -36.5, w: 4.8, d: 4.8, color: 0xfacc15, goal: true }
+        ]
+      },
+      {
+        num: 4,
+        name: 'Vulkan-Gipfel',
+        desc: 'Überquere glühende Basalt-Inseln und Sprung-Geysire über dem Lava-See!',
+        sky: 0x7f1d1d,
+        fog: 0x991b1b,
+        floorColor: 0xea580c,
+        platforms: [
+          { x: 0, y: 0, z: 0, w: 4.2, d: 4.2, color: 0x22c55e, cp: 1 },
+          { x: 2.6, y: 0.9, z: -6.2, w: 2.4, d: 2.4, color: 0x292524 },
+          { x: -2.6, y: 1.8, z: -12.4, w: 2.4, d: 2.4, color: 0x292524 },
+          { x: 0, y: 2.5, z: -18.5, w: 3.4, d: 3.4, color: 0x10b981, cp: 2 },
+          { x: 0, y: 2.5, z: -24.5, w: 2.4, d: 2.4, color: 0xf97316, bounce: true },
+          { x: 0, y: 6.2, z: -33.5, w: 4.8, d: 4.8, color: 0xfacc15, goal: true }
+        ]
+      },
+      {
+        num: 5,
+        name: 'Arktis-Gletscher',
+        desc: 'Präzise Sprünge über eisige Schwebeblöcke in stürmischer Höhenluft.',
+        sky: 0xbae6fd,
+        fog: 0xe0f2fe,
+        floorColor: 0x0369a1,
+        platforms: [
+          { x: 0, y: 0, z: 0, w: 4.0, d: 4.0, color: 0x22c55e, cp: 1 },
+          { x: 0, y: 1.0, z: -6.5, w: 2.2, d: 2.2, color: 0x7dd3fc, moveX: 2.6 },
+          { x: 0, y: 2.0, z: -13.0, w: 2.2, d: 2.2, color: 0x7dd3fc, moveX: -2.6 },
+          { x: 0, y: 2.8, z: -19.5, w: 3.2, d: 3.2, color: 0x10b981, cp: 2 },
+          { x: 3.2, y: 3.8, z: -26.0, w: 2.0, d: 2.0, color: 0x38bdf8 },
+          { x: -3.2, y: 4.8, z: -32.0, w: 2.0, d: 2.0, color: 0x38bdf8 },
+          { x: 0, y: 5.8, z: -39.0, w: 4.6, d: 4.6, color: 0xfacc15, goal: true }
+        ]
+      },
+      {
+        num: 6,
+        name: 'Luvex Cyber-Citadel (Finale)',
+        desc: 'Die ultimative Meisterprüfung von LuvexDEVELOPMENTs! Kombiniert alle Mechaniken.',
+        sky: 0x1e1b4b,
+        fog: 0x312e81,
+        floorColor: 0x090d16,
+        platforms: [
+          { x: 0, y: 0, z: 0, w: 4.2, d: 4.2, color: 0x22c55e, cp: 1 },
+          { x: 0, y: 1.0, z: -6.8, w: 2.4, d: 2.4, color: 0xec4899, moveX: 3.4 },
+          { x: 0, y: 2.0, z: -14.0, w: 3.4, d: 5.5, color: 0x1e293b, hazard: true },
+          { x: 0, y: 2.8, z: -21.5, w: 3.4, d: 3.4, color: 0x10b981, cp: 2 },
+          { x: 0, y: 2.8, z: -27.5, w: 2.4, d: 2.4, color: 0xf59e0b, bounce: true },
+          { x: 0, y: 6.5, z: -36.0, w: 2.4, d: 2.4, color: 0x8b5cf6, moveX: -3.2 },
+          { x: 0, y: 7.4, z: -44.0, w: 5.2, d: 5.2, color: 0xfacc15, goal: true }
+        ]
+      }
+    ];
+
+    let obbyState = null;
+    let obbyWorldGroup = null;
+
+    function initObbyGame(stageIndex = 0) {
+      if (obbyWorldGroup) {
+        disposeSceneResources(obbyWorldGroup);
+        scene.remove(obbyWorldGroup);
+        obbyWorldGroup = null;
+      }
+
+      if (!obbyState) {
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x1e293b, 0.95);
+        scene.add(hemi);
+        const dir = new THREE.DirectionalLight(0xffffff, 1.15);
+        dir.position.set(18, 32, 14);
+        dir.castShadow = true;
+        dir.shadow.mapSize.set(1024, 1024);
+        scene.add(dir);
+
+        const avatar = new THREE.Group();
+        const torso = new THREE.Mesh(
+          new THREE.BoxGeometry(0.65, 0.85, 0.38),
+          new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.4 })
+        );
+        torso.position.y = 0.75;
+        torso.castShadow = true;
+        const head = new THREE.Mesh(
+          new THREE.BoxGeometry(0.48, 0.48, 0.48),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 })
+        );
+        head.position.y = 1.45;
+        head.castShadow = true;
+        avatar.add(torso, head);
+        scene.add(avatar);
+
+        obbyState = {
+          playerMesh: avatar,
+          coinsCollected: 0
+        };
+      }
+
+      const stage = OBBY_STAGES[stageIndex] || OBBY_STAGES[0];
+      scene.background = new THREE.Color(stage.sky);
+      scene.fog = new THREE.FogExp2(stage.fog, 0.014);
+
+      obbyWorldGroup = new THREE.Group();
+      scene.add(obbyWorldGroup);
+
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(240, 240),
+        new THREE.MeshLambertMaterial({ color: stage.floorColor })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -12;
+      obbyWorldGroup.add(floor);
+
+      obbyState.stageIndex = stageIndex;
+      obbyState.stage = stage;
+      obbyState.platforms = [];
+      obbyState.coins = [];
+      obbyState.hazards = [];
+      obbyState.goalPortal = null;
+      obbyState.spawnPos = new THREE.Vector3(0, 1.2, 0);
+      obbyState.checkpointNum = 1;
+      obbyState.timer = 0;
+      obbyState.playerPos = new THREE.Vector3(0, 1.2, 0);
+      obbyState.velY = 0;
+      obbyState.grounded = false;
+
+      const coinGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.1, 14);
+      const coinMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.4 });
+      const hazardMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 1.0 });
+
+      stage.platforms.forEach((p, idx) => {
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(p.w, 0.55, p.d),
+          new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.35 })
+        );
+        mesh.position.set(p.x, p.y, p.z);
+        mesh.receiveShadow = true;
+        obbyWorldGroup.add(mesh);
+
+        obbyState.platforms.push({ ...p, baseX: p.x, mesh });
+
+        if (idx > 0 && !p.goal) {
+          const coin = new THREE.Mesh(coinGeo, coinMat);
+          coin.rotation.x = Math.PI / 2;
+          coin.position.set(p.x, p.y + 1.1, p.z);
+          obbyWorldGroup.add(coin);
+          obbyState.coins.push({ mesh: coin, collected: false, baseX: p.x, moveX: p.moveX || 0 });
+        }
+
+        if (p.hazard) {
+          const laser = new THREE.Mesh(new THREE.BoxGeometry(p.w * 0.92, 0.25, 0.25), hazardMat);
+          laser.position.set(p.x, p.y + 0.55, p.z);
+          obbyWorldGroup.add(laser);
+          obbyState.hazards.push({ mesh: laser, baseZ: p.z, rangeZ: p.d * 0.42 });
+        }
+
+        if (p.goal) {
+          const portal = new THREE.Mesh(
+            new THREE.TorusGeometry(1.3, 0.18, 10, 24),
+            new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xeab308, emissiveIntensity: 0.9 })
+          );
+          portal.position.set(p.x, p.y + 1.7, p.z);
+          obbyWorldGroup.add(portal);
+          obbyState.goalPortal = portal;
+        }
+      });
+
+      document.getElementById('obby-stage-badge').textContent = `STAGE ${stage.num} / 6`;
+      document.getElementById('obby-stage-name').textContent = stage.name;
+      document.getElementById('obby-stage-desc').textContent = stage.desc;
+      document.getElementById('obby-cp-text').textContent = 'CP #1';
+      document.getElementById('stat-obby-stage').textContent = `Stage ${stage.num}`;
+    }
+
+    function respawnObbyPlayer() {
+      if (!obbyState) return;
+      obbyState.playerPos.copy(obbyState.spawnPos);
+      obbyState.velY = 0;
+    }
+
+    function updateObbyGame(dt) {
+      if (!obbyState) return;
+      const time = clock.getElapsedTime();
+      obbyState.timer += dt;
+      document.getElementById('obby-timer-text').textContent = `${obbyState.timer.toFixed(1)}s`;
+
+      obbyState.platforms.forEach(p => {
+        if (p.moveX) {
+          p.mesh.position.x = p.baseX + Math.sin(time * 1.7) * p.moveX;
+        }
+      });
+
+      obbyState.coins.forEach(c => {
+        if (c.collected) return;
+        c.mesh.rotation.z += dt * 2.5;
+        if (c.moveX) c.mesh.position.x = c.baseX + Math.sin(time * 1.7) * c.moveX;
+      });
+
+      obbyState.hazards.forEach(h => {
+        h.mesh.position.z = h.baseZ + Math.sin(time * 2.4) * h.rangeZ;
+      });
+
+      if (obbyState.goalPortal) {
+        obbyState.goalPortal.rotation.y += dt * 1.8;
+      }
+
+      const speed = 6.4 * dt;
+      let moveX = 0, moveZ = 0;
+      if (keysPressed['KeyW'] || keysPressed['ArrowUp']) moveZ -= 1;
+      if (keysPressed['KeyS'] || keysPressed['ArrowDown']) moveZ += 1;
+      if (keysPressed['KeyA'] || keysPressed['ArrowLeft']) moveX -= 1;
+      if (keysPressed['KeyD'] || keysPressed['ArrowRight']) moveX += 1;
+
+      if (moveX !== 0 || moveZ !== 0) {
+        const forward = new THREE.Vector3(-Math.sin(cameraYaw), 0, -Math.cos(cameraYaw));
+        const right = new THREE.Vector3(Math.cos(cameraYaw), 0, -Math.sin(cameraYaw));
+        const dir = new THREE.Vector3()
+          .addScaledVector(forward, -moveZ)
+          .addScaledVector(right, moveX)
+          .normalize();
+        obbyState.playerPos.x += dir.x * speed;
+        obbyState.playerPos.z += dir.z * speed;
+        obbyState.playerMesh.rotation.y = Math.atan2(dir.x, dir.z);
+      }
+
+      if (keysPressed['Space'] && obbyState.grounded) {
+        obbyState.velY = 9.8;
+        obbyState.grounded = false;
+      }
+      obbyState.velY -= 24.0 * dt;
+      obbyState.playerPos.y += obbyState.velY * dt;
+      obbyState.grounded = false;
+
+      for (let i = 0; i < obbyState.platforms.length; i++) {
+        const p = obbyState.platforms[i];
+        const px = p.mesh.position.x;
+        const py = p.mesh.position.y + 0.28;
+        const pz = p.mesh.position.z;
+        const withinX = Math.abs(obbyState.playerPos.x - px) <= p.w * 0.5 + 0.25;
+        const withinZ = Math.abs(obbyState.playerPos.z - pz) <= p.d * 0.5 + 0.25;
+
+        if (withinX && withinZ && obbyState.velY <= 0 && obbyState.playerPos.y >= py - 0.35 && obbyState.playerPos.y <= py + 0.35) {
+          obbyState.playerPos.y = py;
+          obbyState.velY = 0;
+          obbyState.grounded = true;
+
+          if (p.moveX) {
+            obbyState.playerPos.x += Math.cos(time * 1.7) * p.moveX * 1.7 * dt;
+          }
+
+          if (p.bounce) {
+            obbyState.velY = 15.2;
+            obbyState.grounded = false;
+            showGameToast('🚀 Sprungpad aktiviert!');
+          }
+
+          if (p.cp && p.cp > obbyState.checkpointNum) {
+            obbyState.checkpointNum = p.cp;
+            obbyState.spawnPos.set(px, py + 0.8, pz);
+            document.getElementById('obby-cp-text').textContent = `CP #${p.cp}`;
+            showGameToast(`🚩 Checkpoint #${p.cp} gespeichert!`);
+          }
+
+          if (p.goal) {
+            const nextIdx = (obbyState.stageIndex + 1) % OBBY_STAGES.length;
+            showGameToast(`🏆 Stage ${obbyState.stage.num} abgeschlossen! Lade Stage ${nextIdx + 1}...`);
+            initObbyGame(nextIdx);
+            return;
+          }
+        }
+      }
+
+      obbyState.coins.forEach(c => {
+        if (!c.collected && obbyState.playerPos.distanceTo(c.mesh.position) < 1.3) {
+          c.collected = true;
+          c.mesh.visible = false;
+          obbyState.coinsCollected += 1;
+          document.getElementById('obby-coins-text').textContent = obbyState.coinsCollected;
+        }
+      });
+
+      obbyState.hazards.forEach(h => {
+        if (Math.abs(obbyState.playerPos.z - h.mesh.position.z) < 0.45 &&
+            Math.abs(obbyState.playerPos.y - h.mesh.position.y) < 0.85 &&
+            Math.abs(obbyState.playerPos.x - h.mesh.position.x) < 1.8) {
+          showGameToast('💥 Laser berührt! Zurück zum Checkpoint.');
+          respawnObbyPlayer();
+        }
+      });
+
+      if (obbyState.playerPos.y < -8) {
+        respawnObbyPlayer();
+      }
+
+      obbyState.playerMesh.position.copy(obbyState.playerPos);
+
+      const camDist = 7.2;
+      camera.rotation.order = 'YXZ';
+      camera.position.set(
+        obbyState.playerPos.x + Math.sin(cameraYaw) * Math.cos(cameraPitch) * camDist,
+        obbyState.playerPos.y + Math.sin(cameraPitch) * camDist + 1.4,
+        obbyState.playerPos.z + Math.cos(cameraYaw) * Math.cos(cameraPitch) * camDist
+      );
+      camera.lookAt(obbyState.playerPos.x, obbyState.playerPos.y + 1.0, obbyState.playerPos.z);
+    }
+
+    function toggleObbyStageMenu() {
+      const modal = document.getElementById('obby-stage-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('obby-stage-grid').innerHTML = OBBY_STAGES.map((st, idx) => `
+          <button onclick="selectObbyStage(${idx})" class="p-4 rounded-2xl bg-steam-darkest/90 hover:bg-steam-card border border-white/10 text-left transition cursor-pointer">
+            <div class="text-xs font-bold text-rose-400 mb-0.5">STAGE ${st.num}</div>
+            <div class="font-display font-bold text-lg text-white">${st.name}</div>
+            <div class="text-xs text-steam-muted mt-1 line-clamp-2">${st.desc}</div>
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectObbyStage(idx) {
+      document.getElementById('obby-stage-modal').classList.add('hidden');
+      initObbyGame(idx);
+    }
+
+    // ==================== INITIAL BOOT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      generateCaptcha();
+      setLanguage('de');
+      updateRealOnlineCount();
+      renderStoreAndLibrary();
+      renderCommunityPosts();
+      renderGameConsoleWorlds();
+      const dlInput = document.getElementById('dev-download-url-input');
+      if (dlInput && customDesktopDownloadUrl) dlInput.value = customDesktopDownloadUrl;
+    });
+  </script>
+</body>
+</html>
